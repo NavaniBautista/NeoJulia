@@ -1102,8 +1102,8 @@ begin
         ecuaciones::Vector{Ecuacion}
     end
 
-    "Escribe un camino como texto: `refl ⨟ src`, o `id_V` si es el camino vacío."
-    texto_camino(c::Vector{Symbol}, o::Symbol) = isempty(c) ? "id_$o" : join(string.(c), " ⨟ ")
+    # Así se muestra un esquema en el cuaderno (el dibujo está en «Detrás del telón»)
+    Base.show(io::IO, ::MIME"text/html", S::Esquema) = print(io, html_esquema(S))
 
     # El plano de TODAS las gráficas dirigidas: dos objetos y dos flechas, sin ecuaciones.
     GRAFICA = Esquema("gráficas dirigidas", [:A, :V],
@@ -1172,6 +1172,9 @@ begin
         malos
     end
     es_valida(X::Instancia) = isempty(errores(X))
+
+    # Así se muestra una instancia: su dibujo y la tabla de sus datos (o la lista de sus errores)
+    Base.show(io::IO, ::MIME"text/html", X::Instancia) = print(io, html_instancia(X, errores(X)))
 end;
 
 # ╔═╡ 8625f40e-6048-51da-85f6-2dd0c4e024dc
@@ -1430,7 +1433,8 @@ begin
     PETRI = Esquema("redes de Petri", [:S, :T, :I, :O],
         [Flecha(:is, :I, :S), Flecha(:it, :I, :T), Flecha(:os, :O, :S), Flecha(:ot, :O, :T)], Ecuacion[])
     # lugares: 1 = S, 2 = I, 3 = R;  transiciones: 1 = infección, 2 = recuperación
-    sir = instancia(PETRI; S = 3, T = 2, I = 3, O = 3, is = [1, 2, 2], it = [1, 1, 2], os = [2, 2, 3], ot = [1, 1, 2])
+    sir = instancia(PETRI; S = 3, T = 2, I = 3, O = 3, is = [1, 2, 2], it = [1, 1, 2], os = [2, 2, 3], ot = [1, 1, 2],
+        nombres = ["S", "I", "R", "infección", "recuperación"], pos = [(40, 90), (260, 90), (480, 90), (150, 90), (370, 90)])
 end
 
 # ╔═╡ 03a32d68-781d-5027-8bd0-66db3067a4a5
@@ -1615,6 +1619,7 @@ begin
     morfismo(X::Instancia, Y::Instancia; comps...) =
         Morfismo(X, Y, Dict{Symbol,Vector{Int}}(o => collect(Int, comps[o]) for o in X.esquema.objetos))
     Base.:(==)(α::Morfismo, β::Morfismo) = α.comp == β.comp
+    Base.hash(α::Morfismo, h::UInt) = hash(α.comp, h)      # iguales ⇒ mismo `hash` (lo usan `unique` y `Set`)
 
     "Los cuadrados de naturalidad que NO conmutan (vacío si `α` es un morfismo)."
     function fallas_naturalidad(α::Morfismo)
@@ -1642,6 +1647,10 @@ begin
     identidad(X::Instancia) = Morfismo(X, X, Dict{Symbol,Vector{Int}}(o => collect(1:X.tam[o]) for o in X.esquema.objetos))
     es_inyectivo(α::Morfismo) = all(allunique(α.comp[o]) for o in α.dom.esquema.objetos)
     es_isomorfismo(α::Morfismo) = all(allunique(α.comp[o]) && α.dom.tam[o] == α.cod.tam[o] for o in α.dom.esquema.objetos)
+
+    # Así se muestra un morfismo (animado) y una lista de morfismos (una galería)
+    Base.show(io::IO, ::MIME"text/html", α::Morfismo) = print(io, html_morfismo(α, fallas_naturalidad(α)))
+    Base.show(io::IO, ::MIME"text/html", lista::AbstractVector{Morfismo}) = print(io, html_galeria(lista))
 end;
 
 # ╔═╡ 126412ba-1d6e-5f4c-9bf4-e2c9177917a4
@@ -2133,6 +2142,7 @@ begin
         iX::Morfismo
         iY::Morfismo
     end
+    Base.show(io::IO, ::MIME"text/html", po::Pushout) = print(io, html_pushout(po))     # así se muestra
 
     """
         pegar(f, g)
@@ -2639,6 +2649,10 @@ begin
         problemas::Vector{String}
     end
 
+    # Así se muestran: la reescritura, animada; la falla, con sus razones
+    Base.show(io::IO, ::MIME"text/html", rw::Reescritura) = print(io, html_reescritura(rw))
+    Base.show(io::IO, ::MIME"text/html", f::FallaDPO) = print(io, html_falla(f))
+
     "Los elementos de G que se borran: las imágenes de lo que está en L pero no viene de K."
     a_borrar(regla::Regla, m::Morfismo) = Dict{Symbol,Vector{Int}}(
         o => sort(unique([m.comp[o][x] for x in 1:m.dom.tam[o] if !(x in regla.l.comp[o])])) for o in m.dom.esquema.objetos)
@@ -3088,6 +3102,7 @@ begin
         campo::Function
         puertos::Vector{Int}
     end
+    Base.show(io::IO, ::MIME"text/html", s::Sistema) = print(io, html_sistema(s))       # así se muestra
 
     "Un diagrama de cableado no dirigido: a qué unión va cada puerto de cada caja, y qué uniones se exponen."
     struct Diagrama
@@ -3574,6 +3589,9 @@ begin
     "`cuantos(1, \"flecha\", \"flechas\")` da \"1 flecha\"; con otro número, el plural."
     cuantos(n, singular, plural) = "$n " * (n == 1 ? singular : plural)
 
+    "Escribe un camino como texto: `refl ⨟ src`, o `id_V` si es el camino vacío."
+    texto_camino(c, o) = isempty(c) ? "id_$o" : join(string.(c), " ⨟ ")
+
     aviso(tipo, titulo, mensaje) = Markdown.MD(Markdown.Admonition(tipo, titulo, [Markdown.parse(mensaje)]))
     html_de(c) = sprint(show, MIME("text/html"), c)
     plegable(titulo, contenido) = HTML("<details class=\"plegable\"><summary>$titulo</summary>" * html_de(contenido) * "</details>")
@@ -3626,6 +3644,10 @@ begin
     FUENTE_SVG = "'CM Serif', 'Latin Modern Roman', 'CMU Serif', Georgia, serif"
     RV = 13.0
     f2(x) = string(round(Float64(x); digits = 1))
+
+    flecha_de(S, f::Symbol) = S.flechas[findfirst(x -> x.nombre == f, S.flechas)]
+    es_grafica(X) = all(o -> haskey(X.tam, o), (:V, :A)) && all(f -> haskey(X.fun, f), (:src, :tgt))
+    es_petri(X) = all(f -> haskey(X.fun, f), (:is, :it, :os, :ot))
 
     "Posiciones de los vértices: las guardadas en la instancia o, si no hay, en círculo."
     function posiciones_de(X)
@@ -3721,9 +3743,6 @@ end;
 
 # ╔═╡ 0541ab2b-82fd-5ded-9c54-94bf4ead7414
 begin
-    flecha_de(S::Esquema, f::Symbol) = S.flechas[findfirst(x -> x.nombre == f, S.flechas)]
-    es_grafica(X) = :V in X.esquema.objetos && :A in X.esquema.objetos && haskey(X.fun, :src) && haskey(X.fun, :tgt)
-
     "Gráfica dirigida con `nv` vértices y flechas `src[k] → tgt[k]`."
     grafica(nv, src, tgt; kw...) = instancia(GRAFICA; V = nv, A = length(src), src = src, tgt = tgt, kw...)
 
@@ -3763,6 +3782,7 @@ begin
         filas::Vector{Tuple{String,Int,Int}}
     end
     todo_bien(c::Comprobacion) = all(f[3] == 0 for f in c.filas)
+    Base.show(io::IO, ::MIME"text/html", c::Comprobacion) = print(io, html_comprobacion(c))
 end;
 
 # ╔═╡ f146ffc5-08d7-5d53-9de3-9b7fe037571d
@@ -4034,12 +4054,18 @@ begin
         end
     end
 
-    "Elementos SVG de una gráfica (dirigida, reflexiva o simétrica)."
+    "Elementos SVG de una gráfica (dirigida, reflexiva, simétrica o con triángulos rellenos)."
     function svg_grafica(X; pos = posiciones_de(X), fantasma = false,
                          color_v = color_de, color_a = color_de, grosor = 1.9, rotulos = false)
         geos = geo_de_flechas(X, pos)
         dirigida = !haskey(X.fun, :inv)
         io = IOBuffer()
+        if all(k -> haskey(X.fun, k), (:c0, :c1, :c2)) && !fantasma        # el relleno de cada triángulo
+            for t in 1:X.tam[:T]
+                esquinas = (X.fun[:src][X.fun[:c2][t]], X.fun[:tgt][X.fun[:c2][t]], X.fun[:tgt][X.fun[:c0][t]])
+                print(io, "<polygon points=\"", join(["$(f2(pos[v][1])),$(f2(pos[v][2]))" for v in esquinas], " "), "\" fill=\"", color_de(t + 4), "\" fill-opacity=\".18\"/>")
+            end
+        end
         for a in aristas_visibles(X)
             g = geos[a]
             tenue = es_refl(X, a)
@@ -4070,6 +4096,35 @@ begin
     dibujar(X; ancho = 520, alto = 280, kw...) =
         HTML(lienzo_svg(svg_grafica(X; pos = encajar(posiciones_de(X), 0, 0, ancho, alto), kw...); ancho = ancho, alto = alto))
 
+    """
+    Una red de Petri: los lugares son redondos y las transiciones cuadradas. Los `nombres` y las
+    posiciones `pos` de la instancia van en ese orden: primero los lugares, luego las transiciones.
+    """
+    function svg_petri(X; ancho = 520, alto = 190)
+        nS, nT = X.tam[:S], X.tam[:T]
+        pos = length(X.pos) == nS + nT ? X.pos :
+            vcat([(ancho * (k - 0.5) / nS, 50.0) for k in 1:nS], [(ancho * (k - 0.5) / nT, 145.0) for k in 1:nT])
+        nombre(k) = length(X.nombres) == nS + nT ? X.nombres[k] : string(k <= nS ? k : k - nS)
+        arcos = vcat([(X.fun[:is][i], nS + X.fun[:it][i]) for i in 1:X.tam[:I]],
+                     [(nS + X.fun[:ot][o], X.fun[:os][o]) for o in 1:X.tam[:O]])
+        io = IOBuffer()
+        for ((s, _), g) in zip(arcos, geometrias(arcos, pos; r = 20.0, sep = 34.0))
+            col = s <= nS ? color_de(s) : TINTA                 # las entradas, del color de su lugar
+            print(io, "<path d=\"", trazo(g), "\" fill=\"none\" stroke=\"", col, "\" stroke-width=\"1.8\"/><path d=\"", punta(g), "\" fill=\"", col, "\"/>")
+        end
+        for k in 1:nS+nT
+            x, y = pos[k]
+            if k <= nS
+                print(io, """<circle cx="$(f2(x))" cy="$(f2(y))" r="19" fill="$(color_de(k))" stroke="white" stroke-width="1.6"/>""",
+                    texto_svg(x, y + 6, escapar_html(nombre(k)); tam = 17, estilo = "italic", color = "white"))
+            else
+                print(io, """<rect x="$(f2(x - 16))" y="$(f2(y - 16))" width="32" height="32" rx="3" fill="#f4efe4" stroke="$TINTA" stroke-width="1.6"/>""",
+                    texto_svg(x, y + 42, escapar_html(nombre(k)); tam = 15, estilo = "italic"))
+            end
+        end
+        lienzo_svg(String(take!(io)); ancho = ancho, alto = alto)
+    end
+
     "Tabla con los datos de una instancia: lo que ve la computadora."
     function tabla_datos(X)
         filas = join(["<tr><th>$o</th><td>{" * join(1:X.tam[o], ", ") * "}</td></tr>" for o in X.esquema.objetos])
@@ -4079,22 +4134,25 @@ begin
         "<table class=\"datos\">$filas</table>"
     end
 
-    function Base.show(io::IO, ::MIME"text/html", X::Instancia)
-        malos = errores(X)
+    "Cómo se muestra una instancia: su dibujo (si sabemos dibujarla) y la tabla de sus datos."
+    function html_instancia(X, malos = String[])
         estado = isempty(malos) ? "<span class=\"ok\">✓ válida</span>" : "<span class=\"mal\">✗ no es una instancia</span>"
         dibujo = if !isempty(malos)
             "<div class=\"problemas\"><i>No se puede dibujar:</i><ul>" * join(["<li>$(en_linea(m))</li>" for m in malos]) * "</ul></div>"
         elseif es_grafica(X)
             lienzo_svg(svg_grafica(X; pos = encajar(posiciones_de(X), 0, 0, 520, 280)); alto = 280)
+        elseif es_petri(X)
+            svg_petri(X)
         else
             ""
         end
-        print(io, """<div class="instancia"><div class="instancia-titulo">Instancia de <i>$(X.esquema.nombre)</i> $estado</div>
-            <div class="instancia-cuerpo"><div>$dibujo</div><div><div class="mini-titulo">Lo que ve la computadora</div>$(tabla_datos(X))</div></div></div>""")
+        """<div class="instancia"><div class="instancia-titulo">Instancia de <i>$(X.esquema.nombre)</i> $estado</div>
+            <div class="instancia-cuerpo">$(isempty(dibujo) ? "" : "<div>$dibujo</div>")<div><div class="mini-titulo">Lo que ve la computadora</div>$(tabla_datos(X))</div></div></div>"""
     end
 
     # ═════════════ EL ESQUEMA DIBUJADO (flechas gordas) ═════════════
-    function Base.show(io::IO, ::MIME"text/html", S::Esquema)
+    "Cómo se muestra un esquema: sus objetos en esferas, sus flechas gordas y sus ecuaciones."
+    function html_esquema(S)
         n = length(S.objetos)
         pos = n <= 3 ? [(n == 1 ? 260.0 : 110 + 300 * (k - 1) / (n - 1), 110.0) for k in 1:n] :
                        [(260 + 170cos(2π * (k - 1) / n - π / 2), 120 + 78sin(2π * (k - 1) / n - π / 2)) for k in 1:n]
@@ -4118,7 +4176,7 @@ begin
         end
         ecs = isempty(S.ecuaciones) ? "<i class=\"tenue\">sin ecuaciones</i>" :
             join(["<code>$(texto_camino(e.izq, e.objeto)) = $(texto_camino(e.der, e.objeto))</code>" for e in S.ecuaciones], " &nbsp; ")
-        print(io, """<div class="instancia"><div class="instancia-titulo">Esquema <i>$(S.nombre)</i></div>""",
+        string("""<div class="instancia"><div class="instancia-titulo">Esquema <i>$(S.nombre)</i></div>""",
             lienzo_svg(String(take!(cuerpo)); ancho = 520, alto = n <= 3 ? 210 : 250),
             """<div class="ecuaciones">Ecuaciones: $ecs</div></div>""")
     end
@@ -4164,24 +4222,25 @@ begin
         "<table class=\"datos\">$filas</table>"
     end
 
-    function Base.show(io::IO, ::MIME"text/html", α::Morfismo)
-        malos = fallas_naturalidad(α)
+    "Cómo se muestra un morfismo: animado si es de gráficas, y siempre con la tabla de sus componentes."
+    function html_morfismo(α, malos = String[])
         if isempty(malos)
-            tipo = es_isomorfismo(α) ? "Un <i>isomorfismo</i>" : es_inyectivo(α) ? "Una <i>inyección</i>" : "Un <i>morfismo</i>"
-            print(io, """<div class="instancia"><div class="instancia-titulo">$tipo <span class="ok">✓ todos los cuadrados conmutan</span></div>""",
+            inyectivo = all(allunique, values(α.comp))
+            tipo = inyectivo && α.dom.tam == α.cod.tam ? "Un <i>isomorfismo</i>" : inyectivo ? "Una <i>inyección</i>" : "Un <i>morfismo</i>"
+            string("""<div class="instancia"><div class="instancia-titulo">$tipo <span class="ok">✓ todos los cuadrados conmutan</span></div>""",
                 es_grafica(α.dom) ? animar_morfismo(α) : "", tabla_componentes(α), "</div>")
         else
-            print(io, """<div class="instancia"><div class="instancia-titulo">No es un morfismo <span class="mal">✗</span></div><div class="problemas"><ul>""",
+            string("""<div class="instancia"><div class="instancia-titulo">No es un morfismo <span class="mal">✗</span></div><div class="problemas"><ul>""",
                 join(["<li>$(en_linea(m))</li>" for m in malos]), "</ul></div>", tabla_componentes(α), "</div>")
         end
     end
 
     "Galería de morfismos (se dibujan a lo más 12)."
-    function Base.show(io::IO, ::MIME"text/html", lista::AbstractVector{Morfismo})
-        isempty(lista) && return print(io, """<div class="vacio">∅ — no hay ningún morfismo (la lista está vacía)</div>""")
+    function html_galeria(lista)
+        isempty(lista) && return """<div class="vacio">∅ — no hay ningún morfismo (la lista está vacía)</div>"""
         tarjetas = [("<div class=\"galeria-morfismo\">($k)" * (es_grafica(α.dom) ? animar_morfismo(α; ancho = 460) : tabla_componentes(α)) * "</div>") for (k, α) in enumerate(first(lista, 12))]
         extra = length(lista) > 12 ? " (se muestran 12)" : ""
-        print(io, """<div class="contador">$(cuantos(length(lista), "morfismo", "morfismos"))$extra</div><div class="galeria-morfismos">$(join(tarjetas))</div>""")
+        """<div class="contador">$(cuantos(length(lista), "morfismo", "morfismos"))$extra</div><div class="galeria-morfismos">$(join(tarjetas))</div>"""
     end
 
     # ═════════════ PUSHOUT ANIMADO ═════════════
@@ -4214,10 +4273,10 @@ begin
         lienzo_svg(String(take!(io)); ancho = 560, alto = 310, anim = true)
     end
 
-    function Base.show(io::IO, ::MIME"text/html", po::Pushout)
+    function html_pushout(po)
         P = po.objeto
         resumen = join(["$(P.tam[o]) en $o" for o in P.esquema.objetos], ", ")
-        print(io, """<div class="instancia"><div class="instancia-titulo">Pushout de <i>X</i> ← <i>K</i> → <i>Y</i> <span class="ok">$resumen</span></div>""",
+        string("""<div class="instancia"><div class="instancia-titulo">Pushout de <i>X</i> ← <i>K</i> → <i>Y</i> <span class="ok">$resumen</span></div>""",
             es_grafica(P) ? animar_pushout(po) : tabla_datos(P),
             """<div class="mini-titulo">Los vértices con anillo dorado vienen de la parte común K: por eso se funden.</div></div>""")
     end
@@ -4286,24 +4345,24 @@ begin
         lienzo_svg(String(take!(io)); ancho = 560, alto = 320, anim = true)
     end
 
-    function Base.show(io::IO, ::MIME"text/html", rw::Reescritura)
+    function html_reescritura(rw)
         nb = sum(length(v) for v in values(rw.borrados))
         G, H = rw.m.cod, rw.H
-        print(io, """<div class="instancia"><div class="instancia-titulo">Reescritura de doble pushout <span class="ok">✓ se cumplen las condiciones de pegado</span></div>""",
+        string("""<div class="instancia"><div class="instancia-titulo">Reescritura de doble pushout <span class="ok">✓ se cumplen las condiciones de pegado</span></div>""",
             es_grafica(H) ? animar_reescritura(rw) : "<div class=\"lado-a-lado\"><div><div class=\"mini-titulo\">Antes (G)</div>$(tabla_datos(G))</div><div><div class=\"mini-titulo\">Después (H)</div>$(tabla_datos(H))</div></div>",
             """<div class="mini-titulo">En rojo lo que se borra, en verde lo que se agrega. $(nb == 1 ? "Se borró 1 elemento" : "Se borraron $nb elementos"). Resultado: """ *
             join(["$(H.tam[o]) en $o" for o in H.esquema.objetos], ", ") * ".</div></div>")
     end
 
-    function Base.show(io::IO, ::MIME"text/html", f::FallaDPO)
-        print(io, """<div class="falla"><b>La regla no se puede aplicar con esta coincidencia:</b> no existe el complemento del pushout.<ul>""",
+    function html_falla(f)
+        string("""<div class="falla"><b>La regla no se puede aplicar con esta coincidencia:</b> no existe el complemento del pushout.<ul>""",
             join(["<li>$(en_linea(p))</li>" for p in f.problemas]),
             "</ul><i>No es un caso especial programado a mano: por el Teorema 7.4, el complemento existe exactamente cuando se cumplen las dos condiciones de pegado.</i></div>")
     end
 
-    function Base.show(io::IO, ::MIME"text/html", c::Comprobacion)
+    function html_comprobacion(c)
         filas = join(["<tr><td class=\"$(f[3] == 0 ? "ok" : "mal")\">$(f[3] == 0 ? "✓" : "✗")</td><td>$(en_linea(f[1]))</td><td class=\"num\">$(cuantos(f[2], "caso", "casos"))$(f[3] > 0 ? " · $(cuantos(f[3], "falla", "fallas"))" : "")</td></tr>" for f in c.filas])
-        print(io, """<div class="comprobacion"><div class="comp-titulo">Comprobación: $(en_linea(c.titulo))</div><table>$filas</table></div>""")
+        """<div class="comprobacion"><div class="comp-titulo">Comprobación: $(en_linea(c.titulo))</div><table>$filas</table></div>"""
     end
 end;
 
@@ -4403,8 +4462,8 @@ begin
         HTML(lienzo_svg(String(take!(io)); ancho = W, alto = H))
     end
 
-    function Base.show(io::IO, ::MIME"text/html", s::Sistema)
-        print(io, """<div class="instancia"><div class="instancia-titulo">Sistema abierto <span class="ok">$(cuantos(length(s.estados), "estado", "estados")) · $(cuantos(length(s.puertos), "puerto", "puertos"))</span></div><div class="tx">Estados: """,
+    function html_sistema(s)
+        string("""<div class="instancia"><div class="instancia-titulo">Sistema abierto <span class="ok">$(cuantos(length(s.estados), "estado", "estados")) · $(cuantos(length(s.puertos), "puerto", "puertos"))</span></div><div class="tx">Estados: """,
             join(["<i>$e</i>" for e in s.estados], ", "), ". Puertos expuestos: ",
             join(["<i>$(s.estados[p])</i>" for p in s.puertos], ", "), ".</div></div>")
     end
