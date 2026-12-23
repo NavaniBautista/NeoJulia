@@ -1,6 +1,16 @@
 ### A Pluto.jl notebook ###
 # v1.0.4
 
+#> [frontmatter]
+#> title = "Pensar en relaciones"
+#> description = "De las gráficas a las categorías, con Julia: una lectura comentada e interactiva de «Relational Thinking»."
+#> date = "2026-12-22"
+#> language = "es"
+#> tags = ["teoría de categorías", "gráficas", "pushouts", "sistemas dinámicos", "Julia"]
+#> 
+#>     [[frontmatter.author]]
+#>     name = "NeoCats"
+
 using Markdown
 using InteractiveUtils
 
@@ -74,6 +84,7 @@ pluto-output .markdown, pluto-output .tx, .tx {
   font-variant-ligatures: common-ligatures;
 }
 pluto-output .markdown p, pluto-output .markdown li { text-align: justify; hyphens: auto; }
+pluto-output .markdown li:has(> a), pluto-output .markdown li:has(> p > a) { text-align: left; }
 pluto-output .markdown p { margin: .55em 0; }
 pluto-output .markdown strong { font-weight: bold; }
 pluto-output .markdown em { font-style: italic; }
@@ -250,6 +261,9 @@ pluto-output details.plegable[open] summary { margin-bottom: .5em; }
 .casilla input { font-family: var(--tt); font-size: 1rem; padding: .22em .5em; border: 1px solid var(--tinta-suave); border-radius: 3px; background: var(--papel); color: var(--tinta); }
 .casillas button, .cuadros button { font-family: var(--tex); font-size: 1rem; padding: .16em .8em; border: 1px solid var(--tinta-suave); border-radius: 3px; background: var(--papel); color: var(--tinta); cursor: pointer; }
 .casillas button:hover, .cuadros button:hover:not(:disabled), .editor button:hover { background: var(--papel-2); }
+.examen ol { margin: 0; padding: 0 0 0 1.5em; font-family: var(--tex); font-size: 1.13rem; }
+.examen li { margin: 0 0 1.1em; }
+.examen .marcador { font-family: var(--tex); font-variant: small-caps; letter-spacing: .04em; font-size: 1.15rem; text-align: right; border-top: 1.2px solid var(--regla); padding-top: .4em; }
 .cuadros { margin: .8em 0; }
 .cuadros .mando { display: flex; flex-wrap: wrap; gap: .3em .6em; align-items: center; justify-content: center; font-family: var(--tex); font-size: 1.08rem; color: var(--tinta); margin-bottom: .5em; }
 .cuadros .mando label { display: inline-flex; align-items: center; gap: .6em; }
@@ -489,7 +503,7 @@ html"""
     <text x="260" y="325" text-anchor="middle" font-size="17" fill="var(--tinta)" font-family="'CM Serif', 'Latin Modern Roman', 'CMU Serif', Georgia, serif">
       <tspan font-style="italic">f</tspan> ⨟ <tspan font-style="italic">i</tspan><tspan font-size="12" dy="4" font-style="italic">X</tspan><tspan dy="-4"> = </tspan><tspan font-style="italic">g</tspan> ⨟ <tspan font-style="italic">i</tspan><tspan font-size="12" dy="4" font-style="italic">Y</tspan></text>
   </svg></div>
-  <div class="fecha">Octubre de 2026</div>
+  <div class="fecha">Octubre de 2026 · Edición revisada: diciembre de 2026</div>
 </div>
 <div class="resumen-portada">
   <div class="titulo">Resumen</div>
@@ -498,12 +512,13 @@ html"""
   llega a las <i>categorías</i> y termina con la reescritura de doble pushout, que permite «buscar y reemplazar» en una
   gráfica sin dejar flechas colgantes. Cada definición aparece tres veces: como idea, como enunciado preciso y como
   código de Julia que la comprueba. Un último capítulo lleva las mismas ideas al nivel de una tesis doctoral:
-  componer sistemas dinámicos pegando con pushouts. Todo está escrito en Julia puro, sin paquetes.
+  componer sistemas dinámicos —zorros y conejos, una epidemia— pegando con pushouts. Todo está escrito en Julia
+  puro, sin paquetes, y casi todo se puede tocar desde la página: sin instalar nada.
 </div>
 """
 
 # ╔═╡ def5f5ea-bea9-59d3-83a7-2026da817772
-html"""<div class="indice-general"><h2>Índice</h2><div class="linea cap" data-t="Gráficas dirigidas"><span class="n">0</span><span class="t">Gráficas dirigidas</span><span class="puntos"></span></div><div class="linea sec" data-t="0.1 ¿Qué es una gráfica dirigida?"><span class="n">0.1</span><span class="t">¿Qué es una gráfica dirigida?</span><span class="puntos"></span></div><div class="linea sec" data-t="0.2 ¿Por qué gráficas dirigidas?"><span class="n">0.2</span><span class="t">¿Por qué gráficas dirigidas?</span><span class="puntos"></span></div><div class="linea cap" data-t="Datos"><span class="n">1</span><span class="t">Datos</span><span class="puntos"></span></div><div class="linea sec" data-t="1.1 Introducción"><span class="n">1.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="1.2 Mapas de origen y destino"><span class="n">1.2</span><span class="t">Mapas de origen y destino</span><span class="puntos"></span></div><div class="linea sec" data-t="1.3 La importancia de encontrar la abstracción correcta"><span class="n">1.3</span><span class="t">La importancia de encontrar la abstracción correcta</span><span class="puntos"></span></div><div class="linea cap" data-t="Sistemas dinámicos con Kiki y Bouba"><span class="n">2</span><span class="t">Sistemas dinámicos con Kiki y Bouba</span><span class="puntos"></span></div><div class="linea sec" data-t="2.1 Introducción"><span class="n">2.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="2.2 Gráficas que cobran vida"><span class="n">2.2</span><span class="t">Gráficas que cobran vida</span><span class="puntos"></span></div><div class="linea sec" data-t="2.3 Focos"><span class="n">2.3</span><span class="t">Focos</span><span class="puntos"></span></div><div class="linea sec" data-t="2.4 Kiki y Bouba"><span class="n">2.4</span><span class="t">Kiki y Bouba</span><span class="puntos"></span></div><div class="linea sec" data-t="2.5 Resumen"><span class="n">2.5</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Planos (I)"><span class="n">3</span><span class="t">Planos (I)</span><span class="puntos"></span></div><div class="linea sec" data-t="3.1 Introducción"><span class="n">3.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="3.2 Planos"><span class="n">3.2</span><span class="t">Planos</span><span class="puntos"></span></div><div class="linea sec" data-t="3.3 Resumen"><span class="n">3.3</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Planos (II)"><span class="n">4</span><span class="t">Planos (II)</span><span class="puntos"></span></div><div class="linea sec" data-t="4.1 Introducción"><span class="n">4.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="4.2 Gráficas reflexivas (en teoría)"><span class="n">4.2</span><span class="t">Gráficas reflexivas (en teoría)</span><span class="puntos"></span></div><div class="linea sec" data-t="4.3 Gráficas no dirigidas"><span class="n">4.3</span><span class="t">Gráficas no dirigidas</span><span class="puntos"></span></div><div class="linea sec" data-t="4.4 Otros esquemas"><span class="n">4.4</span><span class="t">Otros esquemas</span><span class="puntos"></span></div><div class="linea sec" data-t="4.5 Resumen"><span class="n">4.5</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Categorías"><span class="n">5</span><span class="t">Categorías</span><span class="puntos"></span></div><div class="linea sec" data-t="5.1 Introducción"><span class="n">5.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="5.2 Inyecciones de gráficas"><span class="n">5.2</span><span class="t">Inyecciones de gráficas</span><span class="puntos"></span></div><div class="linea sec" data-t="5.3 Morfismos de gráficas"><span class="n">5.3</span><span class="t">Morfismos de gráficas</span><span class="puntos"></span></div><div class="linea sec" data-t="5.4 La categoría de instancias"><span class="n">5.4</span><span class="t">La categoría de instancias</span><span class="puntos"></span></div><div class="linea sec" data-t="5.5 Resumen"><span class="n">5.5</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Combinar gráficas"><span class="n">6</span><span class="t">Combinar gráficas</span><span class="puntos"></span></div><div class="linea sec" data-t="6.1 Introducción"><span class="n">6.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="6.2 Combinar gráficas con memes"><span class="n">6.2</span><span class="t">Combinar gráficas con memes</span><span class="puntos"></span></div><div class="linea sec" data-t="6.3 ¿Qué es un pushout?"><span class="n">6.3</span><span class="t">¿Qué es un pushout?</span><span class="puntos"></span></div><div class="linea sec" data-t="6.4 ¡Hora de rompecabezas!"><span class="n">6.4</span><span class="t">¡Hora de rompecabezas!</span><span class="puntos"></span></div><div class="linea sec" data-t="6.5 Pushouts en AlgebraicJulia"><span class="n">6.5</span><span class="t">Pushouts en AlgebraicJulia</span><span class="puntos"></span></div><div class="linea sec" data-t="6.6 Resumen"><span class="n">6.6</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Gráficas que evolucionan"><span class="n">7</span><span class="t">Gráficas que evolucionan</span><span class="puntos"></span></div><div class="linea sec" data-t="7.1 Introducción"><span class="n">7.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="7.2 Cómo especificar «buscar y reemplazar»"><span class="n">7.2</span><span class="t">Cómo especificar «buscar y reemplazar»</span><span class="puntos"></span></div><div class="linea sec" data-t="7.3 Encontrar una coincidencia"><span class="n">7.3</span><span class="t">Encontrar una coincidencia</span><span class="puntos"></span></div><div class="linea sec" data-t="7.4 Borrar vértices y aristas"><span class="n">7.4</span><span class="t">Borrar vértices y aristas</span><span class="puntos"></span></div><div class="linea sec" data-t="7.5 Agregar vértices y aristas"><span class="n">7.5</span><span class="t">Agregar vértices y aristas</span><span class="puntos"></span></div><div class="linea sec" data-t="7.6 Algunos usos de buscar y reemplazar en gráficas"><span class="n">7.6</span><span class="t">Algunos usos de buscar y reemplazar en gráficas</span><span class="puntos"></span></div><div class="linea sec" data-t="7.7 Buscar y reemplazar en AlgebraicJulia"><span class="n">7.7</span><span class="t">Buscar y reemplazar en AlgebraicJulia</span><span class="puntos"></span></div><div class="linea sec" data-t="7.8 Pensar relacionalmente es difícil, pero vale la pena"><span class="n">7.8</span><span class="t">Pensar relacionalmente es difícil, pero vale la pena</span><span class="puntos"></span></div><div class="linea sec" data-t="7.9 Resumen"><span class="n">7.9</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Una mirada más allá: modelos del mundo que evolucionan"><span class="n">8</span><span class="t">Una mirada más allá: modelos del mundo que evolucionan</span><span class="puntos"></span></div><div class="linea sec" data-t="8.1 Introducción"><span class="n">8.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="8.2 La configuración de un cubo"><span class="n">8.2</span><span class="t">La configuración de un cubo</span><span class="puntos"></span></div><div class="linea sec" data-t="8.3 Trabajar en una cocina"><span class="n">8.3</span><span class="t">Trabajar en una cocina</span><span class="puntos"></span></div><div class="linea sec" data-t="8.4 Resumen"><span class="n">8.4</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Nivel tesis: componer sistemas dinámicos"><span class="n">9</span><span class="t">Nivel tesis: componer sistemas dinámicos</span><span class="puntos"></span></div><div class="linea sec" data-t="9.1 Dos estilos de composición"><span class="n">9.1</span><span class="t">Dos estilos de composición</span><span class="puntos"></span></div><div class="linea sec" data-t="9.2 Sistemas abiertos y diagramas"><span class="n">9.2</span><span class="t">Sistemas abiertos y diagramas</span><span class="puntos"></span></div><div class="linea sec" data-t="9.3 Lotka–Volterra armado con tres piezas"><span class="n">9.3</span><span class="t">Lotka–Volterra armado con tres piezas</span><span class="puntos"></span></div><div class="linea sec" data-t="9.4 Composición jerárquica: la funtorialidad, comprobada"><span class="n">9.4</span><span class="t">Composición jerárquica: la funtorialidad, comprobada</span><span class="puntos"></span></div><div class="linea sec" data-t="9.5 El método de Euler es una transformación natural"><span class="n">9.5</span><span class="t">El método de Euler es una transformación natural</span><span class="puntos"></span></div><div class="linea sec" data-t="9.6 Resumen"><span class="n">9.6</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Glosario"><span class="n">Apéndice A</span><span class="t">Glosario</span><span class="puntos"></span></div><div class="linea cap" data-t="Referencias"><span class="n">Apéndice B</span><span class="t">Referencias</span><span class="puntos"></span></div><div class="linea cap" data-t="Detrás del telón"><span class="n">Apéndice C</span><span class="t">Detrás del telón</span><span class="puntos"></span></div><script>
+html"""<div class="indice-general"><h2>Índice</h2><div class="linea cap" data-t="Gráficas dirigidas"><span class="n">0</span><span class="t">Gráficas dirigidas</span><span class="puntos"></span></div><div class="linea sec" data-t="0.1 ¿Qué es una gráfica dirigida?"><span class="n">0.1</span><span class="t">¿Qué es una gráfica dirigida?</span><span class="puntos"></span></div><div class="linea sec" data-t="0.2 ¿Por qué gráficas dirigidas?"><span class="n">0.2</span><span class="t">¿Por qué gráficas dirigidas?</span><span class="puntos"></span></div><div class="linea cap" data-t="Datos"><span class="n">1</span><span class="t">Datos</span><span class="puntos"></span></div><div class="linea sec" data-t="1.1 Introducción"><span class="n">1.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="1.2 Mapas de origen y destino"><span class="n">1.2</span><span class="t">Mapas de origen y destino</span><span class="puntos"></span></div><div class="linea sec" data-t="1.3 La importancia de encontrar la abstracción correcta"><span class="n">1.3</span><span class="t">La importancia de encontrar la abstracción correcta</span><span class="puntos"></span></div><div class="linea cap" data-t="Sistemas dinámicos con Kiki y Bouba"><span class="n">2</span><span class="t">Sistemas dinámicos con Kiki y Bouba</span><span class="puntos"></span></div><div class="linea sec" data-t="2.1 Introducción"><span class="n">2.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="2.2 Gráficas que cobran vida"><span class="n">2.2</span><span class="t">Gráficas que cobran vida</span><span class="puntos"></span></div><div class="linea sec" data-t="2.3 Focos"><span class="n">2.3</span><span class="t">Focos</span><span class="puntos"></span></div><div class="linea sec" data-t="2.4 Kiki y Bouba"><span class="n">2.4</span><span class="t">Kiki y Bouba</span><span class="puntos"></span></div><div class="linea sec" data-t="2.5 Resumen"><span class="n">2.5</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Planos (I)"><span class="n">3</span><span class="t">Planos (I)</span><span class="puntos"></span></div><div class="linea sec" data-t="3.1 Introducción"><span class="n">3.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="3.2 Planos"><span class="n">3.2</span><span class="t">Planos</span><span class="puntos"></span></div><div class="linea sec" data-t="3.3 Resumen"><span class="n">3.3</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Planos (II)"><span class="n">4</span><span class="t">Planos (II)</span><span class="puntos"></span></div><div class="linea sec" data-t="4.1 Introducción"><span class="n">4.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="4.2 Gráficas reflexivas (en teoría)"><span class="n">4.2</span><span class="t">Gráficas reflexivas (en teoría)</span><span class="puntos"></span></div><div class="linea sec" data-t="4.3 Gráficas no dirigidas"><span class="n">4.3</span><span class="t">Gráficas no dirigidas</span><span class="puntos"></span></div><div class="linea sec" data-t="4.4 Otros esquemas"><span class="n">4.4</span><span class="t">Otros esquemas</span><span class="puntos"></span></div><div class="linea sec" data-t="4.5 Resumen"><span class="n">4.5</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Categorías"><span class="n">5</span><span class="t">Categorías</span><span class="puntos"></span></div><div class="linea sec" data-t="5.1 Introducción"><span class="n">5.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="5.2 Inyecciones de gráficas"><span class="n">5.2</span><span class="t">Inyecciones de gráficas</span><span class="puntos"></span></div><div class="linea sec" data-t="5.3 Morfismos de gráficas"><span class="n">5.3</span><span class="t">Morfismos de gráficas</span><span class="puntos"></span></div><div class="linea sec" data-t="5.4 La categoría de instancias"><span class="n">5.4</span><span class="t">La categoría de instancias</span><span class="puntos"></span></div><div class="linea sec" data-t="5.5 Resumen"><span class="n">5.5</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Combinar gráficas"><span class="n">6</span><span class="t">Combinar gráficas</span><span class="puntos"></span></div><div class="linea sec" data-t="6.1 Introducción"><span class="n">6.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="6.2 Combinar gráficas con memes"><span class="n">6.2</span><span class="t">Combinar gráficas con memes</span><span class="puntos"></span></div><div class="linea sec" data-t="6.3 ¿Qué es un pushout?"><span class="n">6.3</span><span class="t">¿Qué es un pushout?</span><span class="puntos"></span></div><div class="linea sec" data-t="6.4 ¡Hora de rompecabezas!"><span class="n">6.4</span><span class="t">¡Hora de rompecabezas!</span><span class="puntos"></span></div><div class="linea sec" data-t="6.5 Pushouts en AlgebraicJulia"><span class="n">6.5</span><span class="t">Pushouts en AlgebraicJulia</span><span class="puntos"></span></div><div class="linea sec" data-t="6.6 Resumen"><span class="n">6.6</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Gráficas que evolucionan"><span class="n">7</span><span class="t">Gráficas que evolucionan</span><span class="puntos"></span></div><div class="linea sec" data-t="7.1 Introducción"><span class="n">7.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="7.2 Cómo especificar «buscar y reemplazar»"><span class="n">7.2</span><span class="t">Cómo especificar «buscar y reemplazar»</span><span class="puntos"></span></div><div class="linea sec" data-t="7.3 Encontrar una coincidencia"><span class="n">7.3</span><span class="t">Encontrar una coincidencia</span><span class="puntos"></span></div><div class="linea sec" data-t="7.4 Borrar vértices y aristas"><span class="n">7.4</span><span class="t">Borrar vértices y aristas</span><span class="puntos"></span></div><div class="linea sec" data-t="7.5 Agregar vértices y aristas"><span class="n">7.5</span><span class="t">Agregar vértices y aristas</span><span class="puntos"></span></div><div class="linea sec" data-t="7.6 Algunos usos de buscar y reemplazar en gráficas"><span class="n">7.6</span><span class="t">Algunos usos de buscar y reemplazar en gráficas</span><span class="puntos"></span></div><div class="linea sec" data-t="7.7 Buscar y reemplazar en AlgebraicJulia"><span class="n">7.7</span><span class="t">Buscar y reemplazar en AlgebraicJulia</span><span class="puntos"></span></div><div class="linea sec" data-t="7.8 Pensar relacionalmente es difícil, pero vale la pena"><span class="n">7.8</span><span class="t">Pensar relacionalmente es difícil, pero vale la pena</span><span class="puntos"></span></div><div class="linea sec" data-t="7.9 Resumen"><span class="n">7.9</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Una mirada más allá: modelos del mundo que evolucionan"><span class="n">8</span><span class="t">Una mirada más allá: modelos del mundo que evolucionan</span><span class="puntos"></span></div><div class="linea sec" data-t="8.1 Introducción"><span class="n">8.1</span><span class="t">Introducción</span><span class="puntos"></span></div><div class="linea sec" data-t="8.2 La configuración de un cubo"><span class="n">8.2</span><span class="t">La configuración de un cubo</span><span class="puntos"></span></div><div class="linea sec" data-t="8.3 Trabajar en una cocina"><span class="n">8.3</span><span class="t">Trabajar en una cocina</span><span class="puntos"></span></div><div class="linea sec" data-t="8.4 Resumen"><span class="n">8.4</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="Nivel tesis: componer sistemas dinámicos"><span class="n">9</span><span class="t">Nivel tesis: componer sistemas dinámicos</span><span class="puntos"></span></div><div class="linea sec" data-t="9.1 Dos estilos de composición"><span class="n">9.1</span><span class="t">Dos estilos de composición</span><span class="puntos"></span></div><div class="linea sec" data-t="9.2 Sistemas abiertos y diagramas"><span class="n">9.2</span><span class="t">Sistemas abiertos y diagramas</span><span class="puntos"></span></div><div class="linea sec" data-t="9.3 Lotka–Volterra armado con tres piezas"><span class="n">9.3</span><span class="t">Lotka–Volterra armado con tres piezas</span><span class="puntos"></span></div><div class="linea sec" data-t="9.4 Composición jerárquica: la funtorialidad, comprobada"><span class="n">9.4</span><span class="t">Composición jerárquica: la funtorialidad, comprobada</span><span class="puntos"></span></div><div class="linea sec" data-t="9.5 El método de Euler es una transformación natural"><span class="n">9.5</span><span class="t">El método de Euler es una transformación natural</span><span class="puntos"></span></div><div class="linea sec" data-t="9.6 Una epidemia armada con una red de Petri"><span class="n">9.6</span><span class="t">Una epidemia armada con una red de Petri</span><span class="puntos"></span></div><div class="linea sec" data-t="9.7 Resumen"><span class="n">9.7</span><span class="t">Resumen</span><span class="puntos"></span></div><div class="linea cap" data-t="¿Cuánto te llevas?"><span class="n">Repaso</span><span class="t">¿Cuánto te llevas?</span><span class="puntos"></span></div><div class="linea cap" data-t="Glosario"><span class="n">Apéndice A</span><span class="t">Glosario</span><span class="puntos"></span></div><div class="linea cap" data-t="Referencias"><span class="n">Apéndice B</span><span class="t">Referencias</span><span class="puntos"></span></div><div class="linea cap" data-t="Detrás del telón"><span class="n">Apéndice C</span><span class="t">Detrás del telón</span><span class="puntos"></span></div><script>
 const raiz = currentScript.parentElement;
 raiz.querySelectorAll('.linea').forEach(l => l.addEventListener('click', () => {
   const t = l.dataset.t;
@@ -770,7 +785,8 @@ Parece lo mismo, pero no lo es. Un vértice puede ser origen de muchas flechas o
 # ╔═╡ 09250e63-4c79-5135-bbb9-d7f97c1d893f
 begin
     n_flechas, n_vertices = 6, 4
-    origen_de = [sort(unique(rand(1:n_flechas, rand(0:3)))) for v in 1:n_vertices]   # listas de listas
+    # listas de listas
+    origen_de = [sort(unique(rand(1:n_flechas, rand(0:3)))) for v in 1:n_vertices]
     origenes_por_flecha = [count(lista -> a in lista, origen_de) for a in 1:n_flechas]
     (; origen_de, origenes_por_flecha)
 end
@@ -1297,7 +1313,8 @@ begin
     "Todo lo que impide que `X` sea una instancia de su esquema (vacío = es una instancia)."
     function errores(X::Instancia)
         S, malos = X.esquema, String[]
-        for f in S.flechas                          # 1. cada X(f) es una FUNCIÓN X(dom) → X(cod)
+        # 1. cada X(f) es una FUNCIÓN X(dom) → X(cod)
+        for f in S.flechas
             v = X.fun[f.nombre]
             length(v) == X.tam[f.dom] ||
                 push!(malos, "`$(f.nombre)` debe tener $(X.tam[f.dom]) valores (uno por elemento de $(f.dom)) y tiene $(length(v)).")
@@ -1307,7 +1324,8 @@ begin
             end
         end
         isempty(malos) || return malos
-        for e in S.ecuaciones, i in 1:X.tam[e.objeto]   # 2. se cumplen las ecuaciones (cap. 4)
+        # 2. se cumplen las ecuaciones (cap. 4)
+        for e in S.ecuaciones, i in 1:X.tam[e.objeto]
             a, b = aplicar(X, e.izq, i), aplicar(X, e.der, i)
             a == b || push!(malos, "La ecuación `$(texto_camino(e.izq, e.objeto)) = $(texto_camino(e.der, e.objeto))` falla en el elemento $i de $(e.objeto): un camino llega a $a y el otro a $b.")
         end
@@ -1374,10 +1392,13 @@ Las 81 son datos distintos, pero muchas son **la misma gráfica con los vértice
 
 # ╔═╡ 5f4f9ee3-23c9-5577-b413-24c5e37f574b
 let
-    funciones = [[i, j] for i in 1:3 for j in 1:3]                      # las 9 funciones {1,2} → {1,2,3}
-    todas = [grafica(3, s, t) for s in funciones for t in funciones]     # las 81 instancias
+    # las 9 funciones {1,2} → {1,2,3}
+    funciones = [[i, j] for i in 1:3 for j in 1:3]
+    # las 81 instancias
+    todas = [grafica(3, s, t) for s in funciones for t in funciones]
     formas = Instancia[]
-    for G in todas                                                       # guarda G solo si su forma es nueva
+    # guarda G solo si su forma es nueva
+    for G in todas
         any(H -> son_isomorfas(G, H), formas) || push!(formas, G)
     end
     revelar(juntar(HTML("<div class=\"mini-titulo\">$(length(todas)) instancias, pero solo $(length(formas)) formas:</div>"),
@@ -1602,7 +1623,7 @@ Si en `triangulo_relleno` cambias `c0 = [2]` por `c0 = [1]`, Julia te dirá qué
 
 ### Redes de Petri
 
-Las *redes de Petri* (Carl Adam Petri, años sesenta) modelan procesos concurrentes, reacciones químicas y epidemias: hay **lugares** ``S``, **transiciones** ``T`` y arcos de entrada ``I`` y de salida ``O``. El libro subraya que nacieron de la práctica (Petri buscaba modelar procesos químicos y concurrentes) y no como teoría matemática; pero como tienen una definición exacta, caben en un esquema. Este es el modelo epidemiológico SIR: la infección toma un susceptible y un infectado y produce dos infectados; la recuperación toma un infectado y produce un recuperado.
+Las *redes de Petri* (Carl Adam Petri, años sesenta) modelan procesos concurrentes, reacciones químicas y epidemias: hay **lugares** ``S``, **transiciones** ``T`` y arcos de entrada ``I`` y de salida ``O``. El libro subraya que nacieron de la práctica (Petri buscaba modelar procesos químicos y concurrentes) y no como teoría matemática; pero como tienen una definición exacta, caben en un esquema. Este es el modelo epidemiológico SIR: la infección toma un susceptible y un infectado y produce dos infectados; la recuperación toma un infectado y produce un recuperado. Por ahora es solo un dibujo; en la sección 9.6 lo echaremos a andar.
 """
 
 # ╔═╡ 18e42f55-7d12-532c-9746-ded6e0153d02
@@ -1801,7 +1822,8 @@ begin
     morfismo(X::Instancia, Y::Instancia; comps...) =
         Morfismo(X, Y, Dict{Symbol,Vector{Int}}(o => collect(Int, comps[o]) for o in X.esquema.objetos))
     Base.:(==)(α::Morfismo, β::Morfismo) = α.comp == β.comp
-    Base.hash(α::Morfismo, h::UInt) = hash(α.comp, h)      # iguales ⇒ mismo `hash` (lo usan `unique` y `Set`)
+    # iguales ⇒ mismo `hash` (lo usan `unique` y `Set`)
+    Base.hash(α::Morfismo, h::UInt) = hash(α.comp, h)
 
     "Los cuadrados de naturalidad que NO conmutan (vacío si `α` es un morfismo)."
     function fallas_naturalidad(α::Morfismo)
@@ -1813,8 +1835,10 @@ begin
                 return ["La componente de $o no es una función de $(X.tam[o]) elementos en $(Y.tam[o])."]
         end
         for f in S.flechas, x in 1:X.tam[f.dom]
-            arriba = α.comp[f.cod][X.fun[f.nombre][x]]    # primero f en X, luego α   (ruta de arriba)
-            abajo  = Y.fun[f.nombre][α.comp[f.dom][x]]    # primero α, luego f en Y   (ruta de abajo)
+            # primero f en X, luego α   (ruta de arriba)
+            arriba = α.comp[f.cod][X.fun[f.nombre][x]]
+            # primero α, luego f en Y   (ruta de abajo)
+            abajo  = Y.fun[f.nombre][α.comp[f.dom][x]]
             arriba == abajo ||
                 push!(malos, "El cuadrado de `$(f.nombre)` no conmuta en el elemento $x de $(f.dom): la ruta de arriba llega a $arriba y la de abajo a $abajo.")
         end
@@ -1980,7 +2004,8 @@ begin
         M
     end
     traza(M) = sum(M[i, i] for i in axes(M, 1))
-    ciclo_de(k) = grafica(k, 1:k, [2:k; 1])                  # el ciclo dirigido de k flechas
+    # el ciclo dirigido de k flechas
+    ciclo_de(k) = grafica(k, 1:k, [2:k; 1])
 
     lado_a_lado([dibujar_matriz(matriz(trifuerza)^k, k == 1 ? "M" : "M^$k") for k in 1:3]...)
 end
@@ -2039,7 +2064,8 @@ md"""
 let
     hoja_fig = reflexiva(2, [1], [2])                       # como en la figura
     estrella_fig = reflexiva(4, [1, 1, 1], [2, 3, 4])
-    hoja_cod = reflexiva(2, [1, 1], [1, 2])                 # como en el código: lazo extra
+    # como en el código: lazo extra
+    hoja_cod = reflexiva(2, [1, 1], [1, 2])
     estrella_cod = reflexiva(4, [1, 1, 1, 1, 4], [1, 2, 3, 4, 4])
     revelar((; según_la_figura = length(morfismos(hoja_fig, estrella_fig)),
                inyecciones_según_la_figura = length(morfismos(hoja_fig, estrella_fig; inyectivo = true)),
@@ -2115,14 +2141,16 @@ begin
             der += 1; C.componer(f, C.id(f.cod)) == f || (fd += 1)       # f ⨟ id = f
         end
         for f in C.flechas, g in C.flechas
-            f.cod == g.dom || continue                                   # solo pares componibles
+            # solo pares componibles
+            f.cod == g.dom || continue
             cerrada += 1
             fg = C.componer(f, g)
             (fg.dom == f.dom && fg.cod == g.cod && fg in C.flechas) || (fc += 1)
             for h in C.flechas
                 g.cod == h.dom || continue
                 asoc += 1
-                C.componer(fg, h) == C.componer(f, C.componer(g, h)) || (fa += 1)   # asociatividad
+                # asociatividad
+                C.componer(fg, h) == C.componer(f, C.componer(g, h)) || (fa += 1)
             end
         end
         Comprobacion("axiomas de categoría en *$(C.nombre)*", [
@@ -2244,15 +2272,18 @@ La demostración es un algoritmo:
 # ╔═╡ af7c2c41-396d-5539-85e9-e8e2432f9404
 begin
     un_punto, una_flecha = grafica(1, Int[], Int[]), grafica(2, [1], [2])
-    s_yo, t_yo = morfismos(un_punto, una_flecha)               # el punto cae al inicio (s) o al final (t)
+    # el punto cae al inicio (s) o al final (t)
+    s_yo, t_yo = morfismos(un_punto, una_flecha)
 
     "Reconstruye `G` usando SOLO los morfismos que llegan a ella: nunca lee sus vectores `src` y `tgt`."
     function reconstruir(G)
         vertices = morfismos(un_punto, G)                       # V ≅ Hom(•, G)
         flechas = morfismos(una_flecha, G)                      # A ≅ Hom(•→•, G)
         cual(x) = findfirst(==(x), vertices)
-        grafica(length(vertices), [cual(componer(s_yo, a)) for a in flechas],    # src(a) = s ⨟ a
-                                  [cual(componer(t_yo, a)) for a in flechas])    # tgt(a) = t ⨟ a
+        # src(a) = s ⨟ a
+        grafica(length(vertices), [cual(componer(s_yo, a)) for a in flechas],
+                                  # tgt(a) = t ⨟ a
+                                  [cual(componer(t_yo, a)) for a in flechas])
     end
 
     let prueba = [romance, esqui, platos, reglas, trifuerza, hexagono, manos]
@@ -2443,7 +2474,8 @@ begin
         iX::Morfismo
         iY::Morfismo
     end
-    Base.show(io::IO, ::MIME"text/html", po::Pushout) = print(io, html_pushout(po))     # así se muestra
+    # así se muestra
+    Base.show(io::IO, ::MIME"text/html", po::Pushout) = print(io, html_pushout(po))
 
     """
         pegar(f, g)
@@ -2458,17 +2490,20 @@ begin
         tam = Dict{Symbol,Int}(); iX = Dict{Symbol,Vector{Int}}(); iY = Dict{Symbol,Vector{Int}}()
         for c in S.objetos
             nx, ny = X.tam[c], Y.tam[c]
-            padre = collect(1:nx+ny)                      # unión-búsqueda sobre X(c) ⊔ Y(c)
+            # unión-búsqueda sobre X(c) ⊔ Y(c)
+            padre = collect(1:nx+ny)
             raiz(a) = (while padre[a] != a; a = padre[a]; end; a)
             for k in 1:K.tam[c]                           # identificar f(k) ~ g(k)
                 a, b = raiz(f.comp[c][k]), raiz(nx + g.comp[c][k])
                 a != b && (padre[max(a, b)] = min(a, b))
             end
-            clase = Dict{Int,Int}()                       # numerar las clases: P(c) = {1,…,n}
+            # numerar las clases: P(c) = {1,…,n}
+            clase = Dict{Int,Int}()
             num = [get!(clase, raiz(a), length(clase) + 1) for a in 1:nx+ny]
             tam[c] = length(clase); iX[c] = num[1:nx]; iY[c] = num[nx+1:end]
         end
-        fun = Dict{Symbol,Vector{Int}}()                  # P(h)([z]) = [X(h)(z)]  o  [Y(h)(z)]
+        # P(h)([z]) = [X(h)(z)]  o  [Y(h)(z)]
+        fun = Dict{Symbol,Vector{Int}}()
         for h in S.flechas
             v = zeros(Int, tam[h.dom])
             for (Z, i) in ((X, iX), (Y, iY)), z in 1:Z.tam[h.dom]
@@ -2576,7 +2611,8 @@ let
     h2 = morfismo(solo_paul, amigos_Y; V = [1], A = Int[])
     h3 = morfismo(solo_paul, trio; V = [1], A = Int[])
     dos_primeras = pegar(h1, h2)
-    pegar(componer(h1, dos_primeras.iX), h3)        # el traslape ya vive en el primer pegado
+    # el traslape ya vive en el primer pegado
+    pegar(componer(h1, dos_primeras.iX), h3)
 end
 
 # ╔═╡ 98d3841f-6799-50f1-bb6b-900379fde91d
@@ -2755,8 +2791,10 @@ begin
     L_b, K_b = simetrica(3, [(2, 3)]), simetrica(2, Tuple{Int,Int}[])
     borra_punta = Regla(morfismo(K_b, L_b; V = [1, 3], A = Int[]), morfismo(K_b, K_b; V = [1, 2], A = Int[]))
     casa = simetrica(5, [(1, 2), (2, 3), (3, 4), (4, 1), (3, 5)]; pos = [(150, 70), (330, 70), (330, 220), (150, 220), (470, 220)])
-    mala = coincidencia(L_b, casa; V = [1, 3, 5], A = [9, 10])     # el 2 cae en el vértice 3 de la casa
-    buena = coincidencia(L_b, casa; V = [1, 5, 3], A = [10, 9])    # el 2 cae en la punta 5
+    # el 2 cae en el vértice 3 de la casa
+    mala = coincidencia(L_b, casa; V = [1, 3, 5], A = [9, 10])
+    # el 2 cae en la punta 5
+    buena = coincidencia(L_b, casa; V = [1, 5, 3], A = [10, 9])
     cuadros(["la mala", "la buena"]; etiqueta = "coincidencia:") do cual
         reescribir(borra_punta, cual == "la mala" ? mala : buena)
     end
@@ -2828,7 +2866,8 @@ md"""
 # ╔═╡ 774d04b4-b1da-554d-bbba-ad75bad5d99e
 let
     D_del_libro = simetrica(5, Tuple{Int,Int}[])
-    k = morfismo(K12, D_del_libro; V = [1, 1], A = Int[])     # 1 y 2 del traslape caen en el mismo vértice
+    # 1 y 2 del traslape caen en el mismo vértice
+    k = morfismo(K12, D_del_libro; V = [1, 1], A = Int[])
     P = pegar(l12, k).objeto
     (; vértices_del_pegado = P.tam[:V], vértices_de_la_anfitriona = seis.tam[:V])
 end
@@ -2950,7 +2989,8 @@ begin
         borrados::Dict{Symbol,Vector{Int}}     # elementos de G que se borran
         de_D::Dict{Symbol,Vector{Int}}         # D → H
         de_R::Dict{Symbol,Vector{Int}}         # R → H
-        conservados::Dict{Symbol,Vector{Int}}  # qué elemento de G es cada elemento de D
+        # qué elemento de G es cada elemento de D
+        conservados::Dict{Symbol,Vector{Int}}
     end
 
     "La regla no se puede aplicar: qué condiciones de pegado fallan (y dónde, para dibujarlo)."
@@ -3009,7 +3049,8 @@ begin
             es_grafica(G) ? posiciones_de(G)[quedan[:V]] : Tuple{Float64,Float64}[],
             (es_grafica(G) && length(G.nombres) == G.tam[:V]) ? G.nombres[quedan[:V]] : String[])
         k = Morfismo(K, D, Dict(o => [nuevo[o][m.comp[o][regla.l.comp[o][i]]] for i in 1:K.tam[o]] for o in S.objetos))
-        po = pegar(k, regla.r)                                     # el segundo pushout
+        # el segundo pushout
+        po = pegar(k, regla.r)
         H = colocar_resultado(po, D)
         Reescritura(regla, m, D, H, borrar, po.iX.comp, po.iY.comp, quedan)
     end
@@ -3071,7 +3112,8 @@ begin
     L_da = simetrica(6, [(1, 2), (1, 2), (2, 3), (3, 4), (3, 4), (5, 6), (5, 6)])
     K_da = simetrica(6, [(1, 2), (2, 3), (3, 4), (5, 6)])
     R_da = simetrica(6, [(1, 2), (2, 3), (3, 4), (5, 6), (2, 3), (4, 5), (6, 1)])
-    flechas_de(aristas) = vcat([[2j - 1, 2j] for j in aristas]...)   # arista j ↦ sus dos flechas
+    # arista j ↦ sus dos flechas
+    flechas_de(aristas) = vcat([[2j - 1, 2j] for j in aristas]...)
     diels_alder = Regla(morfismo(K_da, L_da; V = 1:6, A = flechas_de([1, 3, 4, 6])),
                         morfismo(K_da, R_da; V = 1:6, A = flechas_de([1, 2, 3, 4])))
     producto = reescribir(diels_alder, coincidencia(L_da, reactivos; V = 1:6, A = 1:14))
@@ -3232,7 +3274,8 @@ begin
     sin_fondo(X, caras) = instancia(CUBO; Cara = length(caras), Arista = 12, Vertice = 8,
         arriba = X.fun[:arriba][caras], derecha = X.fun[:derecha][caras], abajo = X.fun[:abajo][caras],
         izquierda = X.fun[:izquierda][caras], src = X.fun[:src], tgt = X.fun[:tgt])
-    L_tapa = sin_fondo(caja_cerrada, 1:5)          # tapa + cuatro paredes (todo menos el fondo)
+    # tapa + cuatro paredes (todo menos el fondo)
+    L_tapa = sin_fondo(caja_cerrada, 1:5)
     K_tapa = sin_fondo(caja_cerrada, 2:5)          # las cuatro paredes
     # R: las paredes, más una tapa nueva cuya arista de arriba es la bisagra 4 (= izquierda de la tapa vieja),
     # tres aristas nuevas (13, 14, 15) y dos vértices nuevos (9, 10)
@@ -3271,7 +3314,8 @@ respuesta(1, 0; campos = ["Sin tapa, `χ` =", "sin tapa ni fondo, `χ` ="],
 
 # ╔═╡ 3777ceec-c5e7-59d7-96cd-8dd2afeb581a
 let
-    arrancar_tapa = Regla(abrir_caja.l, identidad(K_tapa))       # R = K: no se agrega nada
+    # R = K: no se agrega nada
+    arrancar_tapa = Regla(abrir_caja.l, identidad(K_tapa))
     sin_tapa = reescribir(arrancar_tapa, only(coincidencias_tapa)).H
     revelar((; sin_tapa = χ(sin_tapa), sin_tapa_ni_fondo = χ(K_tapa)))
 end
@@ -3387,7 +3431,8 @@ capitulo(9, "Nivel tesis: componer sistemas dinámicos";
     libro = "Va más allá del libro: sigue el capítulo 3 de la tesis de Sophie Libkind, *Composition and Computation in Dynamical Systems* (Stanford, 2023).",
     metas = ["distinguir composición **dirigida** y **no dirigida**;",
              "definir un **sistema abierto** y un **diagrama de cableado** como cospan;",
-             "componer Lotka–Volterra con piezas y **comprobar** la funtorialidad y la naturalidad del método de Euler."])
+             "componer Lotka–Volterra con piezas y **comprobar** la funtorialidad y la naturalidad del método de Euler;",
+             "convertir una red de Petri en una epidemia, y agregarle piezas con un **pushout**."])
 
 # ╔═╡ 5c9f3f76-5ed4-5fea-9336-8f9cd6716c10
 md"""
@@ -3436,7 +3481,8 @@ begin
         campo::Function
         puertos::Vector{Int}
     end
-    Base.show(io::IO, ::MIME"text/html", s::Sistema) = print(io, html_sistema(s))       # así se muestra
+    # así se muestra
+    Base.show(io::IO, ::MIME"text/html", s::Sistema) = print(io, html_sistema(s))
 
     "Un diagrama de cableado no dirigido: a qué unión va cada puerto de cada caja, y qué uniones se exponen."
     struct Diagrama
@@ -3455,7 +3501,8 @@ begin
         uniones = unique(vcat(d.exterior, d.cajas...))
         desplaz = cumsum(vcat(0, [length(s.estados) for s in sistemas]))
         n = desplaz[end] + length(uniones)
-        padre = collect(1:n)                                   # unión-búsqueda: el pushout
+        # unión-búsqueda: el pushout
+        padre = collect(1:n)
         raiz(a) = (while padre[a] != a; a = padre[a]; end; a)
         unir(a, b) = (ra = raiz(a); rb = raiz(b); ra != rb && (padre[max(ra, rb)] = min(ra, rb)))
         indice_union = Dict(u => desplaz[end] + k for (k, u) in enumerate(uniones))
@@ -3539,12 +3586,13 @@ $(solo_en_linea("En esta página los cuatro deslizadores de arriba están quieto
 
 # ╔═╡ f91e3feb-a4d8-5b34-802b-01bd72e8136f
 let
-    X = rk4(lotka_volterra, [20.0, 8.0], 0.05, 600)
-    r, z = indice_estado(lotka_volterra, :conejos), indice_estado(lotka_volterra, :zorros)
-    campo(conejos, zorros) = (x = zeros(2); x[r] = conejos; x[z] = zorros; lotka_volterra.campo(x)[[r, z]])
+    conejos, zorros = resolver(lotka_volterra, [:conejos => 20.0, :zorros => 8.0]; hasta = 30)
     juntar(
-        grafica_animada(0:0.05:30, [X[:, r], X[:, z]], ["conejos", "zorros"], color_de.([5, 1]); titulo = "Poblaciones", alto = 260),
-        retrato_fase(X[:, r], X[:, z]; nombres = ("conejos", "zorros"), campo = campo, equilibrio = (lv_delta / lv_gamma, lv_alfa / lv_beta), ancho = 460, alto = 320))
+        grafica_animada(0:0.05:30, [conejos, zorros], ["conejos", "zorros"],
+            color_de.([5, 1]); titulo = "Poblaciones", alto = 260),
+        retrato_fase(conejos, zorros; nombres = ("conejos", "zorros"),
+            campo = en_el_plano(lotka_volterra, :conejos, :zorros),
+            equilibrio = (lv_delta / lv_gamma, lv_alfa / lv_beta), ancho = 460, alto = 320))
 end
 
 # ╔═╡ a219e98a-2b57-5ebc-835d-af252ba0b70b
@@ -3558,15 +3606,15 @@ Esta es la promesa del enfoque composicional: para averiguarlo **no** hay que re
 """
 
 # ╔═╡ 3fe0f221-e05a-57c9-85b9-ed512ba965d5
-cuadros(0.3:0.15:1.05; etiqueta = "δ (mueren los zorros):", inicio = 0.6, nombre = δ -> string(round(δ; digits = 2))) do δ
-    otra_pieza = Sistema([:zorros], x -> [-δ * x[1]], [1])                     # ← lo único que cambia
-    piezas = [Sistema([:conejos], x -> [0.9x[1]], [1]), Sistema([:conejos, :zorros], x -> [-0.08x[1] * x[2], 0.05x[1] * x[2]], [1, 2]), otra_pieza]
-    lv = componer_sistemas(diagrama_lv, piezas)
-    r, z = indice_estado(lv, :conejos), indice_estado(lv, :zorros)
-    x0 = zeros(2); x0[r] = δ / 0.05 + 8; x0[z] = 0.9 / 0.08
-    X = rk4(lv, x0, 0.05, 400)
-    campo(conejos, zorros) = (x = zeros(2); x[r] = conejos; x[z] = zorros; lv.campo(x)[[r, z]])
-    retrato_fase(X[:, r], X[:, z]; nombres = ("conejos", "zorros"), campo = campo, equilibrio = (δ / 0.05, 0.9 / 0.08), limites = (40, 24), ancho = 460, alto = 320)
+cuadros(0.3:0.15:1.05; etiqueta = "δ (mueren los zorros):", inicio = 0.6) do δ
+    # ← lo único que cambia
+    otra_pieza = Sistema([:zorros], x -> [-δ * x[1]], [1])
+    lv = componer_sistemas(diagrama_lv, [crecen_conejos, cazan, otra_pieza])
+    centro = (δ / lv_gamma, lv_alfa / lv_beta)
+    conejos, zorros = resolver(lv, [:conejos => centro[1] + 8, :zorros => centro[2]])
+    retrato_fase(conejos, zorros; nombres = ("conejos", "zorros"),
+        campo = en_el_plano(lv, :conejos, :zorros), equilibrio = centro,
+        limites = (1.05 / lv_gamma + 20, 2.2centro[2]), ancho = 460, alto = 320)
 end
 
 # ╔═╡ a7d8fbb1-13c0-517e-96d3-ba7bb7bac92f
@@ -3581,15 +3629,21 @@ La gran promesa del enfoque composicional (tesis, Ejemplo 14, en versión simpli
 # ╔═╡ df4bdd27-92a4-579f-8024-acf14b2e7f2b
 begin
     piezas_tierra = [
-        Sistema([:conejos], x -> [0.8x[1]], [1]),                                       # crecen conejos
-        Sistema([:conejos, :zorros], x -> [-0.04x[1] * x[2], 0.02x[1] * x[2]], [1, 2]),   # zorros cazan conejos
+        # crecen conejos
+        Sistema([:conejos], x -> [0.8x[1]], [1]),
+        # zorros cazan conejos
+        Sistema([:conejos, :zorros], x -> [-0.04x[1] * x[2], 0.02x[1] * x[2]], [1, 2]),
         Sistema([:conejos, :halcones], x -> [-0.03x[1] * x[2], 0.01x[1] * x[2]], [1, 2]), # halcones cazan conejos
-        Sistema([:zorros], x -> [-0.4x[1]], [1]),                                        # mueren zorros
-        Sistema([:halcones], x -> [-0.3x[1]], [1]),                                      # mueren halcones
+        # mueren zorros
+        Sistema([:zorros], x -> [-0.4x[1]], [1]),
+        # mueren halcones
+        Sistema([:halcones], x -> [-0.3x[1]], [1]),
     ]
     piezas_rio = [
-        Sistema([:peces], x -> [0.6x[1]], [1]),                                         # crecen peces
-        Sistema([:peces, :halcones], x -> [-0.03x[1] * x[2], 0.01x[1] * x[2]], [1, 2]),   # halcones pescan
+        # crecen peces
+        Sistema([:peces], x -> [0.6x[1]], [1]),
+        # halcones pescan
+        Sistema([:peces, :halcones], x -> [-0.03x[1] * x[2], 0.01x[1] * x[2]], [1, 2]),
     ]
     diagrama_tierra = Diagrama([[:conejos], [:conejos, :zorros], [:conejos, :halcones], [:zorros], [:halcones]], [:conejos, :zorros, :halcones])
     diagrama_rio = Diagrama([[:peces], [:peces, :halcones]], [:peces, :halcones])
@@ -3672,6 +3726,161 @@ let
         [("Mismo paso discreto en estados al azar", casos, fallas)])
 end
 
+# ╔═╡ f2aeb010-4491-53ee-9dfa-d095440fc3da
+md"""
+## 9.6 Una epidemia armada con una red de Petri
+
+En el capítulo 4 dibujamos la red de Petri del modelo SIR, pero ahí nadie se enferma. Ya tenemos todo para echarla a andar, porque la red misma dice cómo armar el diagrama:
+
+- cada **transición** (infección, recuperación) es una **caja**;
+- cada **lugar** (``S``, ``I``, ``R``) es una **unión**: lo comparten todas las transiciones que lo tocan.
+
+Falta decir qué sistema vive dentro de cada caja. En química y en epidemiología se usa la **ley de acción de masas**: una transición ocurre con una rapidez proporcional al producto de todo lo que consume.
+
+!!! definicion "Definición 9.5 (La dinámica de una transición)"
+    Una transición con tasa ``k > 0`` consume ``e_s`` unidades de cada lugar ``s`` y produce ``p_s``. Su sistema abierto tiene como estados los lugares que toca, todos expuestos, y como campo
+    ```math
+    \dot x_s = (p_s - e_s)\; k \prod_{j} x_j^{\,e_j}.
+    ```
+
+!!! margen "En la literatura"
+    Baez y Pollard (2017) demuestran que este paso, de la red a las ecuaciones, es un **funtor**. Libkind y colaboradores (2022) lo usan para modelar epidemias reales.
+"""
+
+# ╔═╡ 78ac9885-3b5c-549d-8edb-ba7f009d443a
+begin
+    "El sistema de la transición `t` de la red `P`, con tasa `k` (Definición 9.5)."
+    function pieza(P, t, k)
+        consume = P.fun[:is][P.fun[:it] .== t]
+        produce = P.fun[:os][P.fun[:ot] .== t]
+        toca = sort(unique([consume; produce]))
+        cambio = [count(==(s), produce) - count(==(s), consume) for s in toca]
+        factores = Int[findfirst(==(s), toca) for s in consume]
+        Sistema(Symbol.(P.nombres[toca]), x -> cambio .* (k * prod(x[factores])),
+            eachindex(toca))
+    end
+
+    "Una caja por transición y una unión por lugar: el diagrama sale de la red."
+    function cobrar_vida(P, tasas)
+        piezas = [pieza(P, t, k) for (t, k) in enumerate(tasas)]
+        lugares = Symbol.(P.nombres[1:P.tam[:S]])
+        diagrama = Diagrama([p.estados for p in piezas], lugares)
+        (; diagrama, sistema = componer_sistemas(diagrama, piezas))
+    end
+
+    dibujar_diagrama(cobrar_vida(sir, [2.5, 1.0]).diagrama, ["infección", "recuperación"];
+        titulo = "El modelo SIR, leído de su red de Petri")
+end
+
+# ╔═╡ d1885993-74b6-5f64-9fec-10a34247096a
+let
+    β, γ = 2.5, 1.0
+    epidemia = cobrar_vida(sir, [β, γ]).sistema
+    orden = [indice_estado(epidemia, lugar) for lugar in (:S, :I, :R)]
+    casos, fallas, fugas = 500, 0, 0
+    for _ in 1:casos
+        S, I, R = rand(3)
+        x = zeros(3); x[orden] = [S, I, R]
+        cambio = epidemia.campo(x)
+        # Kermack y McKendrick, 1927
+        libro = [-β * S * I, β * S * I - γ * I, γ * I]
+        maximum(abs.(cambio[orden] .- libro)) < 1e-12 || (fallas += 1)
+        abs(sum(cambio)) < 1e-12 || (fugas += 1)
+    end
+    Comprobacion("la red compuesta da el modelo SIR de los libros", [
+        ("`S′ = −βSI`, `I′ = βSI − γI` y `R′ = γI` en puntos al azar", casos, fallas),
+        ("la población total `S + I + R` no cambia", casos, fugas)])
+end
+
+# ╔═╡ 9707f589-475a-5f74-878e-eccf2b171fef
+md"""
+Midamos el tiempo en «lo que dura enferma una persona»; así, la tasa de recuperación es ``\gamma = 1``. La tasa de infección es entonces el famoso ``R_0``: a cuántas personas contagia cada enfermo cuando todas las demás son susceptibles. Empezamos con el 1 % de la población infectada.
+"""
+
+# ╔═╡ e9eb397b-9a32-55f8-8e33-412b0a1bb69e
+cuadros([0.8, 1.5, 2.5, 4.0]; etiqueta = "R₀:", inicio = 2.5) do R₀
+    epidemia = cobrar_vida(sir, [R₀, 1.0]).sistema
+    S, I, R = resolver(epidemia, [:S => 0.99, :I => 0.01, :R => 0.0])
+    juntar(
+        grafica_animada(0:0.05:20, [S, I, R], ["susceptibles", "infectados", "recuperados"],
+            color_de.(1:3); ylims = (0, 1.4), ejey = "fracción de la población", alto = 280),
+        HTML("<div class=\"contador\">Al final se contagió el <b>$(round(Int, 100 - 100S[end])) %</b>.</div>"))
+end
+
+# ╔═╡ 95471a6e-7517-501b-9c57-f63e4d89eb58
+md"""
+!!! ejercicio "Ejercicio 9.1"
+    Con ``R_0 = 2.5``, ¿qué porcentaje de la población sigue siendo susceptible en el momento en que hay **más** infectados? No hace falta medir la gráfica: sale de la ecuación de ``\dot I``.
+"""
+
+# ╔═╡ 9f1614aa-08e2-5039-91bd-b5235ae65006
+respuesta(40; campos = ["Porcentaje de susceptibles:"],
+    bien = "``\\dot I = R_0 S I - I = (R_0 S - 1)\\, I`` vale cero justo cuando ``S = 1/R_0 = 0.4``. Antes de ese momento los infectados aumentan; después disminuyen, aunque todavía queden susceptibles.",
+    mal = "En el punto más alto de la curva, ``\\dot I = 0``. Escribe ``\\dot I = R_0 S I - I`` y saca ``I`` como factor común.")
+
+# ╔═╡ 4ba7e1cd-2fed-5591-b3ff-bfee18e487e5
+let
+    epidemia = cobrar_vida(sir, [2.5, 1.0]).sistema
+    S, I, _ = resolver(epidemia, [:S => 0.99, :I => 0.01, :R => 0.0]; h = 0.001)
+    revelar((; susceptibles_en_el_pico = "$(round(100S[argmax(I)]; digits = 1)) %"))
+end
+
+# ╔═╡ 38b3b7a0-bd97-5535-ad12-fd72607363ac
+md"""
+### Pegar dos redes
+
+¿Y si la inmunidad se olvida con el tiempo? Hace falta una transición más, *olvido*, que regrese a los recuperados con los susceptibles. La dibujamos aparte, como una red diminuta, y la **pegamos** a la red SIR por los lugares que comparten, ``S`` y ``R``. Es el pushout del capítulo 6, y la función `pegar` sirve tal cual: nunca supo que trabajaba con gráficas.
+"""
+
+# ╔═╡ 44be6c8e-ae1b-57a6-bd06-d873ce5b5986
+begin
+    olvido = instancia(PETRI; S = 2, T = 1, I = 1, O = 1,
+        is = [2], it = [1], os = [1], ot = [1], nombres = ["S", "R", "olvido"])
+
+    sirs = let
+        comparten = instancia(PETRI; S = 2, T = 0, I = 0, O = 0,          # solo S y R
+            is = Int[], it = Int[], os = Int[], ot = Int[])
+        nada = (T = Int[], I = Int[], O = Int[])
+        P = pegar(morfismo(comparten, sir; S = [1, 3], nada...),
+                  morfismo(comparten, olvido; S = [1, 2], nada...)).objeto
+        # la misma, con nombres y lugar
+        Instancia(PETRI, P.tam, P.fun,
+            [(40, 50), (260, 50), (480, 50), (150, 50), (370, 50), (260, 200)],
+            ["S", "I", "R", "infección", "recuperación", "olvido"])
+    end
+end
+
+# ╔═╡ e325813f-c2a5-5e40-ad73-62ef26df5b15
+let
+    epidemia = cobrar_vida(sirs, [2.5, 1.0, 0.25]).sistema
+    S, I, R = resolver(epidemia, [:S => 0.99, :I => 0.01, :R => 0.0]; hasta = 30)
+    figura(grafica_animada(0:0.05:30, [S, I, R], ["susceptibles", "infectados", "recuperados"],
+            color_de.(1:3); ylims = (0, 1.4), ejey = "fracción de la población", alto = 280),
+        "9.1", "Con olvido, la enfermedad ya no se va: los infectados se estabilizan en el **$(round(Int, 100I[end])) %** de la población.")
+end
+
+# ╔═╡ b2297747-0d46-5d2c-b6a8-b9a145210680
+let
+    β, γ, ξ = 2.5, 1.0, 0.25
+    lugares = [:S, :I, :R]
+    pegada = cobrar_vida(sirs, [β, γ, ξ]).sistema
+    compuesta = componer_sistemas(Diagrama([lugares, [:S, :R]], lugares),
+        [cobrar_vida(sir, [β, γ]).sistema, cobrar_vida(olvido, [ξ]).sistema])
+    en(s) = [indice_estado(s, lugar) for lugar in lugares]
+    velocidad(s, x) = (y = zeros(3); y[en(s)] = x; s.campo(y)[en(s)])
+    fallas = count(1:500) do _
+        x = rand(3)
+        maximum(abs.(velocidad(pegada, x) .- velocidad(compuesta, x))) > 1e-12
+    end
+    Comprobacion("pegar las redes y darles vida = darles vida y componerlas",
+        [("mismo campo vectorial en estados al azar", 500, fallas)])
+end
+
+# ╔═╡ 98e95be8-694c-5fc7-bd0d-5a4c5b679b41
+md"""
+Cambiar el modelo fue agregar **una** pieza: nadie volvió a escribir las ecuaciones de la infección ni las de la recuperación. Y el orden no importa: pegar las redes y después darles vida es lo mismo que darles vida por separado y después componerlas. Es la funtorialidad de la sección 9.4, ahora desde el dibujo.
+"""
+
 # ╔═╡ cdfc29ae-0035-5951-bbc9-d25c23f113b7
 md"""
 Las mismas ideas de las gráficas (instancias, morfismos, **pushouts**, funtores, transformaciones naturales) organizan algo tan serio como el modelado científico: la **sintaxis** (el diagrama) y la **semántica** (las ecuaciones) se separan, se pueden cambiar por separado, y las leyes de la teoría garantizan que armar por partes, en cualquier orden, da el mismo resultado.
@@ -3698,10 +3907,56 @@ lv = oapply(d, [crecen, cazan, mueren])     # ¡la composición!
 
 # ╔═╡ 1d133a2d-5eaa-548d-be5a-0439d6fef8ca
 md"""
-## 9.6 Resumen
+## 9.7 Resumen
 
 !!! resumen "Resumen del capítulo 9"
-    Un **sistema abierto** expone algunos estados por sus puertos; un **diagrama** (un cospan) dice qué puertos comparten recurso (Definiciones 9.1 y 9.2). Componer es calcular el **pushout** de los estados y **sumar** los campos empujados (Definición 9.3). Armar por partes o de golpe da lo mismo, y el método de Euler conmuta con la composición (Proposición 9.4): leyes que Julia comprobó en estados al azar.
+    Un **sistema abierto** expone algunos estados por sus puertos; un **diagrama** (un cospan) dice qué puertos comparten recurso (Definiciones 9.1 y 9.2). Componer es calcular el **pushout** de los estados y **sumar** los campos empujados (Definición 9.3). Armar por partes o de golpe da lo mismo, y el método de Euler conmuta con la composición (Proposición 9.4): leyes que Julia comprobó en estados al azar. Con la misma receta, una red de Petri se volvió una epidemia, y un pushout le agregó el olvido.
+"""
+
+# ╔═╡ 5e724bee-5c03-52c0-9c45-d7322fcd4ba5
+capitulo("Repaso", "¿Cuánto te llevas?")
+
+# ╔═╡ 090ca995-4593-5a7a-a6a4-518fe7bebf74
+examen(
+    "**Capítulo 1.** ¿Por qué una gráfica guardada como datos no puede tener flechas colgantes?" => pregunta(
+        ["Porque `src` y `tgt` son funciones", "Porque Julia borra las flechas rotas", "Porque los vértices están numerados"],
+        "Porque `src` y `tgt` son funciones";
+        bien = "Una función le asigna a **cada** flecha un origen y un destino que existen. No hay nada que vigilar.",
+        mal = "Piensa qué significa que `src` sea una función del conjunto de flechas al conjunto de vértices."),
+    "**Capítulo 4.** En las gráficas reflexivas, ¿qué dice la ecuación `refl ⨟ src = id_V`?" => pregunta(
+        ["El lazo especial de cada vértice sale de ese vértice", "Todas las flechas son lazos", "De cada vértice sale una sola flecha"],
+        "El lazo especial de cada vértice sale de ese vértice";
+        bien = "De un vértice vas a su lazo especial, y de ahí al origen del lazo: regresaste a donde empezaste.",
+        mal = "Recorre el camino con un vértice en la mano: primero `refl`, después `src`. ¿A dónde debes llegar?"),
+    "**Capítulo 5.** ¿Cuántos morfismos hay del punto • (un vértice, ninguna flecha) a una gráfica con 7 vértices y 10 flechas?" => pregunta(
+        ["1", "7", "10", "17"], "7";
+        bien = "Un morfismo que sale del punto solo tiene que escoger **un vértice**. Así empezó el lema de Yoneda en miniatura.",
+        mal = "El punto no tiene flechas: el mapa de flechas es vacío. Entonces, ¿qué queda por escoger?"),
+    "**Capítulo 6.** Pegas dos triángulos por **un** vértice. ¿Cuántos vértices tiene el pushout?" => pregunta(
+        ["4", "5", "6"], "5";
+        bien = "``3 + 3 - 1 = 5``: la unión disjunta tiene 6 y el traslape identifica una pareja.",
+        mal = "Junta los vértices de los dos triángulos y luego haz que los del traslape sean uno solo."),
+    "**Capítulo 7.** Una regla borra un vértice. En la anfitriona, a ese vértice le llega una arista que la coincidencia no menciona. ¿Qué pasa?" => pregunta(
+        ["La arista queda colgando", "La arista también se borra", "La regla no se puede aplicar ahí"],
+        "La regla no se puede aplicar ahí";
+        bien = "Falla la condición de no colgantes, así que el complemento del pushout **no existe** (Teorema 7.4).",
+        mal = "Acuérdate de la casa: ¿qué respondió Julia con la coincidencia mala?"),
+    "**Capítulo 8.** ¿Qué hace una regla cuyo morfismo ``r \\colon K \\to R`` **no** es inyectivo?" => pregunta(
+        ["Borra elementos", "Junta elementos", "Mueve elementos de lugar"], "Junta elementos";
+        bien = "Así se hizo el sándwich, y así el mostrador se volvió plato: identificar no es mover.",
+        mal = "Dos elementos de ``K`` caen en el mismo elemento de ``R``. ¿Qué les pasa en el resultado?"),
+    "**Capítulo 9.** Dos sistemas comparten una variable. Al componerlos, ¿con qué velocidad cambia esa variable?" => pregunta(
+        ["Con la mayor de las dos", "Con el promedio", "Con la suma de las dos"], "Con la suma de las dos";
+        bien = "La composición empuja los campos **sumando**: nacen conejos y se comen conejos, y las dos cosas cuentan.",
+        mal = "Piensa en los conejos: una pieza dice cuántos nacen y otra cuántos se comen."))
+
+# ╔═╡ 4cb9060e-6d52-590e-af5c-66abf3f0885c
+md"""
+### ¿Y ahora qué?
+
+- **Cámbiale algo.** En Pluto, edita cualquier gráfica y mira qué se vuelve a calcular. Con seis vértices y diez minutos se aprende más que con otro capítulo.
+- **Usa las herramientas profesionales.** Catlab.jl, AlgebraicRewriting.jl y AlgebraicDynamics.jl hacen lo mismo que este cuaderno, pero rápido y con datos grandes.
+- **Sigue leyendo.** Para las ideas, *Conceptual Mathematics*; para las aplicaciones, *Seven Sketches in Compositionality*; para las demostraciones, *Category Theory in Context*. Están en el apéndice B.
 """
 
 # ╔═╡ 905b6f4f-6005-5c1e-9c0e-fa8b1b4a093e
@@ -3720,9 +3975,11 @@ md"""
 | **Instancia** | Conjuntos y funciones que llenan un esquema cumpliendo sus ecuaciones; un funtor ``\mathcal{C} \to \mathsf{Set}`` | 𝒞-conjunto, copregavilla · *C-set, copresheaf* |
 | **Morfismo** | Funciones por objeto que hacen conmutar los cuadrados de naturalidad; una transformación natural | homomorfismo (de gráficas) · *homomorphism* |
 | **Isomorfismo** | Morfismo con inverso; misma forma, otros nombres | *isomorphism* |
+| **Matriz de adyacencia** | La tabla ``M_{ij}`` de cuántas flechas van de ``i`` a ``j``; sus potencias cuentan caminos | *adjacency matrix* |
 | **Categoría** | Objetos y flechas con composición asociativa e identidades | *category* |
 | **Funtor** | Asignación entre categorías que respeta composición e identidades | *functor* |
 | **Transformación natural** | Una flecha por objeto que hace conmutar los cuadrados de naturalidad | *natural transformation* |
+| **Lema de Yoneda** | Un objeto queda determinado, salvo isomorfismo, por las flechas que le llegan | *Yoneda lemma* |
 | **Diagrama conmutativo** | Todos los caminos con el mismo inicio y fin dan la misma flecha | cuadrado que cierra · *commutative diagram* |
 | **Span / cospan** | ``X \leftarrow K \rightarrow Y`` / ``X \rightarrow J \leftarrow Y`` | (se usan en inglés) |
 | **Pushout** | El pegado de un span, definido por su propiedad universal | suma amalgamada, cuadrado cocartesiano, coproducto fibrado |
@@ -3732,8 +3989,11 @@ md"""
 | **Regla DPO** | ``L \leftarrow K \rightarrow R``: qué buscar, qué conservar, qué pegar | regla de doble pushout · *DPO rewrite rule* |
 | **Coincidencia** | Un morfismo ``m : L \to G`` que encuentra ``L`` dentro de ``G`` | *match* |
 | **Condiciones de pegado** | De identificación y de no colgantes; garantizan el complemento del pushout | *gluing conditions* |
+| **Característica de Euler** | ``\chi = V - A + C``: vértices menos aristas más caras | *Euler characteristic* |
 | **Sistema abierto** | ``(S, v, p)``: variables de estado, campo vectorial y puertos | sistema que comparte recursos · *resource sharer* |
 | **Diagrama de cableado** | Cajas con puertos conectados por cables (dirigido o no dirigido) | *wiring diagram* (DWD, UWD) |
+| **Red de Petri** | Lugares, transiciones y arcos de entrada y de salida | *Petri net* |
+| **Acción de masas** | Una transición ocurre con rapidez proporcional al producto de lo que consume | *mass action* |
 | **Operad** | Una estructura para componer muchas cosas a la vez, como los diagramas de cableado | (se usa en inglés) |
 | **Conjunto parcialmente ordenado** | Conjunto con un orden reflexivo, antisimétrico y transitivo | orden parcial · *poset* |
 | **Retícula** | Orden parcial donde todo par tiene ínfimo y supremo | retículo · *lattice* |
@@ -3773,6 +4033,12 @@ md"""
 - Fong, B. (2015). Decorated cospans. *Theory and Applications of Categories*, 30(33), 1096–1120.
 - Lack, S. y Sobociński, P. (2005). Adhesive and quasiadhesive categories. *RAIRO – Theoretical Informatics and Applications*, 39(3), 511–545.
 - Cheng, E. (2022). *The Joy of Abstraction*. Cambridge University Press.
+- Riehl, E. (2016). *Category Theory in Context*. Dover.
+
+**Los modelos del capítulo 9**
+- Volterra, V. (1926). Fluctuations in the abundance of a species considered mathematically. *Nature*, 118, 558–560. [doi:10.1038/118558a0](https://doi.org/10.1038/118558a0)
+- Kermack, W. O. y McKendrick, A. G. (1927). A contribution to the mathematical theory of epidemics. *Proceedings of the Royal Society of London A*, 115(772), 700–721.
+- Libkind, S., Baas, A., Halter, M., Patterson, E. y Fairbanks, J. P. (2022). An algebraic framework for structured epidemic modelling. *Philosophical Transactions of the Royal Society A*, 380(2233), 20210309. [arXiv:2203.16345](https://arxiv.org/abs/2203.16345)
 
 **Software:** [AlgebraicJulia](https://www.algebraicjulia.org): Catlab.jl, AlgebraicRewriting.jl, AlgebraicDynamics.jl.
 
@@ -3785,7 +4051,28 @@ capitulo("Apéndice C", "Detrás del telón")
 # ╔═╡ 4b2509aa-e159-54b3-bcc0-34224193d9e2
 md"""
 Aquí abajo está el resto de la maquinaria: los controles interactivos (incluido el editor de gráficas), la búsqueda de morfismos con retroceso, las categorías finitas, la colocación de dibujos y todas las figuras y animaciones (SVG con animaciones SMIL, sin JavaScript salvo en los controles). En Pluto, pulsa el ojo de cada celda para ver su código; en la versión en línea, usa el botón *View code* de arriba a la derecha. Es un buen proyecto de lectura para cuando termines el recorrido.
+
+El cuaderno también se revisa solo. Si cambias una celda y un número del texto deja de ser cierto, esta tabla te avisa:
 """
+
+# ╔═╡ b8be8b46-4d8e-5aed-8c3e-eabb183d898d
+let
+    n(X, Y; kw...) = length(morfismos(X, Y; kw...))
+    fila(texto, pares...) = (texto, length(pares), count(((sale, dice),) -> sale != dice, pares))
+    triangulo, camino, arista = simetrica(3, [(1, 2), (2, 3), (3, 1)]), simetrica(3, [(1, 2), (1, 3)]), simetrica(2, [(1, 2)])
+    lado = morfismo(arista, triangulo; V = [1, 2], A = [1, 2])
+    rombo = pegar(lado, lado).objeto
+    Comprobacion("los números que afirma el texto son los que calcula Julia", [
+        fila("capítulo 5: los rompecabezas 1 a 5 dan 3, 12, 3, 0 y 3",
+            n(triangulo_dirigido, triangulo_dirigido; inyectivo = true) => 3, n(triangulo_dirigido, trifuerza; inyectivo = true) => 12,
+            n(ida_y_vuelta, receptora) => 3, n(triangulo_dirigido, hexagono) => 0, n(hexagono, triangulo_dirigido) => 3),
+        fila("capítulo 5: el rompecabezas 6 da 5, y el 7 da 7 con la figura y 16 con el código",
+            n(hoja, estrella) => 5, n(reflexiva(2, [1], [2]), reflexiva(4, [1, 1, 1], [2, 3, 4])) => 7,
+            n(reflexiva(2, [1, 1], [1, 2]), reflexiva(4, [1, 1, 1, 1, 4], [1, 2, 3, 4, 4])) => 16),
+        fila("capítulo 6: dos triángulos pegados por una arista tienen 4 vértices y 5 aristas", rombo.tam[:V] => 4, rombo.tam[:A] ÷ 2 => 5),
+        fila("capítulo 7: el camino cabe de 12 maneras en el triángulo, 6 de ellas inyectivas", n(camino, triangulo) => 12, n(camino, triangulo; inyectivo = true) => 6),
+        fila("capítulo 8: `χ` vale 2 con la caja cerrada, 1 abierta y 0 sin tapa ni fondo", χ(caja_cerrada) => 2, χ(caja_abierta.H) => 1, χ(K_tapa) => 0)])
+end
 
 # ╔═╡ 38f5fc7f-721c-50e1-a6da-3c48359ec943
 begin
@@ -4086,6 +4373,25 @@ begin
             barra.addEventListener('input', () => ir(barra.valueAsNumber));
             botones.forEach(b => b.addEventListener('click', () => ir(barra.valueAsNumber + Number(b.dataset.paso))));
             ir(barra.valueAsNumber);
+        </script></div>""")
+    end
+
+    """
+        examen(enunciado => pregunta(…), …)
+
+    Varias preguntas numeradas con un marcador que cuenta cuántas llevas bien.
+    """
+    function examen(pares...)
+        items = join(["<li>$(html_de(Markdown.parse(enunciado)))$(html_de(p))</li>" for (enunciado, p) in pares])
+        HTML("""<div class="examen"><ol>$items</ol><div class="marcador" aria-live="polite"></div><script>
+            const raiz = currentScript.parentElement, marcador = raiz.querySelector('.marcador');
+            const bien = new Map(), total = raiz.querySelectorAll('.pregunta').length;
+            function pintar() {
+                const n = Array.from(bien.values()).filter(x => x).length;
+                marcador.textContent = n === total ? n + ' de ' + total + '. ¡Ya piensas en relaciones!' : 'Llevas ' + n + ' de ' + total;
+            }
+            raiz.addEventListener('corregida', e => { bien.set(e.target, e.detail); pintar(); });
+            pintar();
         </script></div>""")
     end
 
@@ -4583,6 +4889,20 @@ begin
         X
     end
     indice_estado(s::Sistema, nombre::Symbol) = findfirst(==(nombre), s.estados)
+
+    "Resuelve `s` con Runge–Kutta. `inicio` lleva parejas `:estado => valor`; regresa una serie por estado, en ese orden."
+    function resolver(s::Sistema, inicio; h = 0.05, hasta = 20)
+        columnas = [indice_estado(s, estado) for (estado, _) in inicio]
+        x0 = zeros(length(columnas)); x0[columnas] = last.(inicio)
+        X = rk4(s, x0, h, round(Int, hasta / h))
+        [X[:, k] for k in columnas]
+    end
+    "El campo de un sistema de dos estados como función del punto `(p, q)` del plano `(a, b)`."
+    function en_el_plano(s::Sistema, a::Symbol, b::Symbol)
+        i, j = indice_estado(s, a), indice_estado(s, b)
+        (p, q) -> (x = zeros(2); x[i] = p; x[j] = q; s.campo(x)[[i, j]])
+    end
+
     "Método de Euler: el sistema continuo `v` se vuelve el discreto `x ↦ x + h·v(x)`."
     euler(s::Sistema, h) = Sistema(s.estados, x -> x .+ h .* s.campo(x), s.puertos)
     "Composición de sistemas DISCRETOS (tesis, Teorema 3.2.4): `u = 1 + Σ q₊ ∘ (uᵢ − 1) ∘ q*`."
@@ -4607,8 +4927,8 @@ begin
     lienzo_svg(contenido; ancho = 520, alto = 300, anim = false, quieto = 0.0, dice = "Dibujo") =
         """<div class="lienzo-marco"><svg $(anim ? "class=\"anim\" data-quieto=\"$(f2(quieto))\" " : "")xmlns="http://www.w3.org/2000/svg" viewBox="0 0 $ancho $alto" width="$ancho" height="$alto" role="img" aria-label="$(escapar_html(dice))">$contenido</svg></div>"""
 
-    texto_svg(x, y, s; tam = 14, ancla = "middle", color = TINTA, estilo = "normal", peso = "normal") =
-        """<text x="$(f2(x))" y="$(f2(y))" text-anchor="$ancla" font-size="$tam" font-style="$estilo" font-weight="$peso" fill="$color" font-family="$FUENTE_SVG">$s</text>"""
+    texto_svg(x, y, s; tam = 14, ancla = "middle", color = TINTA, estilo = "normal", peso = "normal", clase = "") =
+        """<text x="$(f2(x))" y="$(f2(y))" text-anchor="$ancla" font-size="$tam" font-style="$estilo" font-weight="$peso" fill="$color" font-family="$FUENTE_SVG"$(isempty(clase) ? "" : " class=\"$clase\"")>$s</text>"""
 
     nodo_svg(x, y; r = RV, color = TINTA, borde = "var(--borde-nodo)", grosor = 1.6, extra = "", dentro = "") =
         """<circle cx="$(f2(x))" cy="$(f2(y))" r="$r" fill="$color" stroke="$borde" stroke-width="$grosor" $extra>$dentro</circle>"""
@@ -4663,10 +4983,11 @@ begin
     Una red de Petri: los lugares son redondos y las transiciones cuadradas. Los `nombres` y las
     posiciones `pos` de la instancia van en ese orden: primero los lugares, luego las transiciones.
     """
-    function svg_petri(X; ancho = 520, alto = 190)
+    function svg_petri(X; ancho = 520)
         nS, nT = X.tam[:S], X.tam[:T]
         pos = length(X.pos) == nS + nT ? X.pos :
             vcat([(ancho * (k - 0.5) / nS, 50.0) for k in 1:nS], [(ancho * (k - 0.5) / nT, 140.0) for k in 1:nT])
+        alto = max(190, round(Int, maximum(last.(pos)) + 55))
         nombre(k) = length(X.nombres) == nS + nT ? X.nombres[k] : string(k <= nS ? k : k - nS)
         arcos = vcat([(X.fun[:is][i], nS + X.fun[:it][i]) for i in 1:X.tam[:I]],
                      [(nS + X.fun[:ot][o], X.fun[:os][o]) for o in 1:X.tam[:O]])
@@ -5039,7 +5360,15 @@ begin
     end
 
     "Un número para un eje: sin decimales si es entero."
-    numero_eje(v) = isapprox(v, round(v); atol = 1e-9) ? string(round(Int, v)) : string(round(v; digits = 1))
+    numero_eje(v) = isapprox(v, round(v); atol = 1e-9) ? string(round(Int, v)) : string(round(v; digits = 2))
+
+    "Marcas con números redondos entre `a` y `b`: de 1 en 1, de 2 en 2, de 5 en 5, de 10 en 10…"
+    function marcas(a, b)
+        crudo = (b - a) / 3
+        base = 10.0^floor(log10(crudo))
+        paso = base * (crudo < 1.5base ? 1 : crudo < 3.5base ? 2 : crudo < 7.5base ? 5 : 10)
+        [k * paso for k in ceil(Int, a / paso - 1e-9):floor(Int, b / paso + 1e-9)]
+    end
 
     "Gráfica de líneas que se dibuja sola."
     function grafica_animada(t, series, nombres, colores; dur = 7.0, ylims = nothing, titulo = "", ejex = "tiempo", ejey = "", ancho = 600, alto = 300)
@@ -5053,10 +5382,10 @@ begin
         io = IOBuffer()
         print(io, """<line x1="$m" y1="$base" x2="$(W - m + 14)" y2="$base" stroke="$TINTA" stroke-width=".8"/><line x1="$m" y1="20" x2="$m" y2="$base" stroke="$TINTA" stroke-width=".8"/>""")
         lo < 0 < hi && print(io, """<line x1="$m" y1="$(f2(Y(0)))" x2="$(W - m + 14)" y2="$(f2(Y(0)))" stroke="$TENUE" stroke-dasharray="3 3"/>""")
-        for v in (lo, (lo + hi) / 2, hi)
+        for v in marcas(lo, hi)
             print(io, """<line x1="$(m - 3)" y1="$(f2(Y(v)))" x2="$m" y2="$(f2(Y(v)))" stroke="$TINTA" stroke-width=".8"/>""", texto_svg(m - 7, Y(v) + 4, numero_eje(v); tam = 12, ancla = "end"))
         end
-        for x in (first(t), (first(t) + last(t)) / 2, last(t))
+        for x in marcas(first(t), last(t))
             print(io, """<line x1="$(f2(X(x)))" y1="$base" x2="$(f2(X(x)))" y2="$(base + 3)" stroke="$TINTA" stroke-width=".8"/>""", texto_svg(X(x), base + 16, numero_eje(x); tam = 12))
         end
         print(io, texto_svg(W - m + 14, base + 30, ejex; tam = 13, ancla = "end", estilo = "italic"))
@@ -5098,18 +5427,18 @@ begin
             end
         end
         print(io, """<line x1="$m" y1="$(H - m)" x2="$(W - 10)" y2="$(H - m)" stroke="$TINTA" stroke-width=".8"/><line x1="$m" y1="12" x2="$m" y2="$(H - m)" stroke="$TINTA" stroke-width=".8"/>""")
-        for v in (x1 / 2, x1)
-            print(io, texto_svg(X(v), H - m + 15, round(Int, v); tam = 12))
+        for v in marcas(x0, x1)
+            print(io, """<line x1="$(f2(X(v)))" y1="$(H - m)" x2="$(f2(X(v)))" y2="$(H - m + 3)" stroke="$TINTA" stroke-width=".8"/>""", texto_svg(X(v), H - m + 15, numero_eje(v); tam = 12))
         end
-        for v in (y1 / 2, y1)
-            print(io, texto_svg(m - 6, Y(v) + 4, round(Int, v); tam = 12, ancla = "end"))
+        for v in marcas(y0, y1)[2:end]                          # el 0 ya está en el otro eje
+            print(io, """<line x1="$(m - 3)" y1="$(f2(Y(v)))" x2="$m" y2="$(f2(Y(v)))" stroke="$TINTA" stroke-width=".8"/>""", texto_svg(m - 6, Y(v) + 4, numero_eje(v); tam = 12, ancla = "end"))
         end
         print(io, texto_svg(W - 12, H - m + 31, nombres[1]; tam = 13, ancla = "end", estilo = "italic"), texto_svg(m + 6, 20, nombres[2]; tam = 13, ancla = "start", estilo = "italic"),
             """<path id="$id" d="$d" fill="none" stroke="$color" stroke-width="1.9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.8;1" dur="$(dur)s" repeatCount="indefinite"/></path>
             <circle r="6" fill="$color" stroke="var(--borde-nodo)" stroke-width="1.6"><animateMotion dur="$(dur)s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"><mpath href="#$id"/></animateMotion></circle>""")
         if equilibrio !== nothing
             ex, ey = X(equilibrio[1]), Y(equilibrio[2])
-            print(io, nodo_svg(ex, ey; r = 4.5, color = "var(--c1)"), texto_svg(ex + 9, ey + 4, "equilibrio ($(numero_eje(equilibrio[1])), $(numero_eje(equilibrio[2])))"; tam = 12.5, ancla = "start", estilo = "italic", color = "var(--c1)"))
+            print(io, nodo_svg(ex, ey; r = 4.5, color = "var(--c1)"), texto_svg(ex, ey + 19, "equilibrio ($(numero_eje(equilibrio[1])), $(numero_eje(equilibrio[2])))"; tam = 12.5, estilo = "italic", color = "var(--c1)", clase = "con-halo"))
         end
         HTML(lienzo_svg(String(take!(io)); ancho = W, alto = H, anim = true, quieto = 0.6dur, dice = "Retrato de fase de $(nombres[1]) y $(nombres[2])"))
     end
@@ -5936,15 +6265,32 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╠═7802185c-2ae6-53d3-8128-a176b5a66f6b
 # ╟─6408e4a5-a780-55a1-898d-15b622798a3c
 # ╠═7c10b3f4-ca42-5309-bc09-89b9232fbaf6
+# ╟─f2aeb010-4491-53ee-9dfa-d095440fc3da
+# ╠═78ac9885-3b5c-549d-8edb-ba7f009d443a
+# ╠═d1885993-74b6-5f64-9fec-10a34247096a
+# ╟─9707f589-475a-5f74-878e-eccf2b171fef
+# ╠═e9eb397b-9a32-55f8-8e33-412b0a1bb69e
+# ╟─95471a6e-7517-501b-9c57-f63e4d89eb58
+# ╟─9f1614aa-08e2-5039-91bd-b5235ae65006
+# ╠═4ba7e1cd-2fed-5591-b3ff-bfee18e487e5
+# ╟─38b3b7a0-bd97-5535-ad12-fd72607363ac
+# ╠═44be6c8e-ae1b-57a6-bd06-d873ce5b5986
+# ╠═e325813f-c2a5-5e40-ad73-62ef26df5b15
+# ╠═b2297747-0d46-5d2c-b6a8-b9a145210680
+# ╟─98e95be8-694c-5fc7-bd0d-5a4c5b679b41
 # ╟─cdfc29ae-0035-5951-bbc9-d25c23f113b7
 # ╟─ee8f7076-fb65-5ca3-acc5-774cfd8c0d72
 # ╟─1d133a2d-5eaa-548d-be5a-0439d6fef8ca
+# ╟─5e724bee-5c03-52c0-9c45-d7322fcd4ba5
+# ╟─090ca995-4593-5a7a-a6a4-518fe7bebf74
+# ╟─4cb9060e-6d52-590e-af5c-66abf3f0885c
 # ╟─905b6f4f-6005-5c1e-9c0e-fa8b1b4a093e
 # ╟─48a901d1-6514-5d6f-bd50-478b91b3a895
 # ╟─2b2ce078-d00a-5a32-bca6-05ac7f0db1e4
 # ╟─67cc7686-6086-50aa-be90-b65950b31e5f
 # ╟─5111cd59-202e-5745-9553-5f46019e51fc
 # ╟─4b2509aa-e159-54b3-bcc0-34224193d9e2
+# ╟─b8be8b46-4d8e-5aed-8c3e-eabb183d898d
 # ╟─38f5fc7f-721c-50e1-a6da-3c48359ec943
 # ╟─2d7df016-758f-5577-8ba1-25c0df486596
 # ╟─a08c4636-849b-579d-99b0-30165e4c0c5c
