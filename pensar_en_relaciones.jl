@@ -42,10 +42,19 @@ html"""<style>@font-face { font-family: 'CM Serif'; font-weight: normal; font-st
   --morado: #5d3a8c;
   --ambar: #a2620a;
   --enlace: #1d4f91;
+  /* Figuras: c1…c12 pintan vértices y flechas; «sobre» es la letra que va encima de un color */
+  --c1: #b03a2e; --c2: #1d4f91; --c3: #2b6a4a; --c4: #5d3a8c; --c5: #a2620a; --c6: #16807a;
+  --c7: #c2185b; --c8: #4a6b1f; --c9: #7b3f00; --c10: #2f5f8a; --c11: #8e244d; --c12: #566573;
+  --sobre: #ffffff; --borde-nodo: #ffffff; --tenue: #a59d8e; --halo: #e9c46a; --oro: #c9a227;
+  --pieza: #f4efe4; --pieza-2: #fbf8f1; --rojo-claro: #f6dedc; --verde-claro: #e3f1e8; --morado-claro: #efe7f7;
 }
 @media (prefers-color-scheme: dark) {
   :root { --tinta: #ece9e1; --tinta-suave: #c5c1b7; --regla: #ece9e1; --papel: #1f1f22; --papel-2: #2a2a2e;
-          --azul: #8fb4ec; --rojo: #f08a8c; --verde: #8fd1ae; --morado: #c6a8f0; --ambar: #f0c070; --enlace: #9cc0f5; }
+          --azul: #8fb4ec; --rojo: #f08a8c; --verde: #8fd1ae; --morado: #c6a8f0; --ambar: #f0c070; --enlace: #9cc0f5;
+          --c1: #f0867a; --c2: #8ab4f0; --c3: #86cfa6; --c4: #c3a2f0; --c5: #f0b862; --c6: #6fd0c8;
+          --c7: #f58ab5; --c8: #b4d37a; --c9: #d9a06b; --c10: #93bfe6; --c11: #e98fb0; --c12: #b4c0ca;
+          --sobre: #17171a; --borde-nodo: var(--main-bg-color, #1f1f1f); --tenue: #8d8678; --halo: #7d6220; --oro: #e6c04a;
+          --pieza: #35322b; --pieza-2: #2b2926; --rojo-claro: #4a2a28; --verde-claro: #223a2e; --morado-claro: #3a2f4a; }
 }
 
 /* ════════════ PÁGINA ════════════ */
@@ -90,7 +99,7 @@ pluto-output .markdown h4 { font-size: 1.08rem; font-weight: bold; font-style: i
 /* Tablas tipo booktabs */
 pluto-output .markdown table { border-collapse: collapse; margin: 1em auto; font-size: 1.02rem; border-top: 1.6px solid var(--regla); border-bottom: 1.6px solid var(--regla); }
 pluto-output .markdown thead th { border-bottom: .8px solid var(--regla) !important; font-weight: bold; }
-pluto-output .markdown th, pluto-output .markdown td { border: none !important; padding: .32em .9em !important; background: none !important; text-align: left; }
+pluto-output .markdown th, pluto-output .markdown td { font-family: var(--tex); font-size: 1em; line-height: 1.38; border: none !important; padding: .32em .9em !important; background: none !important; text-align: left; }
 pluto-output .markdown tbody tr:nth-child(even) { background: none !important; }
 
 /* ════════════ ENTORNOS TIPO amsthm (admoniciones de Markdown) ════════════ */
@@ -106,6 +115,7 @@ pluto-output .markdown div.admonition > .admonition-title::before { content: non
 pluto-output .markdown div.admonition > .admonition-title::after { content: ". "; }
 pluto-output .markdown div.admonition > .admonition-title + p { display: inline; }
 pluto-output .markdown div.admonition > p:last-child { margin-bottom: 0; }
+pluto-output .markdown div.admonition p, pluto-output .markdown div.admonition li { text-align: left; }
 
 /* Definición: recta, con filete azul */
 pluto-output .markdown div.admonition.definicion { border-left: 2.2px solid var(--azul); padding-left: .9em; }
@@ -179,7 +189,13 @@ pluto-output .markdown div.admonition.margen p { text-align: left; }
 figure.figura { margin: 1.1em auto; text-align: center; }
 figure.figura figcaption { font-family: var(--tex); font-size: .95rem; color: var(--tinta); margin: .45em auto 0; max-width: 88%; text-align: center; line-height: 1.35; }
 figure.figura figcaption b { font-weight: bold; }
-.lienzo-marco { display: flex; justify-content: center; overflow-x: auto; }
+.lienzo-marco { display: flex; justify-content: center; position: relative; }
+.pausa-anim { position: absolute; top: 0; right: 0; width: 30px; height: 26px; padding: 0; border: none; border-radius: 3px; background: transparent; color: var(--tinta-suave);
+  font-size: 12px; line-height: 26px; letter-spacing: -1px; cursor: pointer; opacity: 0; transition: opacity .15s; }
+.lienzo-marco:hover > .pausa-anim, .pausa-anim:focus-visible, .en-pausa > .pausa-anim { opacity: 1; }
+.pausa-anim:hover { background: var(--papel-2); color: var(--tinta); }
+@media (hover: none) { .pausa-anim { opacity: .6; } }
+.con-halo { paint-order: stroke; stroke: var(--main-bg-color, #fff); stroke-width: 4px; stroke-linejoin: round; }
 .lienzo-marco svg { max-width: 100%; height: auto; }
 .lado-a-lado { display: flex; flex-wrap: wrap; gap: 1rem; align-items: flex-start; justify-content: center; }
 .lado-a-lado > * { flex: 1 1 280px; min-width: 0; }
@@ -193,7 +209,7 @@ figure.figura figcaption b { font-weight: bold; }
 .instancia-cuerpo > div { flex: 1 1 300px; min-width: 0; }
 table.datos { border-collapse: collapse; margin: .4em auto; font-family: var(--tex); font-size: .98rem; border-top: 1.4px solid var(--regla); border-bottom: 1.4px solid var(--regla); }
 table.datos th { text-align: right; padding: .25em .7em; font-weight: normal; font-style: italic; white-space: nowrap; border: none !important; background: none !important; }
-table.datos td { padding: .25em .7em; border: none !important; background: none !important; }
+pluto-output table.datos td { font-family: var(--tex); font-size: 1em; padding: .25em .7em; border: none !important; background: none !important; }
 .mapa { white-space: nowrap; margin-right: .5em; }
 .mini-titulo { font-family: var(--tex); font-size: .92rem; color: var(--tinta-suave); text-align: center; margin: .3em 0; }
 .problemas { font-family: var(--tex); font-size: .98rem; border-left: 2.2px solid var(--rojo); padding: .3em .9em; }
@@ -207,9 +223,10 @@ table.datos td { padding: .25em .7em; border: none !important; background: none 
 .comprobacion { font-family: var(--tex); margin: .8em 0; border-top: 1.4px solid var(--regla); border-bottom: 1.4px solid var(--regla); padding: .4em .2em; }
 .comprobacion .comp-titulo { font-variant: small-caps; letter-spacing: .04em; margin-bottom: .2em; }
 .comprobacion table { width: 100%; border-collapse: collapse; }
-.comprobacion td { padding: .2em .4em; border: none !important; background: none !important; font-size: .98rem; }
-.comprobacion td.ok { color: var(--verde); width: 1.5em; }
-.comprobacion td.mal { color: var(--rojo); width: 1.5em; }
+.comprobacion table { border: none; margin: 0; }
+pluto-output .comprobacion td { font-family: var(--tex); padding: .2em .4em; border: none !important; background: none !important; font-size: .98rem; line-height: 1.35; }
+pluto-output .comprobacion td.ok { color: var(--verde); width: 1.5em; }
+pluto-output .comprobacion td.mal { color: var(--rojo); width: 1.5em; }
 .comprobacion td.num { text-align: right; white-space: nowrap; color: var(--tinta-suave); }
 .ecuaciones { font-family: var(--tex); text-align: center; font-size: 1rem; margin-top: .3em; }
 .tenue { color: var(--tinta-suave); }
@@ -220,16 +237,45 @@ table.datos td { padding: .25em .7em; border: none !important; background: none 
 .opciones.fila { flex-direction: row; flex-wrap: wrap; gap: .4em 1.4em; }
 .opc { cursor: pointer; display: inline-flex; align-items: baseline; gap: .4em; }
 .deslizador { display: inline-flex; align-items: center; gap: .6em; font-family: var(--tex); }
-.deslizador input { accent-color: var(--tinta); width: 220px; }
+.deslizador input { accent-color: var(--azul); width: 220px; }
 .deslizador output { min-width: 2.5em; font-variant-numeric: tabular-nums; }
-details.plegable { font-family: var(--tex); margin: .7em 0; }
-details.plegable summary { cursor: pointer; font-style: italic; color: var(--azul); }
-details.plegable[open] summary { margin-bottom: .4em; }
-.espera { font-family: var(--tex); font-style: italic; color: var(--tinta-suave); }
+pluto-output details.plegable { font-family: var(--tex); margin: .7em 0; border: 1px solid color-mix(in srgb, var(--tinta-suave) 35%, transparent); border-radius: 3px; padding: .4em .8em; }
+pluto-output details.plegable summary { cursor: pointer; font-family: var(--tex); font-weight: normal; font-style: italic; font-size: 1.05rem; color: var(--azul); border: none; padding: .1em 0; margin: 0; }
+pluto-output details.plegable summary:hover { background: none; color: var(--enlace); text-decoration: underline; }
+pluto-output details.plegable[open] summary { margin-bottom: .5em; }
+.pregunta { font-family: var(--tex); font-size: 1.08rem; color: var(--tinta); margin: .5em 0 .8em; }
+.pregunta [hidden], .cuadros [hidden] { display: none !important; }
+.casillas { display: flex; flex-wrap: wrap; gap: .5em 1.4em; align-items: center; }
+.casilla { display: inline-flex; align-items: center; gap: .45em; }
+.casilla input { font-family: var(--tt); font-size: 1rem; padding: .22em .5em; border: 1px solid var(--tinta-suave); border-radius: 3px; background: var(--papel); color: var(--tinta); }
+.casillas button, .cuadros button { font-family: var(--tex); font-size: 1rem; padding: .16em .8em; border: 1px solid var(--tinta-suave); border-radius: 3px; background: var(--papel); color: var(--tinta); cursor: pointer; }
+.casillas button:hover, .cuadros button:hover:not(:disabled), .editor button:hover { background: var(--papel-2); }
+.cuadros { margin: .8em 0; }
+.cuadros .mando { display: flex; flex-wrap: wrap; gap: .3em .6em; align-items: center; justify-content: center; font-family: var(--tex); font-size: 1.08rem; color: var(--tinta); margin-bottom: .5em; }
+.cuadros .mando label { display: inline-flex; align-items: center; gap: .6em; }
+.cuadros .mando input { accent-color: var(--azul); width: 190px; }
+.cuadros .mando button:disabled { opacity: .35; cursor: default; }
+.cuadros output { min-width: 2.2em; font-variant-numeric: tabular-nums; }
+.clases { font-size: 1rem; text-align: center; }
+.matriz { flex: 0 1 auto !important; }
+pluto-output .matriz table { width: auto; margin: 0 auto; border: none; border-left: 1.6px solid var(--regla); border-right: 1.6px solid var(--regla); border-radius: 7px; border-collapse: separate; border-spacing: 2px; padding: 2px 5px; }
+pluto-output .matriz td { font-family: var(--tex); font-size: 1.02rem; width: 1.5em; height: 1.5em; padding: 0; text-align: center; border: none !important; }
+pluto-output .matriz td.cero { color: var(--tenue); }
+pluto-output .matriz td.diag { background: color-mix(in srgb, var(--c5) 24%, transparent) !important; border-radius: 3px; font-weight: bold; }
+.solo-linea { display: none; }
+pluto-editor.static_preview .solo-linea { display: block; font-family: var(--tex); font-style: italic; font-size: .98rem; color: var(--tinta-suave); margin: .5em 0; }
+.clases .fundidos { color: var(--ambar); font-weight: normal; }
+ul.cosas { max-width: 460px; margin: .2em auto 0; font-size: 1rem; }
 
 /* ════════════ EDITOR DE GRÁFICAS ════════════ */
 .editor { font-family: var(--tex); border-top: 1.4px solid var(--regla); border-bottom: 1.4px solid var(--regla); padding: .4em 0; }
-.editor svg { display: block; margin: 0 auto; background: var(--papel-2); cursor: crosshair; touch-action: none; max-width: 100%; height: auto; }
+.editor svg { display: block; margin: 0 auto; max-width: 100%; height: auto; }
+.editor svg.lienzo { background: var(--papel-2); cursor: crosshair; touch-action: none; }
+.editor svg.lienzo.borrando { cursor: not-allowed; outline: 1.5px dashed var(--rojo); }
+.editor svg.mapas { margin-top: .6em; }
+.editor .datos-vivos { font-family: 'JuliaMono', var(--tt); font-size: .92rem; text-align: center; white-space: pre-wrap; margin-top: .7em; color: var(--tinta); }
+.editor button[aria-pressed="true"] { background: var(--rojo); color: var(--papel); border-color: var(--rojo); }
+.bonds_disabled bond:has(> .editor) { opacity: 1 !important; filter: none !important; }
 .editor .barra { display: flex; flex-wrap: wrap; gap: .6em; justify-content: center; align-items: center; margin-top: .4em; font-size: .95rem; }
 .editor button { font-family: var(--tex); font-size: .95rem; padding: .15em .7em; border: 1px solid var(--tinta-suave); background: var(--papel); color: var(--tinta); border-radius: 2px; cursor: pointer; }
 .editor .ayuda { color: var(--tinta-suave); font-style: italic; }
@@ -241,7 +287,7 @@ details.plegable[open] summary { margin-bottom: .4em; }
 .portada .subtitulo { font-size: 1.35rem; font-style: italic; margin-bottom: 1.4em; }
 .portada .autores { font-size: 1.1rem; line-height: 1.5; }
 .portada .fecha { font-size: 1.05rem; margin-top: .7em; }
-.portada svg { display: block; margin: 1.4em auto .6em; max-width: 100%; height: auto; }
+.portada .lienzo-marco { margin: 1.4em auto .6em; }
 .resumen-portada { font-family: var(--tex); max-width: 600px; margin: 1.2em auto 2em; font-size: 1.02rem; line-height: 1.48; text-align: justify; hyphens: auto; }
 .resumen-portada .titulo { text-align: center; font-weight: bold; font-variant: small-caps; letter-spacing: .06em; margin-bottom: .4em; }
 
@@ -257,29 +303,55 @@ details.plegable[open] summary { margin-bottom: .4em; }
 .indice-general .sec .n { min-width: 2.4em; }
 
 /* ════════════ ÍNDICE FLOTANTE ════════════ */
-nav.indice-flotante { display: none; }
+nav.indice-flotante .panel { font-family: var(--tex); font-size: .9rem; line-height: 1.3; color: var(--tinta); overflow-y: auto; }
+nav.indice-flotante .tit { font-variant: small-caps; letter-spacing: .08em; margin-bottom: .5em; color: var(--tinta-suave); }
+nav.indice-flotante a { display: block; color: var(--tinta-suave); text-decoration: none; padding: .14em 0 .14em .6em; border-left: 1.5px solid transparent; cursor: pointer; }
+nav.indice-flotante a.sec { padding-left: 1.5em; font-size: .84rem; }
+nav.indice-flotante a.activo { color: var(--tinta); border-left-color: var(--tinta); }
+nav.indice-flotante a:hover { color: var(--enlace); }
 @media (min-width: 1380px) {
-  nav.indice-flotante {
-    display: block; position: fixed; left: 18px; top: 84px; width: 228px; max-height: calc(100vh - 120px); overflow-y: auto;
-    font-family: var(--tex); font-size: .9rem; line-height: 1.3; color: var(--tinta); z-index: 20;
-  }
-  nav.indice-flotante .tit { font-variant: small-caps; letter-spacing: .08em; margin-bottom: .5em; color: var(--tinta-suave); }
-  nav.indice-flotante a { display: block; color: var(--tinta-suave); text-decoration: none; padding: .14em 0 .14em .6em; border-left: 1.5px solid transparent; cursor: pointer; }
-  nav.indice-flotante a.sec { padding-left: 1.5em; font-size: .84rem; }
-  nav.indice-flotante a.activo { color: var(--tinta); border-left-color: var(--tinta); }
-  nav.indice-flotante a:hover { color: var(--enlace); }
+  nav.indice-flotante .abre { display: none; }
+  nav.indice-flotante .panel { position: fixed; left: 18px; top: 84px; width: 228px; max-height: calc(100vh - 120px); z-index: 20; }
+}
+@media (max-width: 1379px) {
+  nav.indice-flotante .abre { position: fixed; left: 12px; bottom: 12px; z-index: 31; font-family: var(--tex); font-size: 1rem; padding: .4em .9em;
+    border: 1px solid var(--tinta-suave); border-radius: 20px; background: var(--papel); color: var(--tinta); box-shadow: 0 2px 8px #0003; cursor: pointer; }
+  nav.indice-flotante .panel { display: none; }
+  nav.indice-flotante.abierto .panel { display: block; position: fixed; left: 12px; bottom: 62px; width: min(340px, calc(100vw - 24px)); max-height: min(70vh, 640px); box-sizing: border-box;
+    z-index: 30; padding: .9em 1em; background: var(--papel); border: 1px solid var(--tinta-suave); border-radius: 6px; box-shadow: 0 4px 18px #0004; font-size: 1rem; }
+  nav.indice-flotante.abierto a.sec { font-size: .94rem; }
 }
 
 /* ════════════ PIE ════════════ */
 .pie { font-family: var(--tex); text-align: center; color: var(--tinta-suave); font-size: .95rem; margin: 3em 0 1em; padding-top: 1em; border-top: .8px solid var(--tinta-suave); }
 
-@media (prefers-reduced-motion: reduce) { svg * { animation: none !important; } }
+@media (max-width: 640px) {
+  pluto-output .markdown p, pluto-output .markdown li { text-align: left; }
+  pluto-output .markdown blockquote, pluto-output .markdown div.admonition.resumen { margin-left: .4em; margin-right: .4em; }
+  .portada h1 { font-size: 2.3rem !important; }
+  .capitulo h1 { font-size: 1.9rem !important; }
+  .capitulo .epigrafe { max-width: 88%; }
+  .mapa { white-space: normal; }
+  pluto-output .markdown th, pluto-output .markdown td { padding: .3em .45em !important; }
+}
+@media print { nav.indice-flotante, .pausa-anim { display: none !important; } }
 </style>
-<nav class="indice-flotante"><div class="tit">Contenido</div><div class="lista"></div></nav>
+<nav class="indice-flotante" aria-label="Contenido"><button type="button" class="abre" aria-expanded="false">☰ Contenido</button><div class="panel"><div class="tit">Contenido</div><div class="lista"></div></div></nav>
 <script>
 document.documentElement.lang = 'es';
 const nav = currentScript.parentElement.querySelector('nav.indice-flotante');
-const lista = nav.querySelector('.lista');
+const lista = nav.querySelector('.lista'), panel = nav.querySelector('.panel'), abre = nav.querySelector('.abre');
+function abrir(si) {
+  nav.classList.toggle('abierto', si);
+  abre.setAttribute('aria-expanded', si);
+  const a = lista.querySelector('.activo');
+  if (si && a) panel.scrollTop = a.offsetTop - panel.clientHeight / 2;
+}
+abre.addEventListener('click', () => abrir(!nav.classList.contains('abierto')));
+const alTeclear = e => { if (e.key === 'Escape') abrir(false); };
+const alTocarFuera = e => { if (!nav.contains(e.target)) abrir(false); };
+document.addEventListener('keydown', alTeclear);
+document.addEventListener('pointerdown', alTocarFuera);
 let firma = '';
 function titulos() {
   return Array.from(document.querySelectorAll('pluto-output .capitulo h1, pluto-output .markdown h2'))
@@ -294,25 +366,47 @@ function construir() {
   hs.forEach(h => {
     const a = document.createElement('a');
     a.textContent = h.textContent;
+    a.href = '#';
     if (h.tagName === 'H2') a.className = 'sec';
-    a.addEventListener('click', e => { e.preventDefault(); h.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+    a.addEventListener('click', e => { e.preventDefault(); abrir(false); h.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
     a._h = h;
     lista.appendChild(a);
   });
 }
-// Animaciones: solo corren las que se ven
+// Animaciones: solo corren las que se ven, y cada una tiene su botón de pausa.
+// Si tu sistema pide menos movimiento, empiezan detenidas en el cuadro que mejor las resume.
+const menosMovimiento = window.matchMedia('(prefers-reduced-motion: reduce)');
 const vigilante = new IntersectionObserver(entradas => {
   for (const e of entradas) {
     const s = e.target;
-    try { e.isIntersecting ? s.unpauseAnimations() : s.pauseAnimations(); } catch (err) {}
+    try { e.isIntersecting && s.dataset.pausa !== '1' ? s.unpauseAnimations() : s.pauseAnimations(); } catch (err) {}
   }
 }, { rootMargin: '120px' });
-function vigilar() {
-  document.querySelectorAll('pluto-output svg.anim:not([data-vigilado])').forEach(s => {
-    s.setAttribute('data-vigilado', '1');
-    vigilante.observe(s);
-  });
+function preparar(s) {
+  s.dataset.vigilado = '1';
+  const marco = s.closest('.lienzo-marco');
+  if (marco) {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'pausa-anim';
+    const pintar = () => {
+      const p = s.dataset.pausa === '1';
+      b.textContent = p ? '▶' : '❚❚';
+      b.title = p ? 'Reanudar la animación' : 'Detener la animación';
+      b.setAttribute('aria-label', b.title);
+      marco.classList.toggle('en-pausa', p);
+    };
+    b.addEventListener('click', () => {
+      s.dataset.pausa = s.dataset.pausa === '1' ? '' : '1';
+      s.dataset.pausa === '1' ? s.pauseAnimations() : s.unpauseAnimations();
+      pintar();
+    });
+    marco.appendChild(b);
+    if (menosMovimiento.matches) { s.dataset.pausa = '1'; s.pauseAnimations(); s.setCurrentTime(parseFloat(s.dataset.quieto || '0')); }
+    pintar();
+  }
+  vigilante.observe(s);
 }
+function vigilar() { document.querySelectorAll('pluto-output svg.anim:not([data-vigilado])').forEach(preparar); }
 function marcarActivo() {
   const enlaces = Array.from(lista.querySelectorAll('a'));
   let actual = null;
@@ -330,6 +424,7 @@ window.addEventListener('scroll', alDesplazar, { passive: true });
 construir(); vigilar();
 if (typeof invalidation !== 'undefined') invalidation.then(() => {
   obs.disconnect(); vigilante.disconnect(); window.removeEventListener('scroll', alDesplazar);
+  document.removeEventListener('keydown', alTeclear); document.removeEventListener('pointerdown', alTocarFuera);
 });
 </script>"""
 
@@ -342,8 +437,8 @@ html"""
   <div class="autores">Una lectura comentada de <i>Relational Thinking: From Abstractions to Applications</i><br>
   (Aguinaldo, Dancstep, Fong y Srinivasan, Topos Institute)<br>
   y de la tesis de Sophie Libkind, <i>Composition and Computation in Dynamical Systems</i> (Stanford, 2023)</div>
-  <svg class="anim" viewBox="0 0 520 330" width="520" height="330" role="img" aria-label="Un cuadrado de pushout que se dibuja solo">
-    <g opacity=".22" stroke="#1d4f91" fill="#1d4f91">
+  <div class="lienzo-marco"><svg class="anim" data-quieto="6.8" viewBox="0 0 520 330" width="520" height="330" role="img" aria-label="Un cuadrado de pushout que se dibuja solo">
+    <g opacity=".22" stroke="var(--c2)" fill="var(--c2)">
       <g><animateTransform attributeName="transform" type="translate" values="0 0; 12 -8; 0 0" dur="12s" repeatCount="indefinite"/>
         <line x1="30" y1="300" x2="62" y2="284" stroke-width="1.3"/><circle cx="30" cy="300" r="4"/><circle cx="62" cy="284" r="4"/><circle cx="48" cy="318" r="4"/><line x1="30" y1="300" x2="48" y2="318" stroke-width="1.3"/></g>
       <g><animateTransform attributeName="transform" type="translate" values="0 0; -10 10; 0 0" dur="14s" repeatCount="indefinite"/>
@@ -351,7 +446,7 @@ html"""
       <g><animateTransform attributeName="transform" type="translate" values="0 0; 8 8; 0 0" dur="10s" repeatCount="indefinite"/>
         <circle cx="470" cy="300" r="4"/><circle cx="498" cy="288" r="4"/><line x1="470" y1="300" x2="498" y2="288" stroke-width="1.3"/></g>
     </g>
-    <g font-family="'CM Serif', 'Latin Modern Roman', 'CMU Serif', Georgia, serif" font-style="italic" fill="#1b1b1f" text-anchor="middle">
+    <g font-family="'CM Serif', 'Latin Modern Roman', 'CMU Serif', Georgia, serif" font-style="italic" fill="var(--tinta)" text-anchor="middle">
       <text x="110" y="89" font-size="27">K</text>
       <text x="410" y="89" font-size="27">X</text>
       <text x="110" y="269" font-size="27">Y</text>
@@ -361,7 +456,7 @@ html"""
       <text x="436" y="185" font-size="20">i<tspan font-size="14" dy="5">X</tspan></text>
       <text x="260" y="297" font-size="20">i<tspan font-size="14" dy="5">Y</tspan></text>
     </g>
-    <g fill="none" stroke="#1b1b1f" stroke-width="1.5">
+    <g fill="none" stroke="var(--tinta)" stroke-width="1.5">
       <path d="M 134 80 L 384 80" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
         <animate attributeName="stroke-dashoffset" values="1;0;0;1" keyTimes="0;0.12;0.9;1" dur="9s" repeatCount="indefinite"/></path>
       <path d="M 110 100 L 110 238" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
@@ -371,29 +466,29 @@ html"""
       <path d="M 134 260 L 384 260" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1">
         <animate attributeName="stroke-dashoffset" values="1;1;0;0;1" keyTimes="0;0.22;0.36;0.9;1" dur="9s" repeatCount="indefinite"/></path>
     </g>
-    <path d="M 386 80 L 374 75 L 377 80 L 374 85 Z" fill="#1b1b1f" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.12;0.14;0.9;1" dur="9s" repeatCount="indefinite"/></path>
-    <path d="M 110 240 L 105 228 L 110 231 L 115 228 Z" fill="#1b1b1f" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.18;0.20;0.9;1" dur="9s" repeatCount="indefinite"/></path>
-    <path d="M 410 240 L 405 228 L 410 231 L 415 228 Z" fill="#1b1b1f" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.30;0.32;0.9;1" dur="9s" repeatCount="indefinite"/></path>
-    <path d="M 386 260 L 374 255 L 377 260 L 374 265 Z" fill="#1b1b1f" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.36;0.38;0.9;1" dur="9s" repeatCount="indefinite"/></path>
-    <path d="M 378 222 L 378 236 M 378 222 L 392 222" stroke="#1b1b1f" stroke-width="1.2" fill="none" opacity="0">
+    <path d="M 386 80 L 374 75 L 377 80 L 374 85 Z" fill="var(--tinta)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.12;0.14;0.9;1" dur="9s" repeatCount="indefinite"/></path>
+    <path d="M 110 240 L 105 228 L 110 231 L 115 228 Z" fill="var(--tinta)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.18;0.20;0.9;1" dur="9s" repeatCount="indefinite"/></path>
+    <path d="M 410 240 L 405 228 L 410 231 L 415 228 Z" fill="var(--tinta)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.30;0.32;0.9;1" dur="9s" repeatCount="indefinite"/></path>
+    <path d="M 386 260 L 374 255 L 377 260 L 374 265 Z" fill="var(--tinta)" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.36;0.38;0.9;1" dur="9s" repeatCount="indefinite"/></path>
+    <path d="M 378 222 L 378 236 M 378 222 L 392 222" stroke="var(--tinta)" stroke-width="1.2" fill="none" opacity="0">
       <animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;0.4;0.46;0.9;1" dur="9s" repeatCount="indefinite"/></path>
     <path id="pt-ruta1" d="M 134 80 L 410 80 L 410 240" fill="none" stroke="none"/>
     <path id="pt-ruta2" d="M 110 100 L 110 260 L 386 260" fill="none" stroke="none"/>
-    <circle r="6" fill="#b03a2e" opacity="0">
+    <circle r="6" fill="var(--c1)" opacity="0">
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.42;0.44;0.78;0.8;1" dur="9s" repeatCount="indefinite"/>
       <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.44;0.78;1" calcMode="linear"><mpath href="#pt-ruta1"/></animateMotion>
     </circle>
-    <circle r="6" fill="#1d4f91" opacity="0">
+    <circle r="6" fill="var(--c2)" opacity="0">
       <animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;0.42;0.44;0.78;0.8;1" dur="9s" repeatCount="indefinite"/>
       <animateMotion dur="9s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;0.44;0.78;1" calcMode="linear"><mpath href="#pt-ruta2"/></animateMotion>
     </circle>
-    <circle cx="400" cy="252" r="10" fill="none" stroke="#5d3a8c" stroke-width="2" opacity="0">
+    <circle cx="400" cy="252" r="10" fill="none" stroke="var(--c4)" stroke-width="2" opacity="0">
       <animate attributeName="r" values="10;10;34;34" keyTimes="0;0.78;0.9;1" dur="9s" repeatCount="indefinite"/>
       <animate attributeName="opacity" values="0;0;.9;0;0" keyTimes="0;0.77;0.79;0.9;1" dur="9s" repeatCount="indefinite"/>
     </circle>
-    <text x="260" y="325" text-anchor="middle" font-size="17" fill="#1b1b1f" font-family="'CM Serif', 'Latin Modern Roman', 'CMU Serif', Georgia, serif">
+    <text x="260" y="325" text-anchor="middle" font-size="17" fill="var(--tinta)" font-family="'CM Serif', 'Latin Modern Roman', 'CMU Serif', Georgia, serif">
       <tspan font-style="italic">f</tspan> ⨟ <tspan font-style="italic">i</tspan><tspan font-size="12" dy="4" font-style="italic">X</tspan><tspan dy="-4"> = </tspan><tspan font-style="italic">g</tspan> ⨟ <tspan font-style="italic">i</tspan><tspan font-size="12" dy="4" font-style="italic">Y</tspan></text>
-  </svg>
+  </svg></div>
   <div class="fecha">Octubre de 2026</div>
 </div>
 <div class="resumen-portada">
@@ -422,7 +517,7 @@ capitulo("Antes de empezar", "Cómo leer este cuaderno")
 
 # ╔═╡ bebd8a77-11aa-5319-8bbb-e4fc238acb5f
 md"""
-**Siguiendo el libro de cerca.** Los capítulos 0 a 8 corresponden, con el mismo número, a los capítulos 0 a 8 de *Relational Thinking*, y sus secciones llevan los mismos números (1.2, 5.3, 7.4…). Los rompecabezas del libro aparecen con su número original. Cuando agregamos algo que el libro no trae (demostraciones, la definición formal de categoría, el capítulo 9 sobre la tesis), lo decimos en una nota al margen.
+**Siguiendo el libro de cerca.** Los capítulos 0 a 8 corresponden, con el mismo número, a los capítulos 0 a 8 de *Relational Thinking*, y sus secciones llevan los mismos números (1.2, 5.3, 7.4…). Los rompecabezas del libro aparecen con su número original. Cuando agregamos algo que el libro no trae (demostraciones, contar con matrices, la definición formal de categoría, el lema de Yoneda, el capítulo 9 sobre la tesis), lo decimos en una nota al margen.
 
 **Entornos.** Como en un libro de matemáticas escrito en LaTeX:
 
@@ -438,9 +533,13 @@ md"""
 
 **El código es parte de las matemáticas.** Las celdas de Julia que ves son la traducción literal de las definiciones: una gráfica *es* un par de vectores, un morfismo *es* un diccionario de vectores, un pushout *es* un cociente calculado con unión-búsqueda. Las celdas que solo dibujan están escondidas en *Detrás del telón*, al final.
 
-**Interactivo.** Hay un editor para dibujar gráficas con el ratón, deslizadores y preguntas que se corrigen solas. Cambia lo que quieras: todo se recalcula.
+**Primero piensa.** En los rompecabezas el resultado que calcula Julia está tapado: escribe tu respuesta, compruébala y después haz clic para comparar.
 
-**Rápido.** No se instala ningún paquete y las animaciones se detienen cuando salen de la pantalla.
+**Interactivo.** Hay un editor para dibujar gráficas con el ratón o con el dedo, deslizadores y preguntas que se corrigen solas. Casi todo funciona también en la versión en línea, sin instalar nada. En Pluto, además, puedes cambiar el código y todo se recalcula.
+
+**Animaciones.** Corren solo mientras se ven. Cada una tiene un botón ❚❚ en su esquina superior derecha para detenerla y mirarla con calma; si tu sistema pide menos movimiento, empiezan detenidas.
+
+**Rápido.** No se instala ningún paquete.
 
 **Palabras.** Usamos la terminología de las tesis y cursos de matemáticas en México: *gráfica* (no *grafo*), *vértice*, *flecha*, *lazo*, *funtor*. Los términos sin una traducción única y establecida (*pushout*, *span*, *cospan*, *operad*) se quedan en inglés, con sus equivalentes en español en el glosario.
 """
@@ -522,12 +621,12 @@ md"""
 Las gráficas dirigidas son sencillas y versátiles: fáciles de dibujar, ricas en aplicaciones y, al mismo tiempo, una herramienta *formal* que una computadora puede manejar. Pero la verdadera razón para estudiarlas es que son **frágiles**.
 
 Supón que modelaste algo con una gráfica en la computadora y tu entendimiento de la situación cambia. Tendrás que **editar** la gráfica: agregar o borrar vértices y flechas. Si lo haces sin cuidado, puedes terminar con una *gráfica rota*: una flecha sin origen o sin destino. Pruébalo: borra un vértice del romance «a lo bruto», dejando las flechas como estaban.
-
-**vértice que se borra:** $(@bind v_borrado deslizador(1:3, default = 2))
 """
 
 # ╔═╡ 8d065de9-852b-5f74-bb6a-87733cae7d06
-dibujar_rota(romance, v_borrado)
+cuadros(1:3; etiqueta = "vértice que se borra:", inicio = 2, nombre = v -> romance.nombres[v]) do v
+    dibujar_rota(romance, v)
+end
 
 # ╔═╡ a847335a-d8e6-5c98-9c92-4eb68b214c6d
 md"""
@@ -588,17 +687,19 @@ romance.fun
 md"""
 ### Tu turno: dibuja y mira los datos
 
-Dibuja en el lienzo (clic en el fondo para un vértice; clic en un vértice y luego en otro para una flecha; el mismo vértice dos veces para un lazo). Abajo aparecen, al instante, los datos que ve la computadora y sus dos mapas.
+Dibuja en el lienzo: un clic en el fondo pone un vértice; un clic en un vértice y luego otro clic en otro vértice pone una flecha; dos clics en el mismo vértice, un lazo. Debajo aparecen, al instante, los dos vectores que ve la computadora y sus dos mapas. Fíjate: por más enredado que sea tu dibujo, de cada flecha sale **exactamente una** línea en cada mapa.
 """
 
 # ╔═╡ a9fe1ee1-c721-5b99-8a36-3ee3509a4f97
 @bind dibujo editor_grafica(inicial = "3|110,150;260,150;410,150|1,2,2,3|2,1,3,3")
 
+# ╔═╡ 8bbafa21-be8a-5043-a703-e68a480d55c2
+md"""
+Tu dibujo ya es una gráfica de Julia: se llama `mi_grafica` y puedes usarla en cualquier celda nueva. $(solo_en_linea("En esta página la celda de abajo se queda con el dibujo inicial: para que siga al tuyo, abre el cuaderno en Pluto."))
+"""
+
 # ╔═╡ 2a0e3159-f4e6-5a4e-b065-64664f907eac
 mi_grafica = leer_grafica(dibujo)
-
-# ╔═╡ ad7d9d41-cdb1-52d6-99d6-12024a258be9
-mi_grafica.tam[:A] == 0 ? espera("Dibuja al menos una flecha para ver sus mapas.") : mapas_origen_destino(mi_grafica)
 
 # ╔═╡ 4d37a97a-cb3e-5441-804e-08d2a67f9f15
 md"""
@@ -625,7 +726,7 @@ plegable("Ver la gráfica 1(b)", juntar(dibujar(grafica(7, [1, 1, 1, 1, 1, 1], [
 # ╔═╡ 9fe0d494-697e-5c76-afe0-d9d09c4444da
 md"""
 !!! rompecabezas "Rompecabezas 2 y 3"
-    Mira las gráficas (a) y (b). Escribe sus mapas de origen y destino como listas de números: llena los vectores de la celda de abajo. El orden de las flechas es el de sus etiquetas.
+    Mira las gráficas (a) y (b). Escribe sus mapas de origen y destino como listas de números, separados por comas: la primera entrada es para la flecha 1, la segunda para la flecha 2, etcétera.
 """
 
 # ╔═╡ e1c09f89-8011-543c-a0f8-161ef8457fc1
@@ -634,34 +735,17 @@ lado_a_lado(
     figura(dibujar(grafica(6, [1, 4, 5], [2, 3, 6]; pos = [(60, 60), (200, 60), (200, 150), (60, 150), (60, 240), (200, 240)]); ancho = 260, rotulos = true, alto = 280), "1.5", "(b) Seis vértices y tres flechas: 1 → 2, 4 → 3 y 5 → 6."))
 
 # ╔═╡ 9c92e501-b269-55af-84bb-1ac4057113ce
-begin
-    rp2a_src, rp2a_tgt = missing, missing     # (a)
-    rp2b_src, rp2b_tgt = missing, missing     # (b)
-end
+respuesta([2, 1], [1, 2]; campos = ["**(a)** `src` =", "`tgt` ="], pares = true,
+    bien = "La flecha 1 sube, de 2 a 1; la flecha 2 baja, de 1 a 2.",
+    mal = "La entrada ``k`` de `src` es el vértice de donde **sale** la flecha ``k``; la de `tgt`, a donde **llega**.")
 
 # ╔═╡ ee6057ec-f3ad-5a56-bee1-41c5e568b752
-let
-    pares(s, t) = sort(collect(zip(s, t)))
-    resultados = String[]
-    for (nombre, s, t, ss, tt) in (("(a)", rp2a_src, rp2a_tgt, [2, 1], [1, 2]), ("(b)", rp2b_src, rp2b_tgt, [1, 4, 5], [2, 3, 6]))
-        if ismissing(s) || ismissing(t)
-            push!(resultados, "$nombre: pendiente.")
-        elseif length(s) != length(t)
-            push!(resultados, "$nombre: los dos vectores deben tener la misma longitud (una entrada por flecha).")
-        elseif s == ss && t == tt
-            push!(resultados, "$nombre: ✓ exactamente.")
-        elseif pares(s, t) == pares(ss, tt)
-            push!(resultados, "$nombre: ✓ son las mismas flechas, en otro orden.")
-        else
-            push!(resultados, "$nombre: todavía no. Recuerda: la entrada k de `src` es el vértice de donde SALE la flecha k.")
-        end
-    end
-    all(occursin("✓", r) for r in resultados) ? correcto(join(resultados, " ")) :
-        all(occursin("pendiente", r) for r in resultados) ? pendiente() : incorrecto(join(resultados, " "))
-end
+respuesta([1, 4, 5], [2, 3, 6]; campos = ["**(b)** `src` =", "`tgt` ="], pares = true,
+    bien = "Tres flechas, tres entradas en cada vector. Seis vértices no obligan a tener seis flechas.",
+    mal = "Hay tres flechas, así que cada vector tiene tres entradas. Ojo con la flecha 2: ¿sale de 3 o de 4?")
 
 # ╔═╡ e55d7307-7fa2-5215-a98a-98b3c54d2913
-plegable("Solución", md"(a) `src = [2, 1]`, `tgt = [1, 2]`. (b) `src = [1, 4, 5]`, `tgt = [2, 3, 6]`.")
+plegable("Solución", md"(a) `src = [2, 1]`, `tgt = [1, 2]`. (b) `src = [1, 4, 5]`, `tgt = [2, 3, 6]`. Si numeraste las flechas en otro orden, también está bien: son las mismas flechas.")
 
 # ╔═╡ 451f3eab-7dca-5d46-b14b-4ca13e70128e
 plegable("Rompecabezas 4: así se escribe en AlgebraicJulia", md"""
@@ -716,18 +800,15 @@ grafica(2, [1, 2], [2, 5])     # ¡el vértice 5 no existe!
 md"""
 !!! pausa "Pausa para pensar"
     ¿Por qué «flechas primero» siempre es seguro y «vértices primero» puede producir flechas colgantes?
-
-$(@bind q_flechas opciones([
-    "Porque la computadora revisa los datos antes de guardarlos",
-    "Porque una función le da a cada flecha exactamente un origen y un destino",
-    "Porque las gráficas pequeñas nunca tienen problemas",
-]))
 """
 
 # ╔═╡ e4330943-2686-5123-aca7-fb97a6e82fa0
-corregir(q_flechas, "Porque una función le da a cada flecha exactamente un origen y un destino",
-    "Es la Proposición 1.2: la garantía viene de la **definición** de función, no de una revisión adicional.",
-    "Piensa en qué le exige la definición de *función* a cada elemento de su dominio.")
+pregunta(["Porque la computadora revisa los datos antes de guardarlos",
+          "Porque una función le da a cada flecha exactamente un origen y un destino",
+          "Porque las gráficas pequeñas nunca tienen problemas"],
+    "Porque una función le da a cada flecha exactamente un origen y un destino";
+    bien = "Es la Proposición 1.2: la garantía viene de la **definición** de función, no de una revisión adicional.",
+    mal = "Piensa en qué le exige la definición de *función* a cada elemento de su dominio.")
 
 # ╔═╡ cd6e47a1-6bd3-5fe7-8098-f9baf3a7bb92
 md"""
@@ -825,17 +906,15 @@ md"""
 Dos focos en un ciclo, unidos por flechas en ambos sentidos. La regla ahora es **copiar lo que llega**: ``\rho(x, (y)) = y``. El origen transmite su estado en un paso y el destino lo lee en el siguiente.
 
 !!! rompecabezas "Rompecabezas (un estado inicial distinto)"
-    ¿Qué pasa si los dos focos empiezan **prendidos**? Usa la regla de actualización para predecirlo antes de elegir la segunda opción.
-
-**estado inicial:** $(@bind inicio_cadena opciones(["prendido y apagado", "los dos prendidos"]))
+    ¿Qué pasa si los dos focos empiezan **prendidos**? Usa la regla de actualización para predecirlo antes de mover el deslizador.
 """
 
 # ╔═╡ 285abcd7-a273-5ca8-8892-4d1c554e4b5e
-let
-    cadena = grafica(2, [1, 2], [2, 1]; nombres = ["foco 1", "foco 2"], pos = [(170, 120), (350, 120)])
+cuadros(["prendido y apagado", "los dos prendidos"]; etiqueta = "estado inicial:") do inicio
+    cadena = grafica(2, [1, 2], [2, 1]; nombres = ["foco 1", "foco 2"])
     copiar(v, x, entradas) = entradas[1]               # ρ(x, (y)) = y
-    x₀ = inicio_cadena == "los dos prendidos" ? [true, true] : [true, false]
-    animar_focos(cadena, simular_en_grafica(cadena, x₀, copiar, 8), (v, x) -> x ? "#f2c14e" : "#3a3a44"; alto = 220)
+    x₀ = inicio == "los dos prendidos" ? [true, true] : [true, false]
+    animar_focos(cadena, simular_en_grafica(cadena, x₀, copiar, 7), (v, x) -> x ? "#f2c14e" : "#3a3a44"; alto = 170)
 end
 
 # ╔═╡ 1d382c2e-1dd5-5d0b-870d-80a36ac700a0
@@ -853,6 +932,24 @@ let
     copiar(v, x, entradas) = entradas[1]
     colores = ["#2b9348", "#f2c14e", "#d62828"]
     animar_focos(ciclo, simular_en_grafica(ciclo, [true, false, false], copiar, 8), (v, x) -> x ? colores[v] : "#3a3a44")
+end
+
+# ╔═╡ c900bd4f-d2c8-57e1-af59-d640817f7727
+md"""
+!!! ejercicio "Ejercicio 2.1"
+    Con la misma regla de copiar, ahora hay **seis** focos en un ciclo y al principio están prendidos el 1 y el 4. ¿Cada cuántos pasos se repite el dibujo?
+"""
+
+# ╔═╡ b0ae4dd8-4998-5d4d-9790-764656a8080c
+respuesta(3; bien = "En un ciclo de ``n`` focos la luz tarda ``n`` pasos en dar la vuelta, pero este estado inicial es **simétrico**: girarlo medio ciclo lo deja igual, así que ya se repite a los 3 pasos. El periodo siempre divide a ``n``.",
+    mal = "En cada paso todas las luces avanzan un lugar. ¿Cuántos lugares hay que girar el dibujo para que el 1 caiga donde estaba el 4 y el 4 donde estaba el 1?")
+
+# ╔═╡ ed00967c-0cab-56e8-9171-b782d54d2350
+let
+    seis_focos = grafica(6, 1:6, [2:6; 1]; pos = [(260 + 170cos(π * (k - 1) / 3 - 2π / 3), 130 + 85sin(π * (k - 1) / 3 - 2π / 3)) for k in 1:6])
+    copiar(v, x, entradas) = entradas[1]
+    revelar(animar_focos(seis_focos, simular_en_grafica(seis_focos, [true, false, false, true, false, false], copiar, 5), (v, x) -> x ? "#f2c14e" : "#3a3a44");
+        titulo = "Ver los seis focos")
 end
 
 # ╔═╡ 3fae6361-a8a3-565e-bd3c-d5777f8f8989
@@ -924,7 +1021,7 @@ let
     F(v, x, entradas) = -calma[v] * x                 # ẋ = −c x
     h = 0.1
     H = simular_continuo(solos, [4.5, -4.5], F, h, 1000)
-    grafica_animada(0:h:100, [getindex.(H, 1), getindex.(H, 2)], ["Kiki", "Bouba"], ["#c2185b", "#1d4f91"];
+    grafica_animada(0:h:100, [getindex.(H, 1), getindex.(H, 2)], ["Kiki", "Bouba"], color_de.([7, 2]);
         ylims = (-5, 5), ejey = "ánimo", titulo = "Kiki y Bouba, cada quien por su lado (100 minutos)")
 end
 
@@ -965,18 +1062,27 @@ begin
     function ánimo_kb(p)
         (v, x, entradas) -> (x <= p.g[v] || x >= p.e[v]) ? -p.c[v] * x : p.s[v] * entradas[1] - p.c[v] * x
     end
+
+    "Proposición 2.4: el ánimo inicial de Kiki que separa los dos finales cuando Bouba empieza en -2.8."
+    function frontera_kb(sK)
+        (; s, c) = parametros_kb(sK)
+        λ = (-(c[1] + c[2]) + sqrt((c[1] - c[2])^2 + 4s[1] * s[2])) / 2
+        2.8 * (λ + c[1]) / s[2]
+    end
 end;
 
 # ╔═╡ 1bde0fc1-1451-51b5-9713-92c95c25e26b
 let
     h = 0.1
     H = simular_continuo(kb, [Float64(animo_kiki), -2.8], ánimo_kb(parametros_kb(susc_kiki)), h, 1000)
-    grafica_animada(0:h:100, [getindex.(H, 1), getindex.(H, 2)], ["Kiki", "Bouba"], ["#c2185b", "#1d4f91"];
+    grafica_animada(0:h:100, [getindex.(H, 1), getindex.(H, 2)], ["Kiki", "Bouba"], color_de.([7, 2]);
         ylims = (-5, 5), ejey = "ánimo", titulo = "Kiki y Bouba platicando (100 minutos)")
 end
 
 # ╔═╡ 39a777b6-f913-538d-9ecf-75b4c70fafc4
 md"""
+$(solo_en_linea("En esta página los dos deslizadores de arriba están quietos: para moverlos, abre el cuaderno en Pluto. Los tres casos de abajo sí se pueden recorrer."))
+
 El libro estudia tres casos. Julia los recalcula (estado final después de 100 minutos):
 """
 
@@ -991,13 +1097,49 @@ let
     Markdown.parse("| ánimo inicial de Kiki | susceptibilidad de Kiki | Kiki al final | Bouba al final | terminan |\n|:--:|:--:|:--:|:--:|:--|\n" * join(filas, "\n"))
 end
 
+# ╔═╡ 863ee743-c923-5f8a-a50b-82db7a83b39e
+cuadros([(4.5, 0.2), (3.5, 0.2), (3.5, 0.02)]; etiqueta = "caso:", nombre = p -> "Kiki empieza en $(p[1]) con susceptibilidad $(p[2])") do (k0, sK)
+    H = simular_continuo(kb, [k0, -2.8], ánimo_kb(parametros_kb(sK)), 0.1, 1000)
+    grafica_animada(0:0.1:100, [getindex.(H, 1), getindex.(H, 2)], ["Kiki", "Bouba"], color_de.([7, 2]); ylims = (-5, 5), ejey = "ánimo", ejex = "minutos")
+end
+
 # ╔═╡ cc875300-7243-5822-8e50-bdcf019322a9
 md"""
-Con Kiki un poco menos emocionada (``3.5``) los dos terminan de mal humor; bajar la susceptibilidad de Kiki de ``0.2`` a ``0.02`` lo arregla. Busca con el deslizador **todos** los valores que funcionan cuando Kiki empieza en ``3.5``.
+Con Kiki un poco menos emocionada (``3.5``) los dos terminan de mal humor; bajar la susceptibilidad de Kiki de ``0.2`` a ``0.02`` lo arregla.
+
+!!! ejercicio "Ejercicio 2.2"
+    ¿Cuáles son **todos** los valores de ``s_K`` que funcionan cuando Kiki empieza en ``3.5``? Búscalos en el mapa: cada cuadrito es una simulación completa, y la columna punteada es la de ``k(0) = 3.5``.
 
 !!! margen "Detalle del libro"
     En el código del libro, el tercer caso conserva por error la susceptibilidad ``0.2``; el valor que describe el texto, ``0.02``, es el que produce la gráfica feliz.
+"""
 
+# ╔═╡ f10cd6d7-07bf-52fc-807b-4c9fb335c648
+figura(mapa_de_destinos(-5:0.25:5, 0.01:0.01:0.4, ejex = "ánimo inicial de Kiki", ejey = "susceptibilidad de Kiki", rayas_y = 0.1:0.1:0.4, linea = 3.5, marca = (animo_kiki, susc_kiki),
+    frontera = sK -> frontera_kb(sK)) do k0, sK
+        k, b = simular_continuo(kb, [k0, -2.8], ánimo_kb(parametros_kb(sK)), 0.1, 1000)[end]
+        k > 0 && b > 0
+    end, "2.1", "¿Cómo termina la plática? Cada cuadrito es una simulación de 100 minutos. El círculo marca los valores de los deslizadores; la curva es la frontera exacta de la Proposición 2.4.")
+
+# ╔═╡ 12524514-9d27-51dc-a4e3-a04827a12220
+md"""
+Con ``k(0) = 3.5`` funcionan los valores de ``0`` a ``0.13``, y ninguno más. La frontera entre los dos colores parece una curva, y lo es: se puede calcular **sin simular nada**.
+
+!!! teorema "Proposición 2.4 (¿Felices o de mal humor?)"
+    Sea ``\lambda = \tfrac12\Big(-(c_K + c_B) + \sqrt{(c_K - c_B)^2 + 4\,s_K s_B}\Big)``, con ``s_K, s_B > 0``. Mientras nadie llegue a su tolerancia, el **signo** de
+    ```math
+    y = s_B\,k + (\lambda + c_K)\,b
+    ```
+    no cambia con el tiempo. Si ``y(0) > 0``, los dos terminan contentos; si ``y(0) < 0``, los dos terminan de mal humor.
+
+!!! demostracion "Demostración"
+    Sin tolerancias el sistema es lineal: ``\dot x = Mx`` con ``x = \binom{k}{b}`` y ``M = \begin{pmatrix} -c_K & s_K \\ s_B & -c_B \end{pmatrix}``. Su ecuación característica es ``(\lambda + c_K)(\lambda + c_B) = s_K s_B``, y ``\lambda`` es la raíz mayor, así que ``\lambda + c_K > 0``. Con esa ecuación se comprueba que el renglón ``w = (s_B,\ \lambda + c_K)`` cumple ``wM = \lambda w``. Entonces ``y = wx`` satisface ``\dot y = \lambda y``, es decir, ``y(t) = y(0)\,e^{\lambda t}``, que conserva su signo. La otra dirección propia crece más despacio (o se apaga más rápido), de modo que el estado se alinea con ``\binom{s_K}{\lambda + c_K}``, que tiene las dos entradas positivas: Kiki y Bouba terminan con el signo de ``y(0)``.
+
+Con ``b(0) = -2.8`` la frontera ``y(0) = 0`` es la curva ``k(0) = 2.8\,(\lambda + c_K)/s_B`` del mapa. Un solo número, ``y``, decide el final de la plática: encontrar cantidades así es de lo más útil que hay en sistemas dinámicos. (La franja de la derecha se sale de la curva por una buena razón: con ``k(0) > 4.5`` Kiki empieza **arriba** de su tolerancia, no escucha a Bouba hasta calmarse y la hipótesis de la proposición no se cumple.)
+"""
+
+# ╔═╡ 3e1441b3-3437-5043-85b8-92de17311cb9
+md"""
 ### El chef Bouba y su equipo
 
 Bouba es chef y tiene un equipo de cocina. El ánimo de Bouba afecta a su equipo, pero el equipo no le contesta al jefe: se reparte el ánimo entre sus miembros (un **lazo**). Además, el equipo no muestra todo lo que siente, solo el 60 %.
@@ -1012,9 +1154,9 @@ let
     F(v, x, entradas) = v == 3 ? ánimo(2, x, entradas[1:1]) : ánimo(v, x, entradas)
     h = 0.1
     H = simular_continuo(G, [4.5, -2.8, 0.5], F, h, 1000)
-    lado_a_lado(dibujar(G; alto = 200),
+    juntar(dibujar(G; alto = 120),
         grafica_animada(0:h:100, [getindex.(H, 1), getindex.(H, 2), 0.6 .* getindex.(H, 3)], ["Kiki", "Bouba", "equipo (lo que muestra)"],
-            ["#c2185b", "#1d4f91", "#2b6a4a"]; ylims = (-3, 5), ejey = "ánimo", titulo = "La vida de Bouba"))
+            color_de.([7, 2, 3]); ylims = (-3, 5), ejey = "ánimo", titulo = "La vida de Bouba"))
 end
 
 # ╔═╡ ccbe80fc-aa76-58a2-a952-c8551fa1551b
@@ -1215,6 +1357,33 @@ end
 `Ob` declara objetos y `Hom(A, V)` una flecha gorda de `A` a `V`.
 """)
 
+# ╔═╡ 25cc4e4c-4094-5929-b638-10e1dd26415c
+md"""
+!!! ejercicio "Ejercicio 3.1"
+    ¿De cuántas maneras se puede llenar el formulario `GRAFICA` con dos flechas y tres vértices? Es decir: ¿cuántas instancias hay con ``X(A) = \{1, 2\}`` y ``X(V) = \{1, 2, 3\}``?
+"""
+
+# ╔═╡ 4ac29d91-34d9-5289-9e2b-2efc25b0cb33
+respuesta(81; bien = "Hay que elegir **dos** funciones de ``\\{1,2\\}`` en ``\\{1,2,3\\}``, y cada una se puede elegir de ``3^2 = 9`` maneras: ``9 \\cdot 9 = 81``. En general son ``|V|^{2|A|}``.",
+    mal = "Llenar el formulario es elegir dos funciones, `src` y `tgt`. ¿Cuántas funciones hay de un conjunto de 2 elementos en uno de 3?")
+
+# ╔═╡ 6bb15eea-d9e6-51f9-863a-a18a83466904
+md"""
+Las 81 son datos distintos, pero muchas son **la misma gráfica con los vértices numerados de otra manera**. Si solo nos importa la forma (en el capítulo 5 diremos: *salvo isomorfismo*), ¿cuántas quedan? Julia las compara todas:
+"""
+
+# ╔═╡ 5f4f9ee3-23c9-5577-b413-24c5e37f574b
+let
+    funciones = [[i, j] for i in 1:3 for j in 1:3]                      # las 9 funciones {1,2} → {1,2,3}
+    todas = [grafica(3, s, t) for s in funciones for t in funciones]     # las 81 instancias
+    formas = Instancia[]
+    for G in todas                                                       # guarda G solo si su forma es nueva
+        any(H -> son_isomorfas(G, H), formas) || push!(formas, G)
+    end
+    revelar(juntar(HTML("<div class=\"mini-titulo\">$(length(todas)) instancias, pero solo $(length(formas)) formas:</div>"),
+        lado_a_lado([dibujar(G; ancho = 200, alto = 150, r = 10.0, lazo = 40.0) for G in formas]...)); titulo = "Ver todas las formas")
+end
+
 # ╔═╡ 945abfb2-776d-5b21-85b1-77b794b3fa51
 md"""
 ## 3.3 Resumen
@@ -1334,19 +1503,12 @@ La segunda falla porque ``\operatorname{refl}(1) = 1`` es la flecha ``1 \to 2``,
 """
 
 # ╔═╡ 7680cd5f-b9b4-55f2-8d78-9e539841c742
-ej41_refl = missing
-
-# ╔═╡ ecd1ad03-d252-5b50-aed2-e67d1054dfff
-if ismissing(ej41_refl)
-    pendiente()
-else
-    let X = instancia(REFLEXIVA; V = 3, A = 5, src = [1, 2, 1, 2, 3], tgt = [2, 3, 1, 2, 3], refl = ej41_refl)
-        es_valida(X) ? correcto("Cada vértice apunta a su propio lazo: las dos ecuaciones se cumplen.") : incorrecto(join(errores(X), " "))
-    end
-end
+respuesta([3, 4, 5]; campos = ["`refl` ="],
+    bien = "Cada vértice apunta a su propio lazo: las dos ecuaciones se cumplen.",
+    mal = "`refl` tiene una entrada por **vértice** (son tres), y la entrada ``v`` es la flecha que va de ``v`` a ``v``.")
 
 # ╔═╡ 32ab4ce0-ccce-5ed3-b886-f3fb3c67ed0f
-plegable("Pista", md"El lazo del vértice 1 es la flecha que va de 1 a 1. ¿Cuál es? Mira `src = [1, 2, 1, 2, 3]` y `tgt = [2, 3, 1, 2, 3]`.")
+plegable("Pista", md"El lazo del vértice 1 es la flecha que va de 1 a 1. ¿Cuál es? Los datos completos son `src = [1, 2, 1, 2, 3]` y `tgt = [2, 3, 1, 2, 3]`. En Pluto puedes comprobarlo en una celda nueva: `instancia(REFLEXIVA; V = 3, A = 5, src = [1, 2, 1, 2, 3], tgt = [2, 3, 1, 2, 3], refl = [3, 4, 5])`.")
 
 # ╔═╡ 67b930ef-355c-5a30-bde8-6dff41bbc305
 plegable("Así se escribe en AlgebraicJulia", md"""
@@ -1375,11 +1537,26 @@ Así, las parejas apuntan en sentidos contrarios, y para que las parejas sean **
 \operatorname{inv} \mathbin{⨟} \operatorname{tgt} = \operatorname{src}, \qquad \operatorname{inv} \mathbin{⨟} \operatorname{src} = \operatorname{tgt}, \qquad \operatorname{inv} \mathbin{⨟} \operatorname{inv} = \mathrm{id}_A.
 ```
 
-El esquema `SIMETRICA` ya lo escribimos en la celda de `NUC_PLANOS`; aquí está dibujado:
+El esquema `SIMETRICA` ya lo escribimos junto al de las gráficas reflexivas; aquí está dibujado:
 """
 
 # ╔═╡ c8a8f115-c283-5b78-ab7a-31c7fffd7261
 SIMETRICA
+
+# ╔═╡ 590139e5-7531-59e7-9a6d-dff2c4c887ba
+md"""
+!!! ejercicio "Ejercicio 4.2 (la ecuación que sobra)"
+    De las tres ecuaciones de `SIMETRICA`, la segunda se deduce de las otras dos. ¿Cómo?
+"""
+
+# ╔═╡ 19084c06-ede8-5d62-a651-b1ad1fcb7011
+plegable("Ver la deducción", md"""
+Se empieza con ``\operatorname{inv} \mathbin{⨟} \operatorname{src}`` y se usa la primera ecuación, ``\operatorname{src} = \operatorname{inv} \mathbin{⨟} \operatorname{tgt}``, y luego la tercera:
+```math
+\operatorname{inv} \mathbin{⨟} \operatorname{src} \;=\; \operatorname{inv} \mathbin{⨟} (\operatorname{inv} \mathbin{⨟} \operatorname{tgt}) \;=\; (\operatorname{inv} \mathbin{⨟} \operatorname{inv}) \mathbin{⨟} \operatorname{tgt} \;=\; \mathrm{id}_A \mathbin{⨟} \operatorname{tgt} \;=\; \operatorname{tgt}.
+```
+Dejarla escrita no estorba y ayuda a leer el esquema, pero revisarla es trabajo repetido. Calcular con ecuaciones entre caminos, sin mirar ni una sola gráfica, es ya hacer teoría de categorías.
+""")
 
 # ╔═╡ f4fb16d3-8cfe-56b6-988e-64ff8326743d
 amistades = simetrica(4, [(1, 2), (2, 3), (3, 1), (3, 4)];
@@ -1414,10 +1591,10 @@ begin
     # Un triángulo con vértices 1, 2, 3 y aristas 1→2, 2→3, 1→3
     triangulo_relleno = instancia(SIMPLICIAL; T = 1, A = 3, V = 3, c0 = [2], c1 = [3], c2 = [1],
         src = [1, 2, 1], tgt = [2, 3, 3], pos = [(150, 220), (260, 60), (370, 220)])
-end
+end;
 
 # ╔═╡ 7bd29d50-3129-5726-880c-d90b359b592a
-lado_a_lado(SIMPLICIAL, triangulo_relleno)
+juntar(SIMPLICIAL, triangulo_relleno)
 
 # ╔═╡ 7d1e9067-7e8b-55b4-b14d-6ba48d3d0094
 md"""
@@ -1435,10 +1612,10 @@ begin
     # lugares: 1 = S, 2 = I, 3 = R;  transiciones: 1 = infección, 2 = recuperación
     sir = instancia(PETRI; S = 3, T = 2, I = 3, O = 3, is = [1, 2, 2], it = [1, 1, 2], os = [2, 2, 3], ot = [1, 1, 2],
         nombres = ["S", "I", "R", "infección", "recuperación"], pos = [(40, 90), (260, 90), (480, 90), (150, 90), (370, 90)])
-end
+end;
 
 # ╔═╡ 03a32d68-781d-5027-8bd0-66db3067a4a5
-lado_a_lado(PETRI, sir)
+juntar(PETRI, sir)
 
 # ╔═╡ ce8660ad-b03c-59df-9f87-38ee9e6d7aee
 md"""
@@ -1511,10 +1688,10 @@ A esto le llamamos una **inyección de gráficas**. Las siluetas punteadas de la
 ### Rompecabezas
 
 !!! rompecabezas "Rompecabezas 1"
-    ¿De cuántas maneras puedes inyectar el triángulo de la izquierda en el de la derecha? (Respuesta del libro: en **tres** orientaciones.)
+    ¿De cuántas maneras puedes inyectar un triángulo dirigido en otro igual?
 
 !!! rompecabezas "Rompecabezas 2"
-    ¿De cuántas maneras puedes inyectar el triángulo en la figura de la derecha? (Respuesta del libro: «¿Doce?», con signo de interrogación.)
+    ¿De cuántas maneras puedes inyectar el triángulo dirigido en la figura 5.3?
 """
 
 # ╔═╡ f768aa01-416d-5255-9a5e-9d9da2b24b15
@@ -1522,14 +1699,19 @@ lado_a_lado(
     figura(dibujar(triangulo_dirigido; ancho = 230, alto = 210), "5.2", "El triángulo dirigido."),
     figura(dibujar(trifuerza; ancho = 300, alto = 260), "5.3", "La figura receptora del rompecabezas 2: seis vértices y nueve flechas."))
 
+# ╔═╡ e08c6eee-614d-5c7f-9677-794437e9cbb7
+respuesta(3, 12; campos = ["Rompecabezas 1:", "Rompecabezas 2:"],
+    bien = "Para el primero el libro dice «en tres orientaciones». Para el segundo escribe «¿Doce?», así, con signo de interrogación. Sí son doce; más abajo está la razón.",
+    mal = "Una vez que decides a dónde va el vértice 1, lo demás queda obligado. En la figura 5.3, ¿cuántos triángulos dirigidos hay? (Cuenta también el del centro.)")
+
 # ╔═╡ 5f618c41-3c1a-5814-b6b5-8d0a12c29e60
 begin
     triangulo_dirigido = grafica(3, [1, 2, 3], [2, 3, 1]; pos = [(260, 60), (160, 230), (360, 230)])
     # 1 arriba, 2 y 3 en medio, 4, 5 y 6 abajo (como en la figura del libro)
     trifuerza = grafica(6, [1, 2, 3, 2, 5, 3, 4, 5, 6], [2, 3, 1, 4, 2, 5, 5, 6, 3];
         pos = [(260, 40), (190, 150), (330, 150), (120, 260), (260, 260), (400, 260)])
-    (; rompecabezas_1 = length(morfismos(triangulo_dirigido, triangulo_dirigido; inyectivo = true)),
-       rompecabezas_2 = length(morfismos(triangulo_dirigido, trifuerza; inyectivo = true)))
+    revelar((; rompecabezas_1 = length(morfismos(triangulo_dirigido, triangulo_dirigido; inyectivo = true)),
+               rompecabezas_2 = length(morfismos(triangulo_dirigido, trifuerza; inyectivo = true))))
 end
 
 # ╔═╡ c941cc0c-2605-51cc-8d7b-73f5606a74a2
@@ -1715,7 +1897,7 @@ Toda gráfica tiene un morfismo especial a sí misma, que manda cada vértice y 
 !!! demostracion "Demostración"
     Una función inyectiva entre conjuntos finitos no puede tener más elementos en su dominio que en su codominio. Las dos inyecciones dan ``|V_X| \le |V_Y| \le |V_X|`` y ``|A_X| \le |A_Y| \le |A_X|``, así que los tamaños coinciden. Una función inyectiva entre conjuntos finitos del **mismo** tamaño es biyectiva; por lo tanto la inyección ``X \to Y`` tiene componentes biyectivas y, por la Proposición 5.5, es un isomorfismo.
 
-Por eso el romance, el folleto de esquí y los platos del capítulo 0 son isomorfos. ¿Cuántos isomorfismos hay entre el romance y los platos? (Entre gráficas finitas del mismo tamaño, las inyecciones son justamente los isomorfismos.)
+El romance, el folleto de esquí y los platos del capítulo 0 se inyectan unos en otros; por eso son isomorfos. ¿Cuántos isomorfismos hay entre el romance y los platos? (Entre gráficas finitas del mismo tamaño, las inyecciones son justamente los isomorfismos.)
 """
 
 # ╔═╡ 4a00b2f6-0c26-5857-8fc0-5a6d05de827c
@@ -1725,56 +1907,130 @@ length(morfismos(romance, platos; inyectivo = true))
 md"""
 ### Morfismos de gráficas en Julia
 
-Ahora los rompecabezas 3 a 7 del libro. Primero piensa tu respuesta; luego ejecuta.
+Ahora los rompecabezas 3 a 7 del libro.
 
 !!! rompecabezas "Rompecabezas 3"
-    La gráfica de verano (dos flechas opuestas) se inyecta en la gráfica de la derecha. ¿Cuántos **otros** morfismos hay? (El libro: tres en total, dos inyecciones y una manera de colapsar todo en un vértice.)
+    La gráfica de la izquierda es la de verano: dos flechas opuestas. ¿Cuántos morfismos hay de ella a la gráfica de la derecha? (¿La reconoces? Es la del romance, sin nombres.) Ojo: no todos son inyecciones.
 """
 
+# ╔═╡ c2dd8b23-0a9e-52a9-8689-cb6163bf4eb5
+begin
+    ida_y_vuelta = grafica(2, [1, 2], [2, 1])
+    receptora = grafica(3, [1, 2, 2, 3], [2, 3, 1, 3]; pos = [(150, 210), (260, 90), (370, 210)])
+    lado_a_lado(dibujar(ida_y_vuelta; ancho = 300, alto = 200), dibujar(receptora; ancho = 340, alto = 200))
+end
+
+# ╔═╡ 02abc644-f9b8-5054-889b-69557182778b
+respuesta(3; bien = "Tres en total, como dice el libro: dos inyecciones y una manera de colapsar todo en el vértice que tiene lazo.",
+    mal = "Hay dos inyecciones: decide a dónde va el vértice 1. Pero un morfismo también puede **juntar** los dos vértices, si encuentra un lazo.")
+
 # ╔═╡ 8fd7aa01-c158-5ff4-abd2-33daca6f2299
-morfismos(grafica(2, [1, 2], [2, 1]), grafica(3, [1, 2, 2, 3], [2, 3, 1, 3]))
+revelar(morfismos(ida_y_vuelta, receptora))
 
 # ╔═╡ 3b32ae86-bedc-5502-bed4-8e0101d8953f
 md"""
 !!! rompecabezas "Rompecabezas 4 y 5"
     ¿De cuántas maneras se puede mandar un triángulo dirigido a un hexágono dirigido? ¿Y el hexágono al triángulo?
-
-$(@bind q_hex opciones(["0 y 3", "3 y 0", "6 y 6", "2 y 3"]))
 """
 
 # ╔═╡ e2578f3c-2f15-529b-a811-ee719670dab8
-corregir(q_hex, "0 y 3",
-    "Un morfismo manda un ciclo de 3 pasos a un camino cerrado de 3 pasos, y el hexágono no tiene ninguno: el libro lo llama *pregunta tramposa*. Al revés, el hexágono se **enrolla dos veces** sobre el triángulo, en 3 posiciones.",
-    "Sigue las flechas: una vuelta al triángulo son 3 pasos. ¿Hay un camino cerrado de 3 pasos en el hexágono?")
+pregunta(["0 y 3", "3 y 0", "6 y 6", "2 y 3"], "0 y 3";
+    bien = "Un morfismo manda un ciclo de 3 pasos a un camino cerrado de 3 pasos, y el hexágono no tiene ninguno: el libro lo llama *pregunta tramposa*. Al revés, el hexágono se **enrolla dos veces** sobre el triángulo, en 3 posiciones.",
+    mal = "Sigue las flechas: una vuelta al triángulo son 3 pasos. ¿Hay un camino cerrado de 3 pasos en el hexágono?")
 
 # ╔═╡ 382bcb15-1017-57e0-8d0c-099038bcc102
 begin
     hexagono = grafica(6, [1, 2, 3, 4, 5, 6], [2, 3, 4, 5, 6, 1])
-    (; triangulo_a_hexagono = length(morfismos(triangulo_dirigido, hexagono)),
-       hexagono_a_triangulo = length(morfismos(hexagono, triangulo_dirigido)))
+    revelar((; del_triángulo_al_hexágono = length(morfismos(triangulo_dirigido, hexagono)),
+               del_hexágono_al_triángulo = length(morfismos(hexagono, triangulo_dirigido))))
 end
 
 # ╔═╡ 1af6347a-6e94-5de6-821d-3614fa068f3d
-morfismos(hexagono, triangulo_dirigido)
+revelar(morfismos(hexagono, triangulo_dirigido); titulo = "Ver al hexágono enrollarse en el triángulo")
+
+# ╔═╡ 68db52cd-56bd-546c-b31f-40036f496190
+md"""
+### Contar con matrices
+
+!!! margen "Más allá del libro"
+    Esta parte no está en el libro. Solo usa multiplicación de matrices.
+
+Se puede contar sin buscar. Guarda la gráfica en su **matriz de adyacencia** ``M``: la entrada ``M_{ij}`` dice cuántas flechas van de ``i`` a ``j``.
+
+!!! teorema "Proposición (los ciclos se cuentan con la traza)"
+    La entrada ``(i, j)`` de ``M^k`` es el número de caminos de ``k`` flechas que van de ``i`` a ``j``. Por eso, si ``C_k`` es el ciclo dirigido de ``k`` flechas,
+    ```math
+    \big|\{\text{morfismos } C_k \to G\}\big| \;=\; \operatorname{tr}(M^k) \;=\; \sum_i (M^k)_{ii}.
+    ```
+
+!!! demostracion "Demostración"
+    Por inducción. Para ``k = 1`` es la definición de ``M``. Un camino de ``k + 1`` flechas de ``i`` a ``j`` es un camino de ``k`` flechas de ``i`` a algún ``l``, seguido de una flecha de ``l`` a ``j``; al sumar sobre ``l`` queda ``\sum_l (M^k)_{il}\,M_{lj} = (M^{k+1})_{ij}``. Por último, un morfismo ``C_k \to G`` es exactamente un camino de ``k`` flechas que **regresa** al vértice donde empezó: la diagonal de ``M^k``.
+
+Mira las potencias de la matriz de la figura 5.3. En ``M`` y ``M^2`` la diagonal es puro cero: no hay lazos ni caminos de ida y vuelta. En ``M^3`` aparecen los triángulos, y su traza es el **doce** del rompecabezas 2:
+"""
+
+# ╔═╡ 8e5bed49-91e1-59e2-a368-75d4fec2d20d
+begin
+    "La matriz de adyacencia: `M[i, j]` es el número de flechas de `i` a `j`."
+    function matriz(G)
+        M = zeros(Int, G.tam[:V], G.tam[:V])
+        for (i, j) in zip(G.fun[:src], G.fun[:tgt])
+            M[i, j] += 1
+        end
+        M
+    end
+    traza(M) = sum(M[i, i] for i in axes(M, 1))
+    ciclo_de(k) = grafica(k, 1:k, [2:k; 1])                  # el ciclo dirigido de k flechas
+
+    lado_a_lado([dibujar_matriz(matriz(trifuerza)^k, k == 1 ? "M" : "M^$k") for k in 1:3]...)
+end
+
+# ╔═╡ 6c8e9c42-1679-5b66-b723-8affbd2614ca
+md"""
+Y la «pregunta tramposa» se contesta sola: ``\operatorname{tr}(M_{\text{hexágono}}^3) = 0`` y ``\operatorname{tr}(M_{\text{triángulo}}^6) = 3``. Julia compara la traza con la búsqueda exhaustiva en varias gráficas del cuaderno:
+"""
+
+# ╔═╡ 7eee9602-4f4d-592b-9fe5-f8cc65171684
+let
+    graficas = [romance, esqui, verano, triangulo_dirigido, trifuerza, hexagono, reglas]
+    casos = [(G, k) for G in graficas for k in 1:6]
+    fallas = count(((G, k),) -> length(morfismos(ciclo_de(k), G)) != traza(matriz(G)^k), casos)
+    Comprobacion("contar con matrices = contar buscando",
+        [("el número de morfismos *Cₖ* → *G* es la traza de *Mᵏ*, con *k* de 1 a 6 y $(length(graficas)) gráficas *G*", length(casos), fallas)])
+end
 
 # ╔═╡ c426b067-4c1f-584b-aff3-879b42a311bc
 md"""
 !!! rompecabezas "Rompecabezas 6"
-    Un vértice con lazo y una flecha hacia otro vértice, dentro de una «estrella» con lazos en el centro y en una punta. (El libro: **cinco**, tres inyecciones y dos que colapsan en un lazo.)
+    ¿Cuántos morfismos hay de la *hoja* (izquierda: un vértice con lazo y una flecha hacia otro vértice) a la *estrella* (derecha: lazos en el centro y en una punta)?
 """
 
+# ╔═╡ bec8d48b-8ac2-5f06-9853-eebf71a92f34
+lado_a_lado(dibujar(hoja; ancho = 260, alto = 200), dibujar(estrella; ancho = 340, alto = 250))
+
+# ╔═╡ ee20f562-661d-522a-8cb1-b72122fdb98a
+respuesta(5; bien = "Cinco, como en el libro: tres inyecciones y dos que colapsan todo en un lazo.",
+    mal = "El lazo de la hoja solo puede ir a un lazo, así que el vértice 1 va al centro o a la punta con lazo. En cada caso, ¿a cuántas flechas puede ir la otra flecha?")
+
 # ╔═╡ 59fe5b37-3342-58d8-8f49-414f4780c30c
-let
+begin
     hoja = grafica(2, [1, 1], [1, 2])
-    estrella = grafica(4, [1, 1, 1, 1, 4], [1, 2, 3, 4, 4])
-    (; morfismos = length(morfismos(hoja, estrella)), inyecciones = length(morfismos(hoja, estrella; inyectivo = true)))
+    estrella = grafica(4, [1, 1, 1, 1, 4], [1, 2, 3, 4, 4]; pos = [(260, 110), (110, 110), (410, 110), (260, 220)])
+    revelar((; morfismos = length(morfismos(hoja, estrella)), inyecciones = length(morfismos(hoja, estrella; inyectivo = true))))
 end
 
 # ╔═╡ 6aa9a8b0-bb39-5c1b-8690-887ce6ef395a
 md"""
 !!! rompecabezas "Rompecabezas 7"
-    El mismo de antes, pero con **gráficas reflexivas**: ahora cada vértice tiene su lazo especial. (El libro: **siete**, tres inyecciones y cuatro que van a lazos.)
+    El mismo de antes, pero con **gráficas reflexivas**: cada vértice tiene su lazo especial, y esos son los únicos lazos.
+"""
 
+# ╔═╡ 2f97998b-c0d7-5dd7-ba87-13124442c534
+respuesta(7; bien = "Siete, como en el libro: tres inyecciones y cuatro que mandan la flecha a un lazo especial, uno por cada vértice de la estrella.",
+    mal = "Ahora la flecha de la hoja puede ir a **cualquier** flecha de la estrella, incluidos los lazos especiales. ¿Cuántas flechas hay en total?")
+
+# ╔═╡ 375b1f32-faa1-5557-8d18-a14e86d86963
+md"""
 !!! rigor "Rigor: una discrepancia que se resuelve con cuidado"
     En la **figura** del libro, los lazos de color de la hoja y de la estrella **son** los lazos especiales (los únicos que hay). En el **código** del libro, en cambio, se crean gráficas reflexivas, que ya traen sus lazos, y **además** se agregan los lazos de color: cada vértice con lazo termina con dos. Julia cuenta las dos versiones:
 """
@@ -1785,9 +2041,9 @@ let
     estrella_fig = reflexiva(4, [1, 1, 1], [2, 3, 4])
     hoja_cod = reflexiva(2, [1, 1], [1, 2])                 # como en el código: lazo extra
     estrella_cod = reflexiva(4, [1, 1, 1, 1, 4], [1, 2, 3, 4, 4])
-    (; según_la_figura = length(morfismos(hoja_fig, estrella_fig)),
-       inyecciones_figura = length(morfismos(hoja_fig, estrella_fig; inyectivo = true)),
-       según_el_código = length(morfismos(hoja_cod, estrella_cod)))
+    revelar((; según_la_figura = length(morfismos(hoja_fig, estrella_fig)),
+               inyecciones_según_la_figura = length(morfismos(hoja_fig, estrella_fig; inyectivo = true)),
+               según_el_código = length(morfismos(hoja_cod, estrella_cod))))
 end
 
 # ╔═╡ 59d9b97e-c838-591b-b579-cd7ef59e98da
@@ -1817,7 +2073,7 @@ Para nosotros, un morfismo es el proceso geométrico de colocar una gráfica den
 """
 
 # ╔═╡ 0b058142-ce2d-5481-8234-22fc3b64ea24
-figura(flechas_entre(grafica(2, [1, 2], [2, 1]; pos = [(60, 120), (160, 120)]), grafica(3, [1, 2, 2, 3], [2, 3, 1, 3]; pos = [(40, 160), (120, 60), (200, 160)]), 3), "5.6",
+figura(flechas_entre(ida_y_vuelta, receptora, 3), "5.6",
     "En el universo, los tres morfismos del rompecabezas 3 son tres flechas entre dos gráficas.")
 
 # ╔═╡ 0dea632e-97ac-595e-98c9-e51e0cb320af
@@ -1825,7 +2081,7 @@ md"""
 Este universo de gráficas y flechas es una **categoría**: la *categoría de instancias* del esquema. Cuando Julia cuenta los tres morfismos, es como un genio que mira dentro de la categoría y saca todas las flechas que cumplen la descripción. El libro se detiene aquí; nosotros vamos a dar la definición precisa y a comprobarla.
 
 !!! margen "Más allá del libro"
-    Lo que sigue (definiciones 5.7 a 5.14) formaliza la palabra *categoría* del libro. Es la teoría de Eilenberg y Mac Lane (1945).
+    Lo que sigue (de la Definición 5.7 a la Proposición 5.15) formaliza la palabra *categoría* del libro. Es la teoría de Eilenberg y Mac Lane (1945).
 
 !!! definicion "Definición 5.7 (Categoría)"
     Una **categoría** ``\mathsf{C}`` consta de una colección de **objetos**; para cada par de objetos ``a, b``, un conjunto ``\mathsf{C}(a, b)`` de **flechas** ``f \colon a \to b``; una **composición** que a ``f \colon a \to b`` y ``g \colon b \to c`` les asigna ``f \mathbin{⨟} g \colon a \to c``; y para cada objeto una **identidad** ``\mathrm{id}_a \colon a \to a``; tales que, para todas las flechas componibles,
@@ -1937,10 +2193,13 @@ md"""
     Un **funtor** ``F \colon \mathsf{C} \to \mathsf{D}`` asigna a cada objeto ``a`` de ``\mathsf{C}`` un objeto ``F(a)`` de ``\mathsf{D}`` y a cada flecha ``f \colon a \to b`` una flecha ``F(f) \colon F(a) \to F(b)``, de modo que ``F(\mathrm{id}_a) = \mathrm{id}_{F(a)}`` y ``F(f \mathbin{⨟} g) = F(f) \mathbin{⨟} F(g)``.
 
 !!! teorema "Proposición 5.13 (Una instancia es un funtor)"
-    Una instancia de un esquema ``\mathcal{C}`` es exactamente un funtor de la categoría presentada por ``\mathcal{C}`` en ``\mathsf{Set}``.
+    Una instancia de un esquema ``\mathcal{C}`` es exactamente un funtor de la categoría presentada por ``\mathcal{C}`` en ``\mathsf{Set}`` cuyos valores ``F(c)`` son conjuntos finitos.
 
 !!! demostracion "Demostración"
     Un funtor queda determinado por lo que hace en las flechas generadoras, porque cualquier otra flecha es un camino y ``F`` debe respetar la composición: ``F(f_1 \mathbin{⨟} \cdots \mathbin{⨟} f_k) = F(f_k) \circ \cdots \circ F(f_1)``. Esa asignación está **bien definida** en la categoría presentada exactamente cuando ``F(p) = F(q)`` para cada ecuación ``p = q``, que es la condición de la Definición 3.2: si las ecuaciones se respetan, también se respeta la congruencia que generan, porque ``F(u \mathbin{⨟} p \mathbin{⨟} w) = F(u) \mathbin{⨟} F(p) \mathbin{⨟} F(w) = F(u \mathbin{⨟} q \mathbin{⨟} w)``. Recíprocamente, una instancia define así un funtor, y las dos construcciones son inversas una de la otra.
+
+!!! margen "¿Finitos o no?"
+    La Definición 3.2 pide conjuntos finitos porque deben caber en la computadora. Nada en las demostraciones usa esa finitud, salvo la Proposición 5.6; por eso escribimos ``\mathcal{C}\text{-}\mathsf{Set}`` y ``[\mathcal{C}, \mathsf{Set}]``, como en los libros, aunque aquí todos los ejemplos sean finitos.
 
 Julia revisa que la gráfica reflexiva del capítulo 4 respeta composición, identidades y ecuaciones en todos los caminos de longitud a lo más 4:
 """
@@ -1957,14 +2216,55 @@ md"""
 
 !!! pausa "Pausa para pensar"
     En el esquema reflexivo, ¿cuántas flechas tiene ``\operatorname{Hom}(V, A)``?
-
-$(@bind q_hom opciones(["1", "2", "3", "Infinitas"]))
 """
 
 # ╔═╡ d3608e32-7107-570a-9829-1a802803f6e9
-corregir(q_hom, "1",
-    "Solo `refl`. Caminos como `refl ⨟ src ⨟ refl` se simplifican a `refl` con las ecuaciones. Compruébalo con `hom_esquema(REFLEXIVA, :V, :A)`.",
-    "Escribe en una celda nueva `hom_esquema(REFLEXIVA, :V, :A)` y mira qué caminos sobreviven al simplificar.")
+pregunta(["1", "2", "3", "Infinitas"], "1";
+    bien = "Solo `refl`. Caminos como `refl ⨟ src ⨟ refl` se simplifican a `refl` con las ecuaciones. En Pluto puedes comprobarlo con `hom_esquema(REFLEXIVA, :V, :A)`.",
+    mal = "Escribe los caminos que van de ``V`` a ``A`` y simplifícalos con las ecuaciones ``\\operatorname{refl} \\mathbin{⨟} \\operatorname{src} = \\mathrm{id}_V`` y ``\\operatorname{refl} \\mathbin{⨟} \\operatorname{tgt} = \\mathrm{id}_V``. ¿Cuáles sobreviven?")
+
+# ╔═╡ 79612b3d-2b76-5d80-95de-ecf0f8d3eedd
+md"""
+### Dime con quién andas: el lema de Yoneda en miniatura
+
+!!! margen "Más allá del libro"
+    El libro usa este dicho en el capítulo 6. Aquí demostramos que, para las gráficas, es literalmente cierto.
+
+Toma las dos gráficas más pequeñas que se te ocurran: el **punto** ``\bullet`` (un vértice y ninguna flecha) y la **flecha** ``\bullet \to \bullet``. ¿Qué es un morfismo del punto a ``G``? Escoger **un vértice** de ``G``. ¿Y de la flecha a ``G``? Escoger **una flecha** de ``G``, porque sus dos extremos quedan obligados. Además hay dos morfismos ``s, t \colon \bullet \rightrightarrows (\bullet \to \bullet)``, que mandan el punto al inicio o al final de la flecha.
+
+!!! teorema "Proposición 5.15 (Una gráfica es lo que las demás ven en ella)"
+    Cualquier gráfica ``G`` se reconstruye, salvo isomorfismo, sin mirar nunca sus datos: basta conocer los morfismos que **llegan** a ella desde ``\bullet`` y desde ``\bullet \to \bullet``, y cómo se componen con ``s`` y ``t``.
+
+!!! demostracion "Demostración"
+    Define una gráfica ``G'`` cuyos vértices son los morfismos ``x \colon \bullet \to G`` y cuyas flechas son los morfismos ``a \colon (\bullet \to \bullet) \to G``, con ``\operatorname{src}(a) = s \mathbin{⨟} a`` y ``\operatorname{tgt}(a) = t \mathbin{⨟} a``. A cada ``x`` le corresponde el vértice que escoge, y a cada ``a``, la flecha que escoge; las dos correspondencias son biyectivas. El morfismo ``s \mathbin{⨟} a`` escoge el origen de la flecha que escoge ``a``, y ``t \mathbin{⨟} a``, su destino. Los cuadrados conmutan y, por la Proposición 5.5, ``G' \cong G``.
+
+La demostración es un algoritmo:
+"""
+
+# ╔═╡ af7c2c41-396d-5539-85e9-e8e2432f9404
+begin
+    un_punto, una_flecha = grafica(1, Int[], Int[]), grafica(2, [1], [2])
+    s_yo, t_yo = morfismos(un_punto, una_flecha)               # el punto cae al inicio (s) o al final (t)
+
+    "Reconstruye `G` usando SOLO los morfismos que llegan a ella: nunca lee sus vectores `src` y `tgt`."
+    function reconstruir(G)
+        vertices = morfismos(un_punto, G)                       # V ≅ Hom(•, G)
+        flechas = morfismos(una_flecha, G)                      # A ≅ Hom(•→•, G)
+        cual(x) = findfirst(==(x), vertices)
+        grafica(length(vertices), [cual(componer(s_yo, a)) for a in flechas],    # src(a) = s ⨟ a
+                                  [cual(componer(t_yo, a)) for a in flechas])    # tgt(a) = t ⨟ a
+    end
+
+    let prueba = [romance, esqui, platos, reglas, trifuerza, hexagono, manos]
+        Comprobacion("cada gráfica se reconstruye a partir de sus relaciones",
+            [("`reconstruir(G)` es isomorfa a `G`", length(prueba), count(G -> !son_isomorfas(G, reconstruir(G)), prueba))])
+    end
+end
+
+# ╔═╡ d3f61a65-9317-585e-9c81-ee8617a31a1d
+md"""
+Es un caso del **lema de Yoneda**, quizá el resultado más citado de la teoría de categorías: un objeto queda determinado, salvo isomorfismo, por la red completa de sus relaciones con los demás. «Dime con quién andas y te diré quién eres» no es solo un dicho: es un teorema. En el capítulo 6 lo usaremos para **definir** un objeto diciendo únicamente cómo se relaciona con los otros.
+"""
 
 # ╔═╡ 3286dadb-1d56-52f4-9e4a-f7ccdd2a0b39
 md"""
@@ -1978,7 +2278,7 @@ md"""
 ## 5.5 Resumen
 
 !!! resumen "Resumen del capítulo 5"
-    Desarrollamos la idea crucial de **morfismo de gráficas** desde dos puntos de vista, el geométrico (humano) y el de los cuadrados conmutativos (computacional), y vimos que coinciden exactamente (Definiciones 5.1 a 5.4). Los diagramas conmutativos son el pan de cada día de la teoría de categorías. Las instancias y sus morfismos forman una **categoría** (Proposición 5.10). En los capítulos 6 y 7 descubriremos patrones de morfismos que corresponden a operaciones útiles —pegar, borrar, reemplazar— y veremos que nos ponen en una posición muy ventajosa frente a las flechas colgantes. Para profundizar, el libro recomienda *Conceptual Mathematics* de Lawvere y Schanuel.
+    Desarrollamos la idea crucial de **morfismo de gráficas** desde dos puntos de vista, el geométrico (humano) y el de los cuadrados conmutativos (computacional), y vimos que coinciden exactamente (Definiciones 5.1 a 5.4). Los diagramas conmutativos son el pan de cada día de la teoría de categorías. Las instancias y sus morfismos forman una **categoría** (Proposición 5.10), y una gráfica queda determinada por los morfismos que llegan a ella (Proposición 5.15). En los capítulos 6 y 7 descubriremos patrones de morfismos que corresponden a operaciones útiles —pegar, borrar, reemplazar— y veremos que nos ponen en una posición muy ventajosa frente a las flechas colgantes. Para profundizar, el libro recomienda *Conceptual Mathematics* de Lawvere y Schanuel.
 """
 
 # ╔═╡ 092fe119-095c-58d9-a9d8-27e722110e4b
@@ -2048,25 +2348,26 @@ En la taza: los puntos de la taza y del asa que se pegaron ya no se distinguen e
 
 # ╔═╡ 0bf590db-27cb-57bb-a284-8a4c49b8aef4
 begin
-    arista = simetrica(2, [(1, 2)])
-    tri_A = simetrica(3, [(1, 2), (2, 3), (3, 1)])        # vértice 3: el verde
-    tri_B = simetrica(3, [(1, 2), (2, 3), (3, 1)])        # vértice 3: el anaranjado
+    arista = simetrica(2, [(1, 2)]; pos = [(260, 60), (260, 220)])
+    # la arista común (1 — 2) es vertical; el tercer vértice queda a la izquierda en X y a la derecha en Y
+    tri_A = simetrica(3, [(1, 2), (2, 3), (3, 1)]; pos = [(260, 60), (260, 220), (130, 140)])
+    tri_B = simetrica(3, [(1, 2), (2, 3), (3, 1)]; pos = [(260, 60), (260, 220), (390, 140)])
     f_arista = morfismo(arista, tri_A; V = [1, 2], A = [1, 2])
     g_arista = morfismo(arista, tri_B; V = [1, 2], A = [1, 2])
     pegado = pegar(f_arista, g_arista)
     # Cuatro candidatos del libro, cada uno con sus morfismos cX : X → Z y cY : Y → Z
     ida(n) = collect(1:n)
     candidatos = [
-        "1. dos triángulos pegados por la arista" => (simetrica(4, [(1, 2), (2, 3), (3, 1), (2, 4), (4, 1)]), (ida(3), ida(6)), ([1, 2, 4], [1, 2, 7, 8, 9, 10])),
-        "2. un solo triángulo (junta de más)"     => (simetrica(3, [(1, 2), (2, 3), (3, 1)]), (ida(3), ida(6)), (ida(3), ida(6))),
-        "3. agrega un vértice y una arista"       => (simetrica(5, [(1, 2), (2, 3), (3, 1), (2, 4), (4, 1), (3, 5)]), (ida(3), ida(6)), ([1, 2, 4], [1, 2, 7, 8, 9, 10])),
+        "1. dos triángulos pegados por la arista" => (simetrica(4, [(1, 2), (2, 3), (3, 1), (2, 4), (4, 1)]; pos = [(260, 60), (260, 220), (150, 140), (370, 140)]), (ida(3), ida(6)), ([1, 2, 4], [1, 2, 7, 8, 9, 10])),
+        "2. un solo triángulo (junta de más)"     => (simetrica(3, [(1, 2), (2, 3), (3, 1)]; pos = [(260, 60), (260, 220), (150, 140)]), (ida(3), ida(6)), (ida(3), ida(6))),
+        "3. agrega un vértice y una arista"       => (simetrica(5, [(1, 2), (2, 3), (3, 1), (2, 4), (4, 1), (3, 5)]; pos = [(260, 60), (260, 220), (150, 140), (370, 140), (40, 140)]), (ida(3), ida(6)), ([1, 2, 4], [1, 2, 7, 8, 9, 10])),
         "4. un vértice con lazo (colapso total)"  => (simetrica(1, [(1, 1)]), ([1, 1, 1], [1, 2, 1, 2, 1, 2]), ([1, 1, 1], [1, 2, 1, 2, 1, 2])),
     ]
 end;
 
 # ╔═╡ f642bd1c-e1c6-5fbb-8148-a6ab71f38cf5
-figura(lado_a_lado([dibujar(par.second[1]; ancho = 240, alto = 190) for par in candidatos]...), "6.1",
-    "Los cuatro candidatos del libro (de izquierda a derecha y de arriba abajo, 1 a 4). Todos hacen conmutar el cuadrado.")
+figura(lado_a_lado([juntar(dibujar(par.second[1]; ancho = 300, alto = 190), HTML("<div class=\"mini-titulo\">$(par.first)</div>")) for par in candidatos]...), "6.1",
+    "Los cuatro candidatos del libro. Los vértices 1 y 2 son los del traslape. Todos hacen conmutar el cuadrado.")
 
 # ╔═╡ 6866386a-e39f-57ee-8694-686c3bdd516e
 let
@@ -2091,7 +2392,7 @@ Muchos candidatos pasan la primera prueba. ¿Cuál es el «más natural»? El li
 
 - desde el candidato 1 hay **exactamente una** flecha hacia **cada** candidato (columna ``P \to Z``);
 - del candidato 2 **no** hay flechas de regreso: lo que se juntó ya no se puede separar;
-- del candidato 3 hay **dos**: el vértice extra puede mandarse a cualquiera de los dos vértices azules;
+- del candidato 3 hay **dos**: el vértice extra (el 5) cuelga del 3, así que puede mandarse a cualquiera de los dos vecinos del 3, que son los vértices 1 y 2 del traslape;
 - del candidato 4 **no** hay: su lazo no cabe en una gráfica sin lazos.
 
 Esa armonía de relaciones tiene nombre: **propiedad universal**.
@@ -2202,19 +2503,19 @@ end;
 md"""
 ### El algoritmo, paso a paso
 
-Mueve el deslizador para ver cómo la unión-búsqueda va juntando clases en el ejemplo de los dos triángulos: primero en los vértices y después en las flechas. Las ``x_i`` son elementos de ``X`` y las ``y_j`` de ``Y``.
-
-**paso:** $(@bind paso_pegado deslizador(0:4, default = 0))
+Mueve el deslizador para ver cómo la unión-búsqueda va juntando clases en el ejemplo de los dos triángulos: primero en los vértices y después en las flechas. Las ``x_i`` son elementos de ``X`` y las ``y_j`` de ``Y``; los vértices que ya son **el mismo** se pintan del mismo color.
 """
 
 # ╔═╡ 215235c9-eed5-56e8-9b90-d42d690ed7bb
-visor_pegado(f_arista, g_arista, paso_pegado)
+cuadros(0:4; etiqueta = "paso:") do paso
+    visor_pegado(f_arista, g_arista, paso)
+end
 
 # ╔═╡ b8a1cd21-6998-5977-92ef-13038f3fd80e
 md"""
 ## 6.4 ¡Hora de rompecabezas!
 
-Calcula cada pushout a mano antes de ejecutar la celda.
+Dibuja cada pushout en papel antes de abrir la respuesta.
 
 !!! rompecabezas "Rompecabezas 1 (pegar por un vértice)"
     El traslape es un solo vértice; ``X`` es un triángulo; ``Y`` es una arista con un lazo en su segundo vértice. El vértice del traslape cae en el vértice **sin** lazo de ``Y``.
@@ -2223,7 +2524,7 @@ Calcula cada pushout a mano antes de ejecutar la celda.
 # ╔═╡ ac0e5a97-0d80-52cd-8bc3-def1a1265d41
 let
     K, X, Y = simetrica(1, Tuple{Int,Int}[]), simetrica(3, [(1, 2), (2, 3), (3, 1)]), simetrica(2, [(1, 2), (2, 2)])
-    pegar(morfismo(K, X; V = [1], A = Int[]), morfismo(K, Y; V = [1], A = Int[]))
+    revelar(pegar(morfismo(K, X; V = [1], A = Int[]), morfismo(K, Y; V = [1], A = Int[])); titulo = "Ver el pushout")
 end
 
 # ╔═╡ d3640fd5-fa1e-5219-9e27-71610a21f945
@@ -2235,7 +2536,7 @@ md"""
 # ╔═╡ 842f2c84-406e-5ff0-83a4-e771e8669a18
 let
     K, X, Y = simetrica(2, [(1, 2)]), simetrica(3, [(1, 2), (2, 3), (3, 1)]), simetrica(2, [(1, 2), (2, 2)])
-    pegar(morfismo(K, X; V = [1, 2], A = [1, 2]), morfismo(K, Y; V = [2, 2], A = [3, 4]))
+    revelar(pegar(morfismo(K, X; V = [1, 2], A = [1, 2]), morfismo(K, Y; V = [2, 2], A = [3, 4])); titulo = "Ver el pushout")
 end
 
 # ╔═╡ a433fdbc-2c34-5cef-91f2-a624a6461927
@@ -2244,14 +2545,11 @@ Como ``Y`` ya identificó los dos extremos, el pushout **también** debe identif
 
 !!! rompecabezas "Rompecabezas 3 (pegar sin pegamento)"
     El traslape es la gráfica **vacía**, ``X`` tiene 3 vértices sueltos y ``Y`` tiene 2. ¿Cuántos vértices tiene el pushout? ¿Qué tiene que ver esto con sumar?
-
-$(@bind q_suma opciones(["3", "2", "5", "6"]))
 """
 
 # ╔═╡ c080a283-0909-5858-aeb3-4a434f2c2329
-corregir(q_suma, "5",
-    "Sin traslape no se identifica nada: el pushout es la **unión disjunta**, ``3 + 2 = 5``. ¡Sumar números es pegar gráficas sin aristas!",
-    "Si el traslape está vacío, ¿hay algo que identificar entre las dos gráficas?")
+respuesta(5; bien = "Sin traslape no se identifica nada: el pushout es la **unión disjunta**, ``3 + 2 = 5``. ¡Sumar números es pegar gráficas sin aristas!",
+    mal = "Si el traslape está vacío, ¿hay algo que identificar entre las dos gráficas?")
 
 # ╔═╡ 585fa77f-c932-598c-a44b-ed4dc70e7c25
 let
@@ -2362,11 +2660,13 @@ begin
 end;
 
 # ╔═╡ aa71057c-e605-5407-8688-d418be27ded3
-lado_a_lado(reescribir(regla_1, en_el_3), reescribir(regla_2, en_el_3))
+cuadros([1, 2]; etiqueta = "reemplazo:") do k
+    reescribir(k == 1 ? regla_1 : regla_2, en_el_3)
+end
 
 # ╔═╡ a7122288-56f5-5268-9287-30853564128d
 md"""
-A la izquierda, el reemplazo 1: el vértice 3 conserva su lazo y gana dos vecinos. A la derecha, el reemplazo 2: el lazo viejo desaparece y el vértice 3 queda unido a un camino nuevo con el lazo en medio. Misma búsqueda, mismo reemplazo, distinto traslape: resultados distintos.
+En el reemplazo 1, el vértice 3 conserva su lazo y gana dos vecinos. En el reemplazo 2, el lazo viejo desaparece y el vértice 3 queda unido a un camino nuevo con el lazo en medio. Misma búsqueda, mismo reemplazo, distinto traslape: resultados distintos.
 
 ### Reemplazar = borrar y luego agregar
 
@@ -2423,15 +2723,19 @@ Por ejemplo, dos vértices sueltos tienen **cuatro** coincidencias en dos vérti
 # ╔═╡ 7e168e42-073d-57c4-be37-ceef85c967bd
 md"""
 !!! rompecabezas "Rompecabezas 4"
-    Encuentra al menos dos coincidencias de un camino de tres vértices en un triángulo. ¿Cuántas hay en total? (El código del libro dice 12: el camino puede empezar en cualquiera de los 3 vértices del ciclo, ir en dos direcciones, y cada arista se puede recorrer en dos sentidos… lo que el libro cuenta como ``3 \times 2 \times 2``.)
+    Encuentra al menos dos coincidencias de un camino de tres vértices en un triángulo. ¿Cuántas hay en total?
 """
+
+# ╔═╡ 59569bcf-c486-5eee-ada1-9188add44ea2
+respuesta(12; bien = "Doce, como dice el código del libro. Su explicación: el camino puede empezar en cualquiera de los 3 vértices, ir en dos direcciones, y cada arista se puede recorrer en dos sentidos, ``3 \\times 2 \\times 2``. Abajo hay una cuenta más sencilla.",
+    mal = "Las coincidencias no tienen que ser inyectivas: el camino también puede **doblarse** sobre una sola arista. Decide primero a dónde va el vértice de en medio.")
 
 # ╔═╡ 680789e9-59c8-5a3a-b25a-caffb117aed4
 let
     camino = simetrica(3, [(1, 2), (1, 3)])            # el vértice 1 en medio
     triangulo = simetrica(3, [(1, 2), (2, 3), (3, 1)])
     ms = morfismos(camino, triangulo)
-    (; coincidencias = length(ms), inyectivas = count(es_inyectivo, ms))
+    revelar((; coincidencias = length(ms), inyectivas = count(es_inyectivo, ms)))
 end
 
 # ╔═╡ 34397ce1-c3b9-5927-9ccd-2ba918e2c2f2
@@ -2453,12 +2757,14 @@ begin
     casa = simetrica(5, [(1, 2), (2, 3), (3, 4), (4, 1), (3, 5)]; pos = [(150, 70), (330, 70), (330, 220), (150, 220), (470, 220)])
     mala = coincidencia(L_b, casa; V = [1, 3, 5], A = [9, 10])     # el 2 cae en el vértice 3 de la casa
     buena = coincidencia(L_b, casa; V = [1, 5, 3], A = [10, 9])    # el 2 cae en la punta 5
-    lado_a_lado(reescribir(borra_punta, mala), reescribir(borra_punta, buena))
+    cuadros(["la mala", "la buena"]; etiqueta = "coincidencia:") do cual
+        reescribir(borra_punta, cual == "la mala" ? mala : buena)
+    end
 end
 
 # ╔═╡ eccd5b94-8ca4-50d3-a048-e22a3d7b61d9
 md"""
-Con la coincidencia mala, el vértice 3 de la casa tiene cuatro aristas; borrarlo dejaría tres colgando. Con la buena, el 2 cae en la punta, cuya única arista es ``a``, y todo queda intacto.
+Con la coincidencia mala, el 2 cae en el vértice 3 de la casa, que tiene **tres** aristas; al borrarlo junto con ``a`` quedarían **dos** colgando (las punteadas del dibujo). Con la buena, el 2 cae en la punta, cuya única arista es ``a``, y todo lo demás queda intacto.
 
 Hay otra situación peligrosa: que la coincidencia mande a un mismo vértice de la anfitriona un vértice que se **borra** y otro que se **conserva**. ¿Qué hacemos con ese vértice: lo borramos o lo dejamos? Las dos respuestas son incorrectas.
 """
@@ -2495,7 +2801,8 @@ D & \longrightarrow & G
 
 # ╔═╡ 59e68a57-29de-5564-a248-665ce604ad5c
 begin
-    L4, K12 = simetrica(4, Tuple{Int,Int}[]), simetrica(2, Tuple{Int,Int}[])
+    L4 = simetrica(4, Tuple{Int,Int}[]; pos = [(120, 80), (260, 80), (120, 200), (260, 200)])
+    K12 = simetrica(2, Tuple{Int,Int}[]; pos = [(120, 80), (260, 80)])
     l12 = morfismo(K12, L4; V = [1, 2], A = Int[])
     seis = simetrica(6, Tuple{Int,Int}[]; pos = [(120, 80), (260, 80), (120, 200), (260, 200), (400, 80), (400, 200)])
     solo_borra = Regla(l12, identidad(K12))
@@ -2577,27 +2884,29 @@ Si el complemento diera resultados malos, esas violaciones serían **casos espec
 begin
     L_e, K_e = simetrica(2, [(1, 2)]), simetrica(1, Tuple{Int,Int}[])
     borra_vecino = Regla(morfismo(K_e, L_e; V = [1], A = Int[]), identidad(K_e))
-    lado_a_lado(
-        reescribir(borra_vecino, coincidencia(L_e, simetrica(3, [(1, 2), (2, 3)]); V = [1, 2], A = [1, 2])),
-        reescribir(borra_vecino, coincidencia(L_e, simetrica(1, [(1, 1)]); V = [1, 1], A = [1, 2])))
+    camino3 = simetrica(3, [(1, 2), (2, 3)]; pos = [(130, 150), (260, 150), (390, 150)])
+    cuadros([2, 3]; etiqueta = "ejemplo:") do n
+        n == 2 ? reescribir(borra_vecino, coincidencia(L_e, camino3; V = [1, 2], A = [1, 2])) :
+                 reescribir(borra_vecino, coincidencia(L_e, simetrica(1, [(1, 1)]); V = [1, 1], A = [1, 2]))
+    end
 end
 
 # ╔═╡ c83f40a3-7c06-5ed2-afb7-073288bee72f
 md"""
 ### Explora todas las coincidencias
 
-La misma regla en un camino de cuatro vértices tiene seis coincidencias. Recórrelas: el procedimiento decide solo cuáles se pueden usar.
-
-**coincidencia número:** $(@bind k_coincidencia deslizador(1:6, default = 1))
+La misma regla (borrar el vértice 2 de la arista ``1 — 2``) en un camino de cuatro vértices tiene seis coincidencias. Recórrelas: el procedimiento decide solo cuáles se pueden usar.
 """
 
 # ╔═╡ 149d06a5-e225-546d-b7c4-ca693411cc85
 let
     camino4 = simetrica(4, [(1, 2), (2, 3), (3, 4)]; pos = [(80, 150), (200, 150), (320, 150), (440, 150)])
     todas = morfismos(L_e, camino4)
-    m = todas[clamp(k_coincidencia, 1, length(todas))]
-    juntar(HTML("<div class=\"mini-titulo\">Coincidencia $k_coincidencia de $(length(todas)): el vértice 1 de la regla cae en $(m.comp[:V][1]) y el 2 en $(m.comp[:V][2]).</div>"),
-        reescribir(borra_vecino, m))
+    cuadros(eachindex(todas); etiqueta = "coincidencia:", nombre = k -> "$k de $(length(todas))") do k
+        m = todas[k]
+        juntar(HTML("<div class=\"mini-titulo\">El vértice 1 de la regla cae en $(m.comp[:V][1]) y el 2, que se borra, en $(m.comp[:V][2]).</div>"),
+            reescribir(borra_vecino, m))
+    end
 end
 
 # ╔═╡ fc9641d2-ea1c-50ca-a489-bad2ee521a80
@@ -2644,8 +2953,11 @@ begin
         conservados::Dict{Symbol,Vector{Int}}  # qué elemento de G es cada elemento de D
     end
 
-    "La regla no se puede aplicar: las condiciones de pegado que fallan."
+    "La regla no se puede aplicar: qué condiciones de pegado fallan (y dónde, para dibujarlo)."
     struct FallaDPO
+        regla::Regla
+        m::Morfismo
+        borrados::Dict{Symbol,Vector{Int}}
         problemas::Vector{String}
     end
 
@@ -2687,9 +2999,9 @@ begin
         es_inyectivo(regla.l) || error("La regla de borrado l : K → L debe ser inyectiva (Definición 7.1).")
         es_morfismo(m) || error("La coincidencia no es un morfismo: " * join(fallas_naturalidad(m), " "))
         problemas = condiciones_de_pegado(regla, m)
-        isempty(problemas) || return FallaDPO(problemas)
-        G, S, K = m.cod, m.cod.esquema, regla.l.dom
         borrar = a_borrar(regla, m)
+        isempty(problemas) || return FallaDPO(regla, m, borrar, problemas)
+        G, S, K = m.cod, m.cod.esquema, regla.l.dom
         quedan = Dict{Symbol,Vector{Int}}(o => [y for y in 1:G.tam[o] if !(y in borrar[o])] for o in S.objetos)
         nuevo = Dict{Symbol,Dict{Int,Int}}(o => Dict(y => i for (i, y) in enumerate(quedan[o])) for o in S.objetos)
         D = Instancia(S, Dict(o => length(quedan[o]) for o in S.objetos),
@@ -2733,7 +3045,7 @@ let
     agrega(K) = morfismo(K, simetrica(2, [(1, 2)]); V = [1, 2], A = Int[])
     rp7 = reescribir(Regla(l12, agrega(K12)), coincidencia(L4, seis; V = [1, 1, 2, 3], A = Int[]))
     rp8 = reescribir(Regla(borra_punta.l, agrega(K_b)), m6)
-    lado_a_lado(rp7, rp8)
+    cuadros(n -> n == 7 ? rp7 : rp8, [7, 8]; etiqueta = "rompecabezas:")
 end
 
 # ╔═╡ 3bd21b02-1eeb-51cd-b467-3c293272ec46
@@ -2755,7 +3067,7 @@ begin
     hexa(k) = (260 + 85cos(π * (150 - 60(k - 1)) / 180), 165 - 85sin(π * (150 - 60(k - 1)) / 180))
     # carbonos 1–4: el dieno; 5–6: el dienófilo; 7: el metilo del isopreno (unido al 2)
     reactivos = simetrica(7, [(1, 2), (1, 2), (2, 3), (3, 4), (3, 4), (5, 6), (5, 6), (2, 7)];
-        pos = vcat([hexa(k) for k in 1:6], [(105.0, 225.0)]))
+        pos = vcat([hexa(k) for k in 1:6], [(260.0, -5.0)]))
     L_da = simetrica(6, [(1, 2), (1, 2), (2, 3), (3, 4), (3, 4), (5, 6), (5, 6)])
     K_da = simetrica(6, [(1, 2), (2, 3), (3, 4), (5, 6)])
     R_da = simetrica(6, [(1, 2), (2, 3), (3, 4), (5, 6), (2, 3), (4, 5), (6, 1)])
@@ -2786,26 +3098,27 @@ end
 # ╔═╡ 746ce55c-e43b-545e-889b-5bc332814b1a
 md"""
 Si Bob aplica la regla a **todas** las flechas, ronda tras ronda, cada ronda duplica las flechas y el calabozo crece sin que jamás aparezca una flecha colgante.
-
-**rondas:** $(@bind rondas deslizador(0:3, default = 2))
 """
 
 # ╔═╡ 0bfdb110-00fb-5e44-9d0e-47a1c877e629
-let
+cuadros(0:3; etiqueta = "rondas:", inicio = 2) do rondas
     G = grafica(3, [1, 2, 3], [2, 3, 1])
     for _ in 1:rondas, _ in 1:G.tam[:A]
         # la flecha 1 siempre es una de las originales: las nuevas quedan al final
         m = coincidencia(L_p, G; V = [G.fun[:src][1], G.fun[:tgt][1]], A = [1])
         G = reescribir(poner_pasillo, m).H
     end
-    lado_a_lado(dibujar(G), Markdown.parse("**$(G.tam[:V]) cuartos** y **$(G.tam[:A]) flechas**; ¿es una gráfica válida? `$(es_valida(G))`."))
+    n = G.tam[:V]                                              # sigue las flechas desde el cuarto 1 y ponlos en rueda
+    vuelta = accumulate((v, _) -> G.fun[:tgt][findfirst(==(v), G.fun[:src])], 1:n; init = G.fun[:src][findfirst(==(1), G.fun[:tgt])])
+    rueda = [(260 + 125cos(2π * (findfirst(==(v), vuelta) - 1) / n - π / 2), 150 + 125sin(2π * (findfirst(==(v), vuelta) - 1) / n - π / 2)) for v in 1:n]
+    juntar(HTML(lienzo_svg(svg_grafica(G; pos = rueda, r = n > 12 ? 11.0 : 13.0); ancho = 520, alto = 300, dice = en_palabras(G))), HTML("<div class=\"mini-titulo\"><b>$(G.tam[:V]) cuartos</b> y <b>$(G.tam[:A]) flechas</b>. ¿Es una gráfica válida? $(es_valida(G) ? "Sí: nada cuelga." : "No.")</div>"))
 end
 
 # ╔═╡ 9bf32df4-b935-5c64-9b12-c928e4e4784c
 md"""
 ## 7.7 Buscar y reemplazar en AlgebraicJulia
 
-En AlgebraicJulia una regla es un tramo ``L \leftarrow K \rightarrow R`` y `rewrite_match` aplica el doble pushout. Nuestro `reescribir` sigue los mismos pasos (condiciones de pegado, complemento, pushout); despliega el recuadro para ver la versión del libro.
+En AlgebraicJulia una regla es un *span* ``L \leftarrow K \rightarrow R`` y `rewrite_match` aplica el doble pushout. Nuestro `reescribir` sigue los mismos pasos (condiciones de pegado, complemento, pushout); despliega el recuadro para ver la versión del libro.
 """
 
 # ╔═╡ eb047405-25c5-5351-bb78-d40c7cfc499d
@@ -2894,7 +3207,7 @@ end
 # ╔═╡ d60f2264-637f-5fb6-9a4c-521628d87c25
 md"""
 !!! observacion "Observación 8.1 (Característica de Euler)"
-    Para una superficie hecha de caras, aristas y vértices, el número ``\chi = V - A + C`` (vértices menos aristas más caras) es la **característica de Euler**. No depende de cómo se divida la superficie en caras, sino de su forma: para la superficie de un cubo (una esfera deformada) vale ``8 - 12 + 6 = 2``. Es un ejemplo de algo que se calcula con **solo contar** los datos de una instancia.
+    Para una superficie hecha de caras, aristas y vértices, el número ``\chi = V - A + C`` (vértices menos aristas más caras) es la **característica de Euler**. Mientras cada cara sea un disco, no depende de cómo se divida la superficie, sino solo de su forma: para la superficie de un cubo (una esfera deformada) vale ``8 - 12 + 6 = 2``. Es un ejemplo de algo que se calcula con **solo contar** los datos de una instancia.
 """
 
 # ╔═╡ 86c57d8e-bcad-5854-ace1-5693c8274c7a
@@ -2943,7 +3256,28 @@ La búsqueda encontró **exactamente una** coincidencia: la regla reconoce la ta
 # ╔═╡ f89b585d-b51d-519b-b759-9f4c72325d1c
 md"""
 De ``2`` a ``1``: la caja abierta, con su tapa colgando de la bisagra, es (topológicamente) un **disco**, y la característica de Euler de un disco es ``1``. La regla cambió la forma de la superficie, y un simple conteo de los datos lo detecta: pura topología, calculada con Julia.
+"""
 
+# ╔═╡ 1c9318f7-640b-5fb4-83f5-7fab27dae033
+md"""
+!!! ejercicio "Ejercicio 8.1"
+    Ahora no abras la tapa: **arráncala** (borra su cara y no agregues nada). ¿Cuánto vale ``\chi``? ¿Y si además arrancas el fondo?
+"""
+
+# ╔═╡ 436e7dd0-2c61-58e6-8c6c-6d0d559115da
+respuesta(1, 0; campos = ["Sin tapa, `χ` =", "sin tapa ni fondo, `χ` ="],
+    bien = "Sin tapa queda un disco, ``\\chi = 1``, **igual** que con la tapa abierta: colgar de una bisagra no cambia la topología. Sin tapa ni fondo queda un cilindro, ``\\chi = 0``.",
+    mal = "Al arrancar una cara no se borra ninguna arista ni ningún vértice: ¿qué le pasa a ``V - A + C``?")
+
+# ╔═╡ 3777ceec-c5e7-59d7-96cd-8dd2afeb581a
+let
+    arrancar_tapa = Regla(abrir_caja.l, identidad(K_tapa))       # R = K: no se agrega nada
+    sin_tapa = reescribir(arrancar_tapa, only(coincidencias_tapa)).H
+    revelar((; sin_tapa = χ(sin_tapa), sin_tapa_ni_fondo = χ(K_tapa)))
+end
+
+# ╔═╡ a7b10c23-82b7-5a16-bd79-22017dcfca97
+md"""
 ## 8.3 Trabajar en una cocina
 
 Las mismas herramientas sirven para describir **dónde están las cosas** en una cocina. El esquema del libro tiene **entidades**, **comidas** y **utensilios**; cada comida y cada utensilio *es* una entidad y *está sobre* una entidad; una rebanada de pan y un queso *son* comidas, un plato *es* un utensilio y el mostrador *es* una entidad.
@@ -3159,7 +3493,7 @@ end;
 md"""
 ## 9.3 Lotka–Volterra armado con tres piezas
 
-Tres sistemas pequeñísimos: los conejos crecen (``\dot r = \alpha r``), los zorros cazan conejos (``\dot r = -\beta r z``, ``\dot z = \gamma r z``) y los zorros mueren (``\dot z = -\delta z``).
+Tres sistemas pequeñísimos: los conejos crecen, ``\dot r = \alpha r``; los zorros cazan conejos, ``\dot r = -\beta r z`` y ``\dot z = \gamma r z``; y los zorros mueren, ``\dot z = -\delta z``.
 
 ``\alpha`` (crecen los conejos) = $(@bind lv_alfa deslizador(0.3:0.05:1.5, default = 0.9))
 
@@ -3198,22 +3532,46 @@ end
 
 # ╔═╡ 513f3289-7739-55ff-b1c6-7b8689283662
 md"""
-Ahora resolvemos las ecuaciones (Runge–Kutta de orden 4, programado a mano) y las vemos moverse: a la izquierda, las poblaciones en el tiempo; a la derecha, el **retrato de fase**, donde cada punto es un estado ``(r, z)`` y la trayectoria da vueltas.
+Ahora resolvemos las ecuaciones (Runge–Kutta de orden 4, programado a mano) y las vemos moverse: primero las poblaciones en el tiempo; después el **retrato de fase**, donde cada punto es un estado ``(r, z)``, las flechitas grises son el campo vectorial y la trayectoria da vueltas alrededor del **equilibrio** ``r^* = \delta/\gamma``, ``z^* = \alpha/\beta``, donde las dos derivadas se anulan.
+
+$(solo_en_linea("En esta página los cuatro deslizadores de arriba están quietos: para moverlos, abre el cuaderno en Pluto. Más abajo hay uno que sí se mueve."))
 """
 
 # ╔═╡ f91e3feb-a4d8-5b34-802b-01bd72e8136f
 let
     X = rk4(lotka_volterra, [20.0, 8.0], 0.05, 600)
     r, z = indice_estado(lotka_volterra, :conejos), indice_estado(lotka_volterra, :zorros)
-    lado_a_lado(
-        grafica_animada(0:0.05:30, [X[:, r], X[:, z]], ["conejos", "zorros"], ["#a2620a", "#b03a2e"]; titulo = "Poblaciones"),
-        retrato_fase(X[:, r], X[:, z]; nombres = ("conejos", "zorros")))
+    campo(conejos, zorros) = (x = zeros(2); x[r] = conejos; x[z] = zorros; lotka_volterra.campo(x)[[r, z]])
+    juntar(
+        grafica_animada(0:0.05:30, [X[:, r], X[:, z]], ["conejos", "zorros"], color_de.([5, 1]); titulo = "Poblaciones", alto = 260),
+        retrato_fase(X[:, r], X[:, z]; nombres = ("conejos", "zorros"), campo = campo, equilibrio = (lv_delta / lv_gamma, lv_alfa / lv_beta), ancho = 460, alto = 320))
 end
 
 # ╔═╡ a219e98a-2b57-5ebc-835d-af252ba0b70b
 md"""
+### Cambiar una sola pieza
+
 !!! pausa "Pausa para pensar"
-    ¿Qué pasa con el centro del ciclo cuando aumentas ``\delta``? Pista: el equilibrio está en ``r^* = \delta/\gamma`` y ``z^* = \alpha/\beta``, donde las dos derivadas se anulan.
+    ¿Qué le pasa al centro del ciclo si los zorros mueren más rápido, es decir, si aumenta ``\delta``? Piénsalo antes de mover el deslizador.
+
+Esta es la promesa del enfoque composicional: para averiguarlo **no** hay que reescribir las ecuaciones. Cambiamos una de las tres piezas, *mueren zorros*, y volvemos a componer con el mismo diagrama.
+"""
+
+# ╔═╡ 3fe0f221-e05a-57c9-85b9-ed512ba965d5
+cuadros(0.3:0.15:1.05; etiqueta = "δ (mueren los zorros):", inicio = 0.6, nombre = δ -> string(round(δ; digits = 2))) do δ
+    otra_pieza = Sistema([:zorros], x -> [-δ * x[1]], [1])                     # ← lo único que cambia
+    piezas = [Sistema([:conejos], x -> [0.9x[1]], [1]), Sistema([:conejos, :zorros], x -> [-0.08x[1] * x[2], 0.05x[1] * x[2]], [1, 2]), otra_pieza]
+    lv = componer_sistemas(diagrama_lv, piezas)
+    r, z = indice_estado(lv, :conejos), indice_estado(lv, :zorros)
+    x0 = zeros(2); x0[r] = δ / 0.05 + 8; x0[z] = 0.9 / 0.08
+    X = rk4(lv, x0, 0.05, 400)
+    campo(conejos, zorros) = (x = zeros(2); x[r] = conejos; x[z] = zorros; lv.campo(x)[[r, z]])
+    retrato_fase(X[:, r], X[:, z]; nombres = ("conejos", "zorros"), campo = campo, equilibrio = (δ / 0.05, 0.9 / 0.08), limites = (40, 24), ancho = 460, alto = 320)
+end
+
+# ╔═╡ a7d8fbb1-13c0-517e-96d3-ba7bb7bac92f
+md"""
+El centro ``(\delta/\gamma,\ \alpha/\beta)`` se mueve **a la derecha**: si los zorros mueren más rápido, lo que aumenta en promedio… son los **conejos**; la población promedio de zorros no cambia. Volterra encontró este efecto, tan poco intuitivo, al estudiar la pesca en el mar Adriático.
 
 ## 9.4 Composición jerárquica: la funtorialidad, comprobada
 
@@ -3243,8 +3601,8 @@ begin
         [componer_sistemas(diagrama_tierra, piezas_tierra), componer_sistemas(diagrama_rio, piezas_rio)])
     # Estrategia 2: todo de un golpe
     eco_plano = componer_sistemas(diagrama_plano, vcat(piezas_tierra, piezas_rio))
-    lado_a_lado(dibujar_diagrama(diagrama_tierra, ["c. crecen", "zorros cazan", "halcones cazan", "z. mueren", "h. mueren"]; titulo = "Tierra"),
-                dibujar_diagrama(diagrama_rio, ["peces crecen", "halcones pescan"]; titulo = "Río"))
+    juntar(dibujar_diagrama(diagrama_tierra, ["conejos\ncrecen", "zorros\ncazan", "halcones\ncazan", "zorros\nmueren", "halcones\nmueren"]; titulo = "Tierra"),
+           dibujar_diagrama(diagrama_rio, ["peces crecen", "halcones pescan"]; titulo = "Río"))
 end
 
 # ╔═╡ 1d126724-7b96-5597-a9ae-5600d210f724
@@ -3275,7 +3633,7 @@ let
     x0[[indice_estado(eco_jerarquico, e) for e in especies]] = [30.0, 10.0, 5.0, 30.0]
     X = rk4(eco_jerarquico, x0, 0.05, 1200)
     grafica_animada(0:0.05:60, [X[:, indice_estado(eco_jerarquico, e)] for e in especies], string.(especies),
-        ["#a2620a", "#b03a2e", "#1d4f91", "#16807a"]; titulo = "El ecosistema completo", dur = 10)
+        color_de.([5, 1, 2, 6]); titulo = "El ecosistema completo", dur = 10)
 end
 
 # ╔═╡ 6408e4a5-a780-55a1-898d-15b622798a3c
@@ -3381,7 +3739,7 @@ md"""
 | **Retícula** | Orden parcial donde todo par tiene ínfimo y supremo | retículo · *lattice* |
 
 !!! info "Fuentes de la terminología en español"
-    Las equivalencias de la tabla salen de tesis y programas de estudio mexicanos:
+    Las equivalencias de la tabla salen de tesis, notas y programas de estudio, casi todos mexicanos:
     - **gráfica** con dos funciones: R. Hernández Barajas, *Teoría de categorías*, tesis de licenciatura, Facultad de Ciencias, UNAM ("una gráfica consiste de dos clases y dos funciones"). [PDF](https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000199181/3/0199181.pdf)
     - **gráfica**, **digráfica**, **flecha**, **lazo**: R. A. Torres Cruz (2011), *Primeros resultados sobre las digráficas localmente multipartitas semicompletas*, Facultad de Ciencias, UNAM, dir. H. Galeana Sánchez. [PDF](https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000670335/3/0670335_A1.pdf) · I. A. Goldfeder (2018), *A través de las gráficas*, notas de curso. [PDF](https://www.matem.unam.mx/~ilan/atraves/clase005ec.pdf) · Programa de *Teoría de Gráficas*, FES Acatlán, UNAM. [PDF](https://mac.acatlan.unam.mx/media/temarios/1644/1310.pdf)
     - **carcaj** (*quiver*): J. A. Jiménez González (2015), *Geometría en los inescindibles de un álgebra hereditaria*, Posgrado Conjunto UNAM–UMSNH. [PDF](https://ru.dgb.unam.mx/bitstream/20.500.14330/TES01000725838/3/0725838.pdf)
@@ -3411,12 +3769,12 @@ md"""
 - Ehrig, H., Ehrig, K., Prange, U. y Taentzer, G. (2006). *Fundamentals of Algebraic Graph Transformation*. Springer.
 - Brown, K., Patterson, E., Hanks, T. y Fairbanks, J. (2022). Computational category-theoretic rewriting. *ICGT 2022*.
 - Eilenberg, S. y Mac Lane, S. (1945). General theory of natural equivalences. *Transactions of the AMS*, 58(2), 231–294.
-
-**Software:** [AlgebraicJulia](https://www.algebraicjulia.org): Catlab.jl, AlgebraicRewriting.jl, AlgebraicDynamics.jl.
 - Rupel, D. y Spivak, D. I. (2013). The operad of temporal wiring diagrams. arXiv:1307.6894.
 - Fong, B. (2015). Decorated cospans. *Theory and Applications of Categories*, 30(33), 1096–1120.
 - Lack, S. y Sobociński, P. (2005). Adhesive and quasiadhesive categories. *RAIRO – Theoretical Informatics and Applications*, 39(3), 511–545.
 - Cheng, E. (2022). *The Joy of Abstraction*. Cambridge University Press.
+
+**Software:** [AlgebraicJulia](https://www.algebraicjulia.org): Catlab.jl, AlgebraicRewriting.jl, AlgebraicDynamics.jl.
 
 **Este cuaderno.** NeoCats, *Pensar en relaciones*, edición 2026. Todo el código es Julia puro (sin paquetes) y está en las celdas visibles y en el apéndice C.
 """
@@ -3426,7 +3784,7 @@ capitulo("Apéndice C", "Detrás del telón")
 
 # ╔═╡ 4b2509aa-e159-54b3-bcc0-34224193d9e2
 md"""
-Aquí abajo está el resto de la maquinaria: los controles interactivos (incluido el editor de gráficas), la búsqueda de morfismos con retroceso, las categorías finitas, la colocación de dibujos y todas las figuras y animaciones (SVG con animaciones SMIL, sin JavaScript salvo en los controles). Pulsa el ojo de cada celda para ver su código. Es un buen proyecto de lectura para después del viaje.
+Aquí abajo está el resto de la maquinaria: los controles interactivos (incluido el editor de gráficas), la búsqueda de morfismos con retroceso, las categorías finitas, la colocación de dibujos y todas las figuras y animaciones (SVG con animaciones SMIL, sin JavaScript salvo en los controles). En Pluto, pulsa el ojo de cada celda para ver su código; en la versión en línea, usa el botón *View code* de arriba a la derecha. Es un buen proyecto de lectura para cuando termines el recorrido.
 """
 
 # ╔═╡ 38f5fc7f-721c-50e1-a6da-3c48359ec943
@@ -3442,19 +3800,7 @@ begin
 
     escapar_html(s) = replace(string(s), "&" => "&amp;", "<" => "&lt;", ">" => "&gt;", "\"" => "&quot;")
 
-    function opciones(lista)
-        grupo = "g" * string(rand(UInt32), base = 16)
-        items = join(["""<label class="opc"><input type="radio" name="$grupo" value="$(escapar_html(o))"><span>$(escapar_html(o))</span></label>""" for o in lista])
-        clase = all(length(string(o)) <= 26 for o in lista) ? "opciones fila" : "opciones"
-        Entrada("""<span class="$clase">$items<script>
-            const root = currentScript.parentElement;
-            root.addEventListener('input', () => {
-                const marcada = root.querySelector('input:checked');
-                root.value = marcada ? marcada.value : undefined;
-            }, true);
-        </script></span>""", nothing)
-    end
-
+    "Un deslizador para `@bind`: Julia recalcula todo lo que dependa de su valor."
     function deslizador(rango; default = first(rango))
         Entrada("""<span class="deslizador"><input type="range" min="$(first(rango))" max="$(last(rango))" step="$(step(rango))" value="$default"><output>$default</output><script>
             const root = currentScript.parentElement;
@@ -3471,21 +3817,26 @@ begin
     """
         editor_grafica(; inicial = "", ancho = 520, alto = 280)
 
-    Un lienzo para DIBUJAR una gráfica dirigida con el ratón (o el dedo):
+    Un lienzo para DIBUJAR una gráfica dirigida con el ratón o con el dedo:
     clic en el fondo = nuevo vértice; clic en un vértice y luego en otro = nueva flecha
-    (dos veces el mismo = lazo); arrastrar = mover; clic derecho = borrar.
+    (dos veces el mismo = lazo); arrastrar = mover; botón «Borrador» o clic derecho = borrar.
+    Los vectores `src` y `tgt` y los dos mapas los dibuja el navegador, sin esperar a Julia.
     Su valor es un texto `"n|x,y;x,y;…|src|tgt"` que `leer_grafica` convierte en gráfica.
     """
     function editor_grafica(; inicial = "", ancho = 520, alto = 280)
-        Entrada("""<div class="editor"><svg viewBox="0 0 $ancho $alto" width="$ancho" height="$alto"></svg>
-        <div class="barra"><button data-a="deshacer">Deshacer</button><button data-a="limpiar">Borrar todo</button>
-        <span class="ayuda">clic: vértice · clic, clic: flecha · arrastrar: mover · clic derecho: borrar</span></div>
+        limpio = filter(c -> c in "0123456789,;|.-", string(inicial))
+        Entrada("""<div class="editor" data-inicial="$limpio"><svg class="lienzo" viewBox="0 0 $ancho $alto" width="$ancho" height="$alto" role="img" aria-label="Lienzo para dibujar una gráfica"></svg>
+        <div class="barra"><button type="button" data-a="borrador" aria-pressed="false">Borrador</button><button type="button" data-a="deshacer">Deshacer</button><button type="button" data-a="limpiar">Borrar todo</button>
+        <span class="ayuda">clic: vértice · clic, clic: flecha · arrastrar: mover</span></div>
+        <div class="datos-vivos"></div><svg class="mapas" role="img" aria-label="Mapas de origen y destino de tu dibujo"></svg>""" * raw"""
         <script>
         const root = currentScript.parentElement;
-        const svg = root.querySelector('svg');
+        const svg = root.querySelector('svg.lienzo'), mapas = root.querySelector('svg.mapas'), datos = root.querySelector('.datos-vivos');
+        const goma = root.querySelector('[data-a=borrador]');
         const NS = 'http://www.w3.org/2000/svg';
-        const PAL = ['#b03a2e','#1d4f91','#2b6a4a','#5d3a8c','#a2620a','#16807a','#c2185b','#4a6b1f'];
-        let V = [], A = [], sel = null, hist = [];
+        const LETRA = "'CM Serif', 'CMU Serif', Georgia, serif";
+        const color = k => `var(--c${k % 12 + 1})`;
+        let V = [], A = [], sel = null, hist = [], borrando = false;
         function cargar(txt) {
             V = []; A = [];
             if (!txt) return;
@@ -3503,49 +3854,57 @@ begin
         }
         function avisar() { root.value = texto(); root.dispatchEvent(new CustomEvent('input')); }
         function guardar() { hist.push(texto()); if (hist.length > 60) hist.shift(); }
-        function el(tag, at) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); return e; }
+        function el(tag, at, dentro) { const e = document.createElementNS(NS, tag); for (const k in at) e.setAttribute(k, at[k]); if (dentro !== undefined) e.textContent = dentro; return e; }
         function punto(ev) {
             const pt = svg.createSVGPoint(); pt.x = ev.clientX; pt.y = ev.clientY;
             return pt.matrixTransform(svg.getScreenCTM().inverse());
         }
+        function quitarFlecha(k) { guardar(); A.splice(k, 1); sel = null; dibujar(); avisar(); }
+        function quitarVertice(i) {
+            guardar();
+            A = A.filter(a => a[0] !== i && a[1] !== i).map(a => a.map(x => x > i ? x - 1 : x));
+            V.splice(i, 1); sel = null; dibujar(); avisar();
+        }
         function dibujar() {
-            while (svg.firstChild) svg.removeChild(svg.firstChild);
+            svg.replaceChildren();
             const R = 13, grupos = {};
             A.forEach((a, k) => { const c = Math.min(a[0], a[1]) + '-' + Math.max(a[0], a[1]); (grupos[c] = grupos[c] || []).push(k); });
             const cx = V.reduce((s, v) => s + v.x, 0) / Math.max(V.length, 1), cy = V.reduce((s, v) => s + v.y, 0) / Math.max(V.length, 1);
             for (const c in grupos) grupos[c].forEach((k, j) => {
-                const [s, t] = A[k], m = grupos[c].length, col = PAL[k % PAL.length];
-                let d, tip, dir;
+                const [s, t] = A[k], m = grupos[c].length;
+                let k1, k2, ini, fin;
                 if (s === t) {
                     const v = V[s]; let th = Math.atan2(v.y - cy, v.x - cx); if (Math.hypot(v.x - cx, v.y - cy) < 1) th = -Math.PI / 2;
                     th += (j - (m - 1) / 2) * 0.95;
-                    const a1 = th - .42, a2 = th + .42, c1 = th - .62, c2 = th + .62, L = 52;
-                    const x1 = v.x + R * Math.cos(a1), y1 = v.y + R * Math.sin(a1), x2 = v.x + (R + 2) * Math.cos(a2), y2 = v.y + (R + 2) * Math.sin(a2);
-                    const k1x = v.x + L * Math.cos(c1), k1y = v.y + L * Math.sin(c1), k2x = v.x + L * Math.cos(c2), k2y = v.y + L * Math.sin(c2);
-                    d = `M \${x1} \${y1} C \${k1x} \${k1y}, \${k2x} \${k2y}, \${x2} \${y2}`; tip = [x2, y2]; dir = [x2 - k2x, y2 - k2y];
+                    const en = (r, a) => [v.x + r * Math.cos(a), v.y + r * Math.sin(a)];
+                    ini = en(R, th - .42); fin = en(R + 2, th + .42); k1 = en(52, th - .62); k2 = en(52, th + .62);
                 } else {
-                    const p = V[s], q = V[t], dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
-                    const off = (j - (m - 1) / 2) * 30 * (s < t ? 1 : -1), nx = -uy * off, ny = ux * off;
-                    const k1x = p.x + dx / 3 + nx, k1y = p.y + dy / 3 + ny, k2x = p.x + 2 * dx / 3 + nx, k2y = p.y + 2 * dy / 3 + ny;
-                    const a = Math.atan2(k1y - p.y, k1x - p.x), b = Math.atan2(k2y - q.y, k2x - q.x);
-                    const x1 = p.x + R * Math.cos(a), y1 = p.y + R * Math.sin(a), x2 = q.x + (R + 2) * Math.cos(b), y2 = q.y + (R + 2) * Math.sin(b);
-                    d = `M \${x1} \${y1} C \${k1x} \${k1y}, \${k2x} \${k2y}, \${x2} \${y2}`; tip = [x2, y2]; dir = [x2 - k2x, y2 - k2y];
+                    const p = V[s], q = V[t], dx = q.x - p.x, dy = q.y - p.y, L = Math.hypot(dx, dy) || 1;
+                    const off = (j - (m - 1) / 2) * 30 * (s < t ? 1 : -1), nx = -dy / L * off, ny = dx / L * off;
+                    k1 = [p.x + dx / 3 + nx, p.y + dy / 3 + ny]; k2 = [p.x + 2 * dx / 3 + nx, p.y + 2 * dy / 3 + ny];
+                    const a = Math.atan2(k1[1] - p.y, k1[0] - p.x), b = Math.atan2(k2[1] - q.y, k2[0] - q.x);
+                    ini = [p.x + R * Math.cos(a), p.y + R * Math.sin(a)]; fin = [q.x + (R + 2) * Math.cos(b), q.y + (R + 2) * Math.sin(b)];
                 }
-                const ruta = el('path', {d: d, fill: 'none', stroke: col, 'stroke-width': 1.9});
-                ruta.addEventListener('contextmenu', ev => { ev.preventDefault(); guardar(); A.splice(k, 1); dibujar(); avisar(); });
-                svg.appendChild(ruta);
-                const Ld = Math.hypot(dir[0], dir[1]) || 1, tx = dir[0] / Ld, ty = dir[1] / Ld, bx = tip[0] - 10 * tx, by = tip[1] - 10 * ty;
-                const ix = tip[0] - 6.5 * tx, iy = tip[1] - 6.5 * ty;
-                svg.appendChild(el('path', {d: `M \${tip[0]} \${tip[1]} L \${bx - 4.3 * ty} \${by + 4.3 * tx} L \${ix} \${iy} L \${bx + 4.3 * ty} \${by - 4.3 * tx} Z`, fill: col}));
+                const d = `M ${ini} C ${k1} ${k2} ${fin}`, g = el('g', {});
+                g.appendChild(el('path', {d, fill: 'none', stroke: color(k), 'stroke-width': 1.9}));
+                const Ld = Math.hypot(fin[0] - k2[0], fin[1] - k2[1]) || 1, tx = (fin[0] - k2[0]) / Ld, ty = (fin[1] - k2[1]) / Ld;
+                const bx = fin[0] - 10 * tx, by = fin[1] - 10 * ty;
+                g.appendChild(el('path', {d: `M ${fin} L ${bx - 4.3 * ty} ${by + 4.3 * tx} L ${fin[0] - 6.5 * tx} ${fin[1] - 6.5 * ty} L ${bx + 4.3 * ty} ${by - 4.3 * tx} Z`, fill: color(k)}));
+                const zona = el('path', {d, fill: 'none', stroke: 'transparent', 'stroke-width': 16, 'pointer-events': borrando ? 'stroke' : 'none', style: 'cursor: pointer'});
+                zona.addEventListener('pointerdown', ev => { ev.stopPropagation(); ev.preventDefault(); quitarFlecha(k); });
+                g.appendChild(zona);
+                g.addEventListener('contextmenu', ev => { ev.preventDefault(); ev.stopPropagation(); quitarFlecha(k); });
+                svg.appendChild(g);
             });
             V.forEach((v, i) => {
                 const g = el('g', {style: 'cursor: pointer'});
-                g.appendChild(el('circle', {cx: v.x, cy: v.y, r: 13, fill: sel === i ? '#1b1b1f' : PAL[i % PAL.length], stroke: 'white', 'stroke-width': 1.6}));
-                const t = el('text', {x: v.x, y: v.y + 4.5, 'text-anchor': 'middle', 'font-size': 13, fill: 'white', 'font-family': "'CM Serif', 'CMU Serif', serif"});
-                t.textContent = i + 1; g.appendChild(t);
+                g.appendChild(el('circle', {cx: v.x, cy: v.y, r: 20, fill: 'transparent'}));
+                g.appendChild(el('circle', {cx: v.x, cy: v.y, r: 13, fill: sel === i ? 'var(--tinta)' : color(i), stroke: 'var(--papel-2)', 'stroke-width': 1.6}));
+                g.appendChild(el('text', {x: v.x, y: v.y + 4.5, 'text-anchor': 'middle', 'font-size': 13, fill: 'var(--sobre)', 'font-family': LETRA}, i + 1));
                 g.addEventListener('pointerdown', ev => {
                     ev.stopPropagation(); ev.preventDefault();
                     if (ev.button === 2) return;
+                    if (borrando) { quitarVertice(i); return; }
                     const ini = punto(ev); let movido = false; guardar();
                     const mover = e2 => { const q = punto(e2); if (Math.hypot(q.x - ini.x, q.y - ini.y) > 4) movido = true; if (movido) { v.x = q.x; v.y = q.y; dibujar(); } };
                     const soltar = () => {
@@ -3557,23 +3916,49 @@ begin
                     };
                     window.addEventListener('pointermove', mover); window.addEventListener('pointerup', soltar);
                 });
-                g.addEventListener('contextmenu', ev => {
-                    ev.preventDefault(); guardar();
-                    A = A.filter(a => a[0] !== i && a[1] !== i).map(a => [a[0] > i ? a[0] - 1 : a[0], a[1] > i ? a[1] - 1 : a[1]]);
-                    V.splice(i, 1); sel = null; dibujar(); avisar();
-                });
+                g.addEventListener('contextmenu', ev => { ev.preventDefault(); ev.stopPropagation(); quitarVertice(i); });
                 svg.appendChild(g);
+            });
+            dibujarMapas();
+        }
+        // Lo que ve la computadora: los dos vectores y los dos mapas (Definición 1.1)
+        function dibujarMapas() {
+            const n = V.length, m = A.length, f = Math.max(n, m, 1), alto = 48 + 34 * f;
+            const lista = c => '[' + A.map(a => a[c] + 1).join(', ') + ']';
+            datos.textContent = `src = ${lista(0)}    tgt = ${lista(1)}`;
+            mapas.replaceChildren();
+            mapas.setAttribute('viewBox', `0 0 560 ${alto}`); mapas.setAttribute('width', 560); mapas.setAttribute('height', alto);
+            if (!m) { mapas.appendChild(el('text', {x: 280, y: 40, 'text-anchor': 'middle', 'font-size': 15, 'font-style': 'italic', fill: 'var(--tinta-suave)', 'font-family': LETRA}, 'Dibuja al menos una flecha para ver sus mapas.')); return; }
+            ['mapa de origen', 'mapa de destino'].forEach((titulo, c) => {
+                const x0 = 20 + 270 * c, ya = a => 48 + 34 * a + 17 * (f - m), yv = v => 48 + 34 * v + 17 * (f - n);
+                mapas.appendChild(el('text', {x: x0 + 115, y: 18, 'text-anchor': 'middle', 'font-size': 15, 'font-style': 'italic', fill: 'var(--tinta)', 'font-family': LETRA}, titulo));
+                A.forEach((par, a) => {
+                    const y1 = ya(a), y2 = yv(par[c]);
+                    mapas.appendChild(el('path', {d: `M ${x0 + 62} ${y1} C ${x0 + 120} ${y1}, ${x0 + 130} ${y2}, ${x0 + 186} ${y2}`, fill: 'none', stroke: color(a), 'stroke-width': 1.6}));
+                    mapas.appendChild(el('rect', {x: x0 + 6, y: y1 - 12, width: 56, height: 24, rx: 3, fill: 'var(--pieza-2)', stroke: 'var(--tinta)', 'stroke-width': .9}));
+                    mapas.appendChild(el('path', {d: `M ${x0 + 32} ${y1 + 6} L ${x0 + 52} ${y1 - 5}`, stroke: color(a), 'stroke-width': 2}));
+                    mapas.appendChild(el('path', {d: `M ${x0 + 56} ${y1 - 7} L ${x0 + 47} ${y1 - 6.5} L ${x0 + 51.5} ${y1 + .5} Z`, fill: color(a)}));
+                    mapas.appendChild(el('text', {x: x0 + 20, y: y1 + 5, 'text-anchor': 'middle', 'font-size': 14, fill: 'var(--tinta)', 'font-family': LETRA}, a + 1));
+                });
+                V.forEach((_, v) => {
+                    mapas.appendChild(el('circle', {cx: x0 + 200, cy: yv(v), r: 12, fill: color(v), stroke: 'var(--borde-nodo)', 'stroke-width': 1.4}));
+                    mapas.appendChild(el('text', {x: x0 + 200, y: yv(v) + 4.5, 'text-anchor': 'middle', 'font-size': 13, fill: 'var(--sobre)', 'font-family': LETRA}, v + 1));
+                });
             });
         }
         svg.addEventListener('pointerdown', ev => {
-            if (ev.button !== 0) return;
+            if (ev.button !== 0 || borrando) return;
             if (sel !== null) { sel = null; dibujar(); return; }
             const q = punto(ev); guardar(); V.push({x: q.x, y: q.y}); dibujar(); avisar();
         });
         svg.addEventListener('contextmenu', ev => ev.preventDefault());
-        root.querySelector('[data-a=deshacer]').addEventListener('click', ev => { ev.preventDefault(); if (hist.length) { cargar(hist.pop()); sel = null; dibujar(); avisar(); } });
-        root.querySelector('[data-a=limpiar]').addEventListener('click', ev => { ev.preventDefault(); guardar(); V = []; A = []; sel = null; dibujar(); avisar(); });
-        cargar("$(filter(c -> c in "0123456789,;|.-", string(inicial)))");
+        const boton = (a, f) => root.querySelector(`[data-a=${a}]`).addEventListener('click', ev => { ev.preventDefault(); f(); });
+        boton('borrador', () => { borrando = !borrando; sel = null; goma.setAttribute('aria-pressed', borrando); svg.classList.toggle('borrando', borrando); dibujar(); });
+        boton('deshacer', () => { if (hist.length) { cargar(hist.pop()); sel = null; dibujar(); avisar(); } });
+        boton('limpiar', () => { guardar(); V = []; A = []; sel = null; dibujar(); avisar(); });
+        // En la versión en línea Pluto avisa que falta Julia al tocar un control; este no la necesita.
+        root.addEventListener('click', ev => ev.stopPropagation());
+        cargar(root.dataset.inicial);
         root.value = texto();
         dibujar();
         </script></div>""", inicial)
@@ -3586,8 +3971,11 @@ begin
     en_linea(s) = replace(replace(replace(escapar_html(s), r"`([^`]*)`" => s"<code>\1</code>"),
         r"\*\*([^*]*)\*\*" => s"<b>\1</b>"), r"\*([^*]+)\*" => s"<i>\1</i>")
 
+    "Un número con sus miles separados: 48340 se escribe 48 340."
+    miles(n::Integer) = replace(string(n), r"(?<=\d)(?=(\d{3})+$)" => "\u202f")
+
     "`cuantos(1, \"flecha\", \"flechas\")` da \"1 flecha\"; con otro número, el plural."
-    cuantos(n, singular, plural) = "$n " * (n == 1 ? singular : plural)
+    cuantos(n, singular, plural) = "$(miles(n)) " * (n == 1 ? singular : plural)
 
     "Escribe un camino como texto: `refl ⨟ src`, o `id_V` si es el camino vacío."
     texto_camino(c, o) = isempty(c) ? "id_$o" : join(string.(c), " ⨟ ")
@@ -3596,24 +3984,9 @@ begin
     html_de(c) = sprint(show, MIME("text/html"), c)
     plegable(titulo, contenido) = HTML("<details class=\"plegable\"><summary>$titulo</summary>" * html_de(contenido) * "</details>")
     juntar(cosas...) = HTML(join(html_de.(cosas)))
+    "Una nota que solo aparece en la versión en línea (la página sin Julia)."
+    solo_en_linea(texto) = HTML("<span class=\"solo-linea\">$(en_linea(texto))</span>")
     lado_a_lado(cosas...) = HTML("<div class=\"lado-a-lado\">" * join(html_de.(cosas)) * "</div>")
-
-    espera(txt) = HTML("<p class=\"espera\">$txt</p>")
-    pendiente() = espera("Reemplaza <code>missing</code> por tu respuesta; esta celda se corrige sola.")
-    correcto(mensaje = "Muy bien.") = aviso("correct", "Correcto", mensaje)
-    incorrecto(pista) = aviso("danger", "Todavía no", pista)
-    function corregir(respuesta, correcta, explicacion, pista)
-        if respuesta === nothing || ismissing(respuesta)
-            espera("Elige una respuesta para ver si acertaste.")
-        elseif respuesta == correcta
-            aviso("correct", "Correcto", explicacion)
-        else
-            aviso("danger", "Todavía no", pista)
-        end
-    end
-
-    "Una nota al margen (como `\\marginpar` en LaTeX); en pantallas angostas queda en el texto."
-    margen(texto) = HTML("<div class=\"margen-html\">$(en_linea(texto))</div>")
 
     """
         capitulo(n, titulo; epigrafe, autor, libro, metas)
@@ -3633,27 +4006,117 @@ begin
     figura(contenido, num, pie) = HTML("""<figure class="figura">$(html_de(contenido))<figcaption><b>Figura $num.</b> $(en_linea(pie))</figcaption></figure>""")
 end;
 
+# ╔═╡ a08c4636-849b-579d-99b0-30165e4c0c5c
+begin
+    # Preguntas y visores que se resuelven EN EL NAVEGADOR: no usan `@bind` ni esperan a Julia,
+    # así que funcionan igual en Pluto que en la versión en línea.
+
+    veredicto(bien, mal) = """<div class="veredicto" aria-live="polite"><div class="r-bien" hidden>$(html_de(aviso("correct", "Correcto", bien)))</div><div class="r-mal" hidden>$(html_de(aviso("danger", "Todavía no", mal)))</div></div>"""
+
+    """
+        pregunta(opciones, correcta; bien, mal)
+
+    Una pregunta de opción múltiple que se corrige sola. `bien` explica la respuesta; `mal` da una pista.
+    """
+    function pregunta(lista, correcta; bien, mal)
+        correcta in lista || error("La respuesta correcta debe estar entre las opciones.")
+        grupo = "p" * string(rand(UInt32); base = 16)
+        items = join(["""<label class="opc"><input type="radio" name="$grupo" value="$(o == correcta ? 1 : 0)"><span>$(en_linea(o))</span></label>""" for o in lista])
+        clase = all(length(string(o)) <= 26 for o in lista) ? "opciones fila" : "opciones"
+        HTML("""<div class="pregunta"><div class="$clase" role="radiogroup">$items</div>$(veredicto(bien, mal))<script>
+            const raiz = currentScript.parentElement;
+            raiz.addEventListener('change', e => {
+                const ok = e.target.value === '1';
+                raiz.querySelector('.r-bien').hidden = !ok;
+                raiz.querySelector('.r-mal').hidden = ok;
+                raiz.dispatchEvent(new CustomEvent('corregida', { bubbles: true, detail: ok }));
+            });
+        </script></div>""")
+    end
+
+    """
+        respuesta(soluciones...; campos, bien, mal, pares = false)
+
+    Una o más casillas para escribir un número o una lista de números (`2, 1`), con corrección automática.
+    Con `pares = true` se acepta el mismo conjunto de parejas en otro orden (las mismas flechas, renumeradas).
+    """
+    function respuesta(soluciones...; campos = ["Tu respuesta:" for _ in soluciones], pares = false, bien, mal)
+        sol = "[" * join(["[" * join(vcat(s), ",") * "]" for s in soluciones], ",") * "]"
+        casilla(c, s) = """<label class="casilla"><span>$(en_linea(c))</span> <input type="text" autocomplete="off" size="$(s isa Number ? 5 : 3length(s) + 2)" placeholder="$(s isa Number ? "?" : join(fill("?", length(s)), ", "))"></label>"""
+        HTML("""<div class="pregunta" data-sol="$sol" data-pares="$(pares ? 1 : 0)"><div class="casillas">$(join(casilla.(campos, soluciones)))<button type="button">Comprobar</button></div>$(veredicto(bien, mal))<script>
+            const raiz = currentScript.parentElement;
+            const sol = JSON.parse(raiz.dataset.sol), campos = Array.from(raiz.querySelectorAll('input'));
+            const leer = c => (c.value.match(/-?[0-9]+/g) || []).map(Number);
+            const igual = (a, b) => JSON.stringify(a) === JSON.stringify(b);
+            const flechas = r => r[0].map((_, k) => r.map(v => v[k]).join('>')).sort();
+            function corregir() {
+                const r = campos.map(leer);
+                if (r.some(v => v.length === 0)) return;
+                const ok = igual(r, sol) || (raiz.dataset.pares === '1' && r.every(v => v.length === r[0].length) && igual(flechas(r), flechas(sol)));
+                raiz.querySelector('.r-bien').hidden = !ok;
+                raiz.querySelector('.r-mal').hidden = ok;
+            }
+            raiz.querySelector('button').addEventListener('click', corregir);
+            campos.forEach(c => c.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); corregir(); } }));
+        </script></div>""")
+    end
+
+    """
+        cuadros(f, valores; etiqueta, inicio, nombre = string)
+
+    Un deslizador que cambia de cuadro: `f(v)` se calcula una sola vez para cada valor y el navegador
+    muestra uno a la vez. Se usa con `do`: `cuadros(1:3; etiqueta = "vértice") do v … end`.
+    """
+    function cuadros(f, valores; etiqueta = "", inicio = first(valores), nombre = string)
+        vs = collect(valores)
+        k0 = something(findfirst(==(inicio), vs), 1)
+        hojas = join(["""<div class="cuadro"$(k == k0 ? "" : " hidden")>$(html_de(f(v)))</div>""" for (k, v) in enumerate(vs)])
+        nombres = join(["<li>$(en_linea(nombre(v)))</li>" for v in vs])
+        HTML("""<div class="cuadros"><div class="mando"><label><b>$(en_linea(etiqueta))</b> <input type="range" min="1" max="$(length(vs))" value="$k0"></label>
+            <button type="button" data-paso="-1" aria-label="Anterior">‹</button><button type="button" data-paso="1" aria-label="Siguiente">›</button><output></output><ul hidden>$nombres</ul></div>$hojas<script>
+            const raiz = currentScript.parentElement, barra = raiz.querySelector('input[type=range]'), salida = raiz.querySelector('output');
+            const nombres = Array.from(raiz.querySelectorAll('.mando li')).map(x => x.innerHTML), hojas = Array.from(raiz.children).filter(h => h.classList.contains('cuadro'));
+            const botones = raiz.querySelectorAll('button[data-paso]');
+            function ir(k) {
+                k = Math.max(1, Math.min(hojas.length, k));
+                barra.value = k; salida.innerHTML = nombres[k - 1];
+                hojas.forEach((h, i) => { h.hidden = i !== k - 1; });
+                botones[0].disabled = k === 1; botones[1].disabled = k === hojas.length;
+            }
+            barra.addEventListener('input', () => ir(barra.valueAsNumber));
+            botones.forEach(b => b.addEventListener('click', () => ir(barra.valueAsNumber + Number(b.dataset.paso))));
+            ir(barra.valueAsNumber);
+        </script></div>""")
+    end
+
+    "Tapa un resultado para que primero pienses tú: aparece al hacer clic."
+    revelar(x; titulo = "Piensa tu respuesta y haz clic para ver lo que calcula Julia") = plegable(titulo, x)
+    revelar(x::NamedTuple; kw...) = revelar(HTML("<table class=\"datos\">" * join(["<tr><th>$(replace(string(k), "_" => " "))</th><td>$(v isa Integer ? miles(v) : v)</td></tr>" for (k, v) in pairs(x)]) * "</table>"); kw...)
+end;
+
 # ╔═╡ 1da9c72a-a651-5bf7-9073-c48ad956c59d
 begin
     # ═════════════ GEOMETRÍA (estilo TikZ) ═════════════
-    PALETA = ["#b03a2e", "#1d4f91", "#2b6a4a", "#5d3a8c", "#a2620a", "#16807a",
-              "#c2185b", "#4a6b1f", "#7b3f00", "#2f5f8a", "#8e244d", "#566573"]
+    # Los colores son variables de CSS definidas en la primera celda: en modo oscuro cambian solas.
+    PALETA = ["var(--c$k)" for k in 1:12]
     color_de(i) = PALETA[mod1(i, length(PALETA))]
-    TINTA = "#1b1b1f"
-    TENUE = "#b9b3a6"
+    TINTA = "var(--tinta)"
+    TENUE = "var(--tenue)"
     FUENTE_SVG = "'CM Serif', 'Latin Modern Roman', 'CMU Serif', Georgia, serif"
     RV = 13.0
     f2(x) = string(round(Float64(x); digits = 1))
 
+    # Estas funciones solo miran los campos de una instancia: no necesitan saber qué es una `Instancia`.
     flecha_de(S, f::Symbol) = S.flechas[findfirst(x -> x.nombre == f, S.flechas)]
     es_grafica(X) = all(o -> haskey(X.tam, o), (:V, :A)) && all(f -> haskey(X.fun, f), (:src, :tgt))
     es_petri(X) = all(f -> haskey(X.fun, f), (:is, :it, :os, :ot))
 
-    "Posiciones de los vértices: las guardadas en la instancia o, si no hay, en círculo."
+    "Posiciones de los vértices: las guardadas en la instancia o, si no hay, en fila (1 o 2) o en círculo."
     function posiciones_de(X)
         n = X.tam[:V]
         length(X.pos) == n && return X.pos
         n == 1 && return [(260.0, 150.0)]
+        n == 2 && return [(170.0, 150.0), (350.0, 150.0)]
         [(260 + 105cos(2π * (k - 1) / n - π / 2), 150 + 105sin(2π * (k - 1) / n - π / 2)) for k in 1:n]
     end
 
@@ -3669,6 +4132,44 @@ begin
 
     unitario(dx, dy) = (L = max(hypot(dx, dy), 1e-9); (dx / L, dy / L))
 
+    """
+        relajar(pos, aristas; fijos, pasos, ideal)
+
+    Separa los vértices que quedaron encimados: todos se repelen y cada arista jala como un resorte.
+    Los de `fijos` no se mueven. No usa azar: el mismo dibujo sale siempre igual.
+    """
+    function relajar(pos, aristas; fijos = Int[], pasos = 240, ideal = 92.0)
+        n = length(pos)
+        n <= 1 && return pos
+        P = [(p[1] + 0.31k, p[2] + 0.17k^2) for (k, p) in enumerate(pos)]     # un empujoncito para deshacer empates
+        for paso in 1:pasos
+            F = fill((0.0, 0.0), n)
+            for i in 1:n, j in i+1:n
+                dx, dy = P[i] .- P[j]
+                L = max(hypot(dx, dy), 4.0)
+                r = 0.32ideal^2 / L^2
+                F[i] = F[i] .+ (r * dx, r * dy) ; F[j] = F[j] .- (r * dx, r * dy)
+            end
+            for (i, j) in aristas
+                i == j && continue
+                dx, dy = P[j] .- P[i]
+                L = max(hypot(dx, dy), 4.0)
+                r = 0.32 * (L - ideal) / L
+                F[i] = F[i] .+ (r * dx, r * dy) ; F[j] = F[j] .- (r * dx, r * dy)
+            end
+            tope = 14 * (1 - paso / pasos) + 0.4
+            for i in 1:n
+                i in fijos && continue
+                L = max(hypot(F[i]...), 1e-9)
+                P[i] = P[i] .+ F[i] .* (min(L, tope) / L)
+            end
+        end
+        for i in fijos
+            P[i] = (Float64(pos[i][1]), Float64(pos[i][2]))
+        end
+        P
+    end
+
     "Flecha curva de p a q: (inicio, control 1, control 2, fin) como 8 números."
     function geo_flecha(p, q, curva; r = RV)
         (x1, y1), (x2, y2) = p, q
@@ -3682,7 +4183,7 @@ begin
          Float64(c2[1]), Float64(c2[2]), Float64(x2 + (r + 2) * b1), Float64(y2 + (r + 2) * b2))
     end
 
-    "Lazo que sale del punto p en la dirección θ."
+    "Lazo que sale del punto p en la dirección θ y se aleja hasta `tam`."
     function geo_lazo(p, θ; r = RV, tam = 54.0)
         x, y = p
         d(t) = (cos(t), sin(t))
@@ -3693,6 +4194,21 @@ begin
 
     invertir_geo(g) = (g[7], g[8], g[5], g[6], g[3], g[4], g[1], g[2])
     trazo(g) = "M $(f2(g[1])) $(f2(g[2])) C $(f2(g[3])) $(f2(g[4])), $(f2(g[5])) $(f2(g[6])), $(f2(g[7])) $(f2(g[8]))"
+    "El punto medio de la curva."
+    medio(g) = (0.125g[1] + 0.375g[3] + 0.375g[5] + 0.125g[7], 0.125g[2] + 0.375g[4] + 0.375g[6] + 0.125g[8])
+
+    "Dónde poner el rótulo de una flecha: del lado hacia el que se curva (o arriba, si es recta), a distancia `d`."
+    function lugar_rotulo(g; d = 13.0)
+        mx, my = medio(g)
+        bx, by = mx - (g[1] + g[7]) / 2, my - (g[2] + g[8]) / 2
+        if hypot(bx, by) < 1.5
+            ux, uy = unitario(g[7] - g[1], g[8] - g[2])
+            bx, by = uy, -ux
+            by > 0 && ((bx, by) = (-bx, -by))
+        end
+        ux, uy = unitario(bx, by)
+        (mx + d * ux, my + d * uy + 4)
+    end
 
     "Punta de flecha tipo `stealth` de TikZ."
     function punta(g; largo = 10.0, ancho = 4.3)
@@ -3703,8 +4219,18 @@ begin
         "M $(f2(g[7])) $(f2(g[8])) L $(f2(bx + ancho * nx)) $(f2(by + ancho * ny)) L $(f2(ix)) $(f2(iy)) L $(f2(bx - ancho * nx)) $(f2(by - ancho * ny)) Z"
     end
 
+    "¿La recta de p a q pasa encima de otro vértice? (Entonces la flecha se curva para rodearlo.)"
+    function hay_estorbo(p, q, pos; r = RV)
+        dx, dy = q .- p
+        L2 = max(dx^2 + dy^2, 1e-9)
+        any(pos) do o
+            t = ((o[1] - p[1]) * dx + (o[2] - p[2]) * dy) / L2
+            0.05 < t < 0.95 && hypot(o[1] - p[1] - t * dx, o[2] - p[2] - t * dy) < 1.15r
+        end
+    end
+
     "Geometría de una lista de pares (origen, destino): separa flechas paralelas y reparte los lazos."
-    function geometrias(pares, pos; r = RV, sep = 30.0)
+    function geometrias(pares, pos; r = RV, sep = 30.0, lazo = 54.0)
         n = length(pos)
         cx = n == 0 ? 0.0 : sum(first.(pos)) / n
         cy = n == 0 ? 0.0 : sum(last.(pos)) / n
@@ -3719,9 +4245,11 @@ begin
             if s == t
                 px, py = pos[s]
                 θ0 = abs(px - cx) + abs(py - cy) < 1 ? -π / 2 : atan(py - cy, px - cx)
-                out[k] = geo_lazo(pos[s], θ0 + (j - (m + 1) / 2) * 0.95; r = r)
+                out[k] = geo_lazo(pos[s], θ0 + (j - (m + 1) / 2) * 0.95; r = r, tam = lazo)
             else
-                c = (j - (m + 1) / 2) * sep
+                p, q = pos[min(s, t)], pos[max(s, t)]
+                rodeo = hay_estorbo(p, q, pos; r = r) ? max(3.2r, 0.24hypot((q .- p)...)) : 0.0
+                c = (j - (m + 1) / 2) * sep - rodeo
                 out[k] = geo_flecha(pos[s], pos[t], s < t ? c : -c; r = r)
             end
         end
@@ -3733,11 +4261,37 @@ begin
     es_refl(X, a) = haskey(X.fun, :refl) && a in X.fun[:refl]
 
     "Geometría de cada flecha de X (en gráficas simétricas, la de su representante)."
-    function geo_de_flechas(X, pos)
+    function geo_de_flechas(X, pos; kw...)
         reps = aristas_visibles(X)
-        geos = geometrias([(X.fun[:src][a], X.fun[:tgt][a]) for a in reps], pos)
+        geos = geometrias([(X.fun[:src][a], X.fun[:tgt][a]) for a in reps], pos; kw...)
         rep_de = Dict(a => k for (k, a) in enumerate(reps))
         [haskey(rep_de, a) ? geos[rep_de[a]] : invertir_geo(geos[rep_de[X.fun[:inv][a]]]) for a in 1:X.tam[:A]]
+    end
+
+    "¿Dónde cabe el nombre de cada vértice? 1 = abajo, -1 = arriba, según por dónde salen sus flechas."
+    function lado_del_nombre(X, geos)
+        abajo, arriba = zeros(Int, X.tam[:V]), zeros(Int, X.tam[:V])
+        function anota(v, dx, dy)
+            sube = unitario(dx, dy)[2]
+            sube > 0.5 && (abajo[v] += 1)
+            sube < -0.5 && (arriba[v] += 1)
+        end
+        for (a, g) in enumerate(geos)
+            anota(X.fun[:src][a], g[3] - g[1], g[4] - g[2])
+            anota(X.fun[:tgt][a], g[5] - g[7], g[6] - g[8])
+        end
+        [abajo[v] > arriba[v] ? -1 : 1 for v in 1:X.tam[:V]]
+    end
+
+    "El nombre del elemento `x` del objeto `o` (solo los vértices tienen nombre propio)."
+    nombre_de(X, o, x) = o == :V && length(X.nombres) >= x && !isempty(X.nombres[x]) ? X.nombres[x] : string(x)
+
+    "Una gráfica dicha con palabras (la leen los lectores de pantalla)."
+    function en_palabras(X)
+        n, visibles = X.tam[:V], aristas_visibles(X)
+        une = haskey(X.fun, :inv) ? "—" : "→"
+        cuales = join(["$(nombre_de(X, :V, X.fun[:src][a]))$une$(nombre_de(X, :V, X.fun[:tgt][a]))" for a in first(visibles, 16)], ", ")
+        "Gráfica con $n $(n == 1 ? "vértice" : "vértices")" * (isempty(visibles) ? " y sin flechas" : ": $cuales" * (length(visibles) > 16 ? "…" : ""))
     end
 end;
 
@@ -3881,8 +4435,10 @@ begin
 
     """
     Forma normal de un camino: usa cada ecuación como regla `izq → der` mientras se pueda.
-    En los esquemas de este cuaderno cada regla acorta el camino (el proceso termina) y las
-    reglas son confluentes, así que cada camino tiene UNA forma normal.
+    En los esquemas reflexivo y simétrico cada regla acorta el camino; en el semisimplicial no
+    cambia el largo, pero baja el índice de la cara. En los tres el proceso termina y las reglas
+    son confluentes, así que cada camino tiene UNA forma normal. (Un esquema cualquiera podría no
+    portarse tan bien: decidir si dos caminos son iguales es, en general, un problema indecidible.)
     """
     function forma_normal(S::Esquema, camino::Vector{Symbol})
         c = copy(camino)
@@ -3956,15 +4512,16 @@ begin
 end;
 
 # ╔═╡ 6b551182-7c2e-5909-9a31-b561a6f0589a
-"Coloca los vértices de un pegado en el promedio de sus representantes (solo para dibujar)."
+"Coloca los vértices de un pegado cerca de sus representantes, sin que se encimen (solo para dibujar)."
 function colocar_pegado(P, X, Y, iX, iY)
     es_grafica(X) || return P
-    px, py = encajar(posiciones_de(X), 20, 20, 250, 260), encajar(posiciones_de(Y), 290, 20, 250, 260)
+    px, py = encajar(posiciones_de(X), 80, 20, 200, 260), encajar(posiciones_de(Y), 280, 20, 200, 260)
     pos = Tuple{Float64,Float64}[]
     for c in 1:P.tam[:V]
         miembros = vcat(px[findall(==(c), iX[:V])], py[findall(==(c), iY[:V])])
         push!(pos, (sum(first.(miembros)) / length(miembros), sum(last.(miembros)) / length(miembros)))
     end
+    pos = encajar(relajar(pos, unique(minmax.(P.fun[:src], P.fun[:tgt]))), 20, 14, 520, 272)
     nombres = String[]
     if !isempty(X.nombres) || !isempty(Y.nombres)
         nombres = fill("", P.tam[:V])
@@ -4000,6 +4557,7 @@ function colocar_resultado(po, D)
     for v in 1:H.tam[:V]
         isnan(pos[v][1]) && (pos[v] = (cx + 60cos(1.7v), cy + 60sin(1.7v)))
     end
+    pos = relajar(pos, unique(minmax.(H.fun[:src], H.fun[:tgt])); fijos = unique(po.iX.comp[:V]))   # solo se acomoda lo nuevo
     nombres = String[]
     if length(D.nombres) == D.tam[:V] && !isempty(D.nombres)
         nombres = fill("", H.tam[:V])
@@ -4038,63 +4596,68 @@ end;
 # ╔═╡ f1aa92b9-d3f5-5e61-8adb-9f6441918262
 begin
     # ═════════════ LIENZO Y GRÁFICAS ═════════════
-    "Un lienzo SVG. Los lienzos animados llevan la clase `anim` (se pausan fuera de pantalla)."
-    lienzo_svg(contenido; ancho = 520, alto = 300, anim = false) =
-        """<div class="lienzo-marco"><svg $(anim ? "class=\"anim\" " : "")xmlns="http://www.w3.org/2000/svg" viewBox="0 0 $ancho $alto" width="$ancho" height="$alto" role="img">$contenido</svg></div>"""
+    # Aquí no se menciona ningún tipo (`Instancia`, `Morfismo`…): son funciones que reciben datos y
+    # devuelven HTML. Cada tipo las usa desde su propia celda para decir cómo se muestra; así Pluto
+    # sabe que el dibujo va primero y nada sale en blanco al abrir el cuaderno.
+
+    """
+    Un lienzo SVG. `dice` es su descripción para lectores de pantalla. Si `anim = true` se pausa fuera
+    de pantalla y lleva un botón de pausa; `quieto` es el segundo que mejor lo resume cuando está detenido.
+    """
+    lienzo_svg(contenido; ancho = 520, alto = 300, anim = false, quieto = 0.0, dice = "Dibujo") =
+        """<div class="lienzo-marco"><svg $(anim ? "class=\"anim\" data-quieto=\"$(f2(quieto))\" " : "")xmlns="http://www.w3.org/2000/svg" viewBox="0 0 $ancho $alto" width="$ancho" height="$alto" role="img" aria-label="$(escapar_html(dice))">$contenido</svg></div>"""
 
     texto_svg(x, y, s; tam = 14, ancla = "middle", color = TINTA, estilo = "normal", peso = "normal") =
         """<text x="$(f2(x))" y="$(f2(y))" text-anchor="$ancla" font-size="$tam" font-style="$estilo" font-weight="$peso" fill="$color" font-family="$FUENTE_SVG">$s</text>"""
 
-    function etiqueta_vertice(X, v, x, y; fantasma = false)
+    nodo_svg(x, y; r = RV, color = TINTA, borde = "var(--borde-nodo)", grosor = 1.6, extra = "", dentro = "") =
+        """<circle cx="$(f2(x))" cy="$(f2(y))" r="$r" fill="$color" stroke="$borde" stroke-width="$grosor" $extra>$dentro</circle>"""
+
+    "El rótulo de un vértice: su número adentro o, si tiene nombre, su nombre abajo (o arriba, si abajo estorba)."
+    function etiqueta_vertice(X, v, x, y; fantasma = false, lado = 1, r = RV)
         nombre = length(X.nombres) >= v ? X.nombres[v] : ""
-        if isempty(nombre)
-            texto_svg(x, y + 4.5, v; tam = 13, color = fantasma ? TENUE : "white")
-        else
-            texto_svg(x, y + 30, escapar_html(nombre); tam = 14, estilo = "italic", color = fantasma ? TENUE : TINTA)
-        end
+        isempty(nombre) ?
+            texto_svg(x, y + 0.35r, v; tam = round(Int, r), color = fantasma ? TENUE : "var(--sobre)") :
+            texto_svg(x, y + (lado > 0 ? r + 17 : -r - 7), escapar_html(nombre); tam = 14, estilo = "italic", color = fantasma ? "var(--tinta-suave)" : TINTA)
     end
 
     "Elementos SVG de una gráfica (dirigida, reflexiva, simétrica o con triángulos rellenos)."
-    function svg_grafica(X; pos = posiciones_de(X), fantasma = false,
-                         color_v = color_de, color_a = color_de, grosor = 1.9, rotulos = false)
-        geos = geo_de_flechas(X, pos)
+    function svg_grafica(X; pos = posiciones_de(X), fantasma = false, r = RV, lazo = 54.0, sep = 30.0,
+                         color_v = color_de, color_a = color_de, grosor = 1.9, rotulos = false, etiquetas = true)
+        geos = geo_de_flechas(X, pos; r = r, lazo = lazo, sep = sep)
+        lado = lado_del_nombre(X, geos)
         dirigida = !haskey(X.fun, :inv)
         io = IOBuffer()
         if all(k -> haskey(X.fun, k), (:c0, :c1, :c2)) && !fantasma        # el relleno de cada triángulo
             for t in 1:X.tam[:T]
                 esquinas = (X.fun[:src][X.fun[:c2][t]], X.fun[:tgt][X.fun[:c2][t]], X.fun[:tgt][X.fun[:c0][t]])
-                print(io, "<polygon points=\"", join(["$(f2(pos[v][1])),$(f2(pos[v][2]))" for v in esquinas], " "), "\" fill=\"", color_de(t + 4), "\" fill-opacity=\".18\"/>")
+                print(io, "<polygon points=\"", join(["$(f2(pos[v][1])),$(f2(pos[v][2]))" for v in esquinas], " "), "\" fill=\"", color_de(t + 4), "\" fill-opacity=\".2\"/>")
             end
         end
         for a in aristas_visibles(X)
             g = geos[a]
             tenue = es_refl(X, a)
-            col = fantasma ? TENUE : (tenue ? TENUE : color_a(a))
+            col = fantasma || tenue ? TENUE : color_a(a)
             guion = (fantasma || tenue) ? " stroke-dasharray=\"4 3\"" : ""
             print(io, "<path d=\"", trazo(g), "\" fill=\"none\" stroke=\"", col, "\" stroke-width=\"", grosor, "\"", guion, "/>")
-            dirigida && print(io, "<path d=\"", punta(g), "\" fill=\"", col, "\"/>")
+            dirigida && print(io, "<path d=\"", punta(g; largo = min(10.0, r), ancho = min(4.3, 0.4r)), "\" fill=\"", col, "\"/>")
             if rotulos && !fantasma
-                mx = 0.125g[1] + 0.375g[3] + 0.375g[5] + 0.125g[7]
-                my = 0.125g[2] + 0.375g[4] + 0.375g[6] + 0.125g[8]
-                tx, ty = unitario(g[7] - g[1], g[8] - g[2])
-                print(io, texto_svg(mx - 11ty, my + 11tx + 4, a; tam = 13, estilo = "italic", color = col))
+                x, y = lugar_rotulo(g)
+                print(io, texto_svg(x, y, a; tam = 13, estilo = "italic", color = col))
             end
         end
         for v in 1:X.tam[:V]
             x, y = pos[v]
-            if fantasma
-                print(io, """<circle cx="$(f2(x))" cy="$(f2(y))" r="$RV" fill="none" stroke="$TENUE" stroke-width="1.4" stroke-dasharray="3 2.5"/>""")
-            else
-                print(io, """<circle cx="$(f2(x))" cy="$(f2(y))" r="$RV" fill="$(color_v(v))" stroke="white" stroke-width="1.6"/>""")
-            end
-            print(io, etiqueta_vertice(X, v, x, y; fantasma = fantasma))
+            print(io, fantasma ? nodo_svg(x, y; r = r, color = "none", borde = TENUE, grosor = 1.4, extra = "stroke-dasharray=\"3 2.5\"") :
+                                 nodo_svg(x, y; r = r, color = color_v(v)))
+            etiquetas && print(io, etiqueta_vertice(X, v, x, y; fantasma = fantasma, lado = lado[v], r = r))
         end
         String(take!(io))
     end
 
     "Dibuja una gráfica en un lienzo."
     dibujar(X; ancho = 520, alto = 280, kw...) =
-        HTML(lienzo_svg(svg_grafica(X; pos = encajar(posiciones_de(X), 0, 0, ancho, alto), kw...); ancho = ancho, alto = alto))
+        HTML(lienzo_svg(svg_grafica(X; pos = encajar(posiciones_de(X), 0, 0, ancho, alto), kw...); ancho = ancho, alto = alto, dice = en_palabras(X)))
 
     """
     Una red de Petri: los lugares son redondos y las transiciones cuadradas. Los `nombres` y las
@@ -4103,7 +4666,7 @@ begin
     function svg_petri(X; ancho = 520, alto = 190)
         nS, nT = X.tam[:S], X.tam[:T]
         pos = length(X.pos) == nS + nT ? X.pos :
-            vcat([(ancho * (k - 0.5) / nS, 50.0) for k in 1:nS], [(ancho * (k - 0.5) / nT, 145.0) for k in 1:nT])
+            vcat([(ancho * (k - 0.5) / nS, 50.0) for k in 1:nS], [(ancho * (k - 0.5) / nT, 140.0) for k in 1:nT])
         nombre(k) = length(X.nombres) == nS + nT ? X.nombres[k] : string(k <= nS ? k : k - nS)
         arcos = vcat([(X.fun[:is][i], nS + X.fun[:it][i]) for i in 1:X.tam[:I]],
                      [(nS + X.fun[:ot][o], X.fun[:os][o]) for o in 1:X.tam[:O]])
@@ -4115,14 +4678,21 @@ begin
         for k in 1:nS+nT
             x, y = pos[k]
             if k <= nS
-                print(io, """<circle cx="$(f2(x))" cy="$(f2(y))" r="19" fill="$(color_de(k))" stroke="white" stroke-width="1.6"/>""",
-                    texto_svg(x, y + 6, escapar_html(nombre(k)); tam = 17, estilo = "italic", color = "white"))
+                print(io, nodo_svg(x, y; r = 19, color = color_de(k)), texto_svg(x, y + 6, escapar_html(nombre(k)); tam = 17, estilo = "italic", color = "var(--sobre)"))
             else
-                print(io, """<rect x="$(f2(x - 16))" y="$(f2(y - 16))" width="32" height="32" rx="3" fill="#f4efe4" stroke="$TINTA" stroke-width="1.6"/>""",
+                print(io, """<rect x="$(f2(x - 16))" y="$(f2(y - 16))" width="32" height="32" rx="3" fill="var(--pieza)" stroke="$TINTA" stroke-width="1.6"/>""",
                     texto_svg(x, y + 42, escapar_html(nombre(k)); tam = 15, estilo = "italic"))
             end
         end
-        lienzo_svg(String(take!(io)); ancho = ancho, alto = alto)
+        lienzo_svg(String(take!(io)); ancho = ancho, alto = alto,
+            dice = "Red de Petri con lugares $(join(nombre.(1:nS), ", ")) y transiciones $(join(nombre.(nS+1:nS+nT), ", "))")
+    end
+
+    "Una matriz con la diagonal resaltada y su traza."
+    function dibujar_matriz(M, nombre)
+        filas = join(["<tr>" * join(["<td$(i == j ? " class=\"diag\"" : M[i, j] == 0 ? " class=\"cero\"" : "")>$(M[i, j])</td>" for j in axes(M, 2)]) * "</tr>" for i in axes(M, 1)])
+        base, expo = match(r"^([^^]*)\^?(.*)$", nombre).captures
+        HTML("<div class=\"matriz\"><div class=\"mini-titulo\"><i>$base</i>$(isempty(expo) ? "" : "<sup>$expo</sup>")</div><table>$filas</table><div class=\"mini-titulo\">traza = <b>$(sum(M[i, i] for i in axes(M, 1)))</b></div></div>")
     end
 
     "Tabla con los datos de una instancia: lo que ve la computadora."
@@ -4140,7 +4710,7 @@ begin
         dibujo = if !isempty(malos)
             "<div class=\"problemas\"><i>No se puede dibujar:</i><ul>" * join(["<li>$(en_linea(m))</li>" for m in malos]) * "</ul></div>"
         elseif es_grafica(X)
-            lienzo_svg(svg_grafica(X; pos = encajar(posiciones_de(X), 0, 0, 520, 280)); alto = 280)
+            lienzo_svg(svg_grafica(X; pos = encajar(posiciones_de(X), 0, 0, 400, 240)); ancho = 400, alto = 240, dice = en_palabras(X))
         elseif es_petri(X)
             svg_petri(X)
         else
@@ -4151,33 +4721,60 @@ begin
     end
 
     # ═════════════ EL ESQUEMA DIBUJADO (flechas gordas) ═════════════
+    "Acomoda n objetos en un círculo para que las flechas queden cortas y se crucen poco (prueba todos los órdenes)."
+    function orden_circular(n, pares)
+        mejor, menor = collect(1:n), typemax(Int)
+        lugar = zeros(Int, n)
+        function probar(k, libres)
+            if k > n
+                costo = sum(min(mod(lugar[s] - lugar[t], n), mod(lugar[t] - lugar[s], n))^2 for (s, t) in pares; init = 0)
+                costo < menor && (menor = costo; mejor = copy(lugar))
+                return
+            end
+            for l in libres
+                lugar[k] = l
+                probar(k + 1, setdiff(libres, l))
+            end
+        end
+        lugar[1] = 1
+        probar(2, collect(2:n))
+        mejor
+    end
+
     "Cómo se muestra un esquema: sus objetos en esferas, sus flechas gordas y sus ecuaciones."
     function html_esquema(S)
         n = length(S.objetos)
-        pos = n <= 3 ? [(n == 1 ? 260.0 : 110 + 300 * (k - 1) / (n - 1), 110.0) for k in 1:n] :
-                       [(260 + 170cos(2π * (k - 1) / n - π / 2), 120 + 78sin(2π * (k - 1) / n - π / 2)) for k in 1:n]
         idx = Dict(o => k for (k, o) in enumerate(S.objetos))
-        geos = geometrias([(idx[f.dom], idx[f.cod]) for f in S.flechas], pos; r = 33.0, sep = 48.0)
+        pares = [(idx[f.dom], idx[f.cod]) for f in S.flechas]
+        ancho, alto = 520, n <= 3 ? 210 : 300
+        pos = if n <= 3
+            [(n == 1 ? 260.0 : 120 + 290 * (k - 1) / (n - 1), 108.0) for k in 1:n]
+        else
+            lugar = orden_circular(n, pares)
+            [(260 + 185cos(2π * (lugar[k] - 1) / n - π / 2), 152 + 108sin(2π * (lugar[k] - 1) / n - π / 2)) for k in 1:n]
+        end
+        r = n <= 4 ? 31.0 : 27.0
+        letra = maximum(length(string(o)) for o in S.objetos) > 7 ? 12 : maximum(length(string(o)) for o in S.objetos) > 2 ? 14 : 17
         cuerpo = IOBuffer()
-        for (k, f) in enumerate(S.flechas)
-            g = geos[k]
+        for (k, g) in enumerate(geometrias(pares, pos; r = r + 2, sep = 48.0, lazo = 96.0))
             col = color_de(k + 1)
-            print(cuerpo, "<path d=\"", trazo(g), "\" fill=\"none\" stroke=\"", col, "\" stroke-opacity=\".18\" stroke-width=\"12\" stroke-linecap=\"round\"/>")
-            print(cuerpo, "<path d=\"", trazo(g), "\" fill=\"none\" stroke=\"", col, "\" stroke-width=\"1.9\"/>")
-            print(cuerpo, "<path d=\"", punta(g; largo = 13, ancho = 6), "\" fill=\"", col, "\"/>")
-            tx = 0.125g[1] + 0.375g[3] + 0.375g[5] + 0.125g[7]
-            ty = 0.125g[2] + 0.375g[4] + 0.375g[6] + 0.125g[8]
-            print(cuerpo, texto_svg(tx, ty - 9, f.nombre; tam = 15, estilo = "italic", color = col))
+            print(cuerpo, "<path d=\"", trazo(g), "\" fill=\"none\" stroke=\"", col, "\" stroke-opacity=\".18\" stroke-width=\"12\" stroke-linecap=\"round\"/>",
+                "<path d=\"", trazo(g), "\" fill=\"none\" stroke=\"", col, "\" stroke-width=\"1.9\"/>",
+                "<path d=\"", punta(g; largo = 13, ancho = 6), "\" fill=\"", col, "\"/>")
+        end
+        for (k, g) in enumerate(geometrias(pares, pos; r = r + 2, sep = 48.0, lazo = 96.0))     # los rótulos van encima de todo
+            x, y = lugar_rotulo(g; d = pares[k][1] == pares[k][2] ? 16.0 : 15.0)
+            print(cuerpo, """<text x="$(f2(x))" y="$(f2(y))" text-anchor="middle" font-size="14" font-style="italic" fill="$(color_de(k + 1))" font-family="$FUENTE_SVG" class="con-halo">$(S.flechas[k].nombre)</text>""")
         end
         for (k, o) in enumerate(S.objetos)
             x, y = pos[k]
-            print(cuerpo, """<circle cx="$(f2(x))" cy="$(f2(y))" r="31" fill="#f4efe4" stroke="$TINTA" stroke-width="1.3"/>""",
-                texto_svg(x, y + 6, o; tam = 17, estilo = "italic"))
+            print(cuerpo, nodo_svg(x, y; r = r, color = "var(--pieza)", borde = TINTA, grosor = 1.3), texto_svg(x, y + 5, o; tam = letra, estilo = "italic"))
         end
         ecs = isempty(S.ecuaciones) ? "<i class=\"tenue\">sin ecuaciones</i>" :
             join(["<code>$(texto_camino(e.izq, e.objeto)) = $(texto_camino(e.der, e.objeto))</code>" for e in S.ecuaciones], " &nbsp; ")
         string("""<div class="instancia"><div class="instancia-titulo">Esquema <i>$(S.nombre)</i></div>""",
-            lienzo_svg(String(take!(cuerpo)); ancho = 520, alto = n <= 3 ? 210 : 250),
+            lienzo_svg(String(take!(cuerpo)); ancho = ancho, alto = alto,
+                dice = "Esquema con objetos $(join(S.objetos, ", ")) y flechas $(join(["$(f.nombre) de $(f.dom) a $(f.cod)" for f in S.flechas], ", "))"),
             """<div class="ecuaciones">Ecuaciones: $ecs</div></div>""")
     end
 
@@ -4189,17 +4786,26 @@ begin
     anim_valores(attr, valores, tiempos; dur = 8.0, modo = "linear") =
         """<animate attributeName="$attr" values="$(join(valores, ";"))" keyTimes="$(join(tiempos, ";"))" dur="$(dur)s" calcMode="$modo" repeatCount="indefinite"/>"""
 
+    "Un texto que viaja de (x0, y0) a (x1, y1)."
+    texto_viajero(x0, y0, x1, y1, s; tam = 13, color = "var(--sobre)", estilo = "normal", kw...) =
+        """<text x="$(f2(x0))" y="$(f2(y0))" text-anchor="middle" font-size="$tam" font-style="$estilo" fill="$color" font-family="$FUENTE_SVG">$s""" *
+            anim("x", f2(x0), f2(x1); kw...) * anim("y", f2(y0), f2(y1); kw...) * "</text>"
+
     "Anima un morfismo de gráficas: cada vértice y cada flecha de X viaja a su imagen en Y."
-    function animar_morfismo(α; dur = 6.0, ancho = 620)
+    function animar_morfismo(α; dur = 6.0, ancho = 620, alto = 290)
         X, Y = α.dom, α.cod
-        pX = encajar(posiciones_de(X), 6, 26, 0.4ancho, 250)
-        pY = encajar(posiciones_de(Y), 0.52ancho, 26, 0.46ancho, 250)
+        pX = encajar(posiciones_de(X), 6, 26, 0.4ancho, alto - 40)
+        pY = encajar(posiciones_de(Y), 0.52ancho, 26, 0.46ancho, alto - 40)
         gX, gY = geo_de_flechas(X, pX), geo_de_flechas(Y, pY)
         dirigida = !haskey(X.fun, :inv)
+        lado = lado_del_nombre(X, gX)
         io = IOBuffer()
         print(io, texto_svg(0.2ancho, 20, "X"; tam = 16, estilo = "italic"), texto_svg(0.75ancho, 20, "Y"; tam = 16, estilo = "italic"),
-                  texto_svg(0.46ancho, 20, "α"; tam = 16, estilo = "italic", color = "#7a7468"))
+                  texto_svg(0.46ancho, 20, "α"; tam = 16, estilo = "italic", color = "var(--tinta-suave)"))
         print(io, svg_grafica(Y; pos = pY, fantasma = true))
+        for v in 1:X.tam[:V]                                    # los nombres de X se quedan en su lugar de salida
+            length(X.nombres) >= v && !isempty(X.nombres[v]) && print(io, etiqueta_vertice(X, v, pX[v]...; fantasma = true, lado = lado[v]))
+        end
         for a in aristas_visibles(X)
             g0, g1 = gX[a], gY[α.comp[:A][a]]
             col = es_refl(X, a) ? TENUE : color_de(a)
@@ -4208,16 +4814,14 @@ begin
         end
         for v in 1:X.tam[:V]
             (x0, y0), (x1, y1) = pX[v], pY[α.comp[:V][v]]
-            print(io, """<circle cx="$(f2(x0))" cy="$(f2(y0))" r="$RV" fill="$(color_de(v))" stroke="white" stroke-width="1.6" opacity=".95">""",
-                anim("cx", f2(x0), f2(x1); dur = dur), anim("cy", f2(y0), f2(y1); dur = dur), "</circle>")
-            print(io, """<text x="$(f2(x0))" y="$(f2(y0 + 4.5))" text-anchor="middle" font-size="13" fill="white" font-family="$FUENTE_SVG">$v""",
-                anim("x", f2(x0), f2(x1); dur = dur), anim("y", f2(y0 + 4.5), f2(y1 + 4.5); dur = dur), "</text>")
+            print(io, nodo_svg(x0, y0; color = color_de(v), extra = "opacity=\".95\"", dentro = anim("cx", f2(x0), f2(x1); dur = dur) * anim("cy", f2(y0), f2(y1); dur = dur)),
+                texto_viajero(x0, y0 + 4.5, x1, y1 + 4.5, v; dur = dur))
         end
-        lienzo_svg(String(take!(io)); ancho = ancho, alto = 290, anim = true)
+        lienzo_svg(String(take!(io)); ancho = ancho, alto = alto, anim = true, quieto = 0.0, dice = "Animación: cada vértice y cada flecha de X viaja a su imagen en Y")
     end
 
     function tabla_componentes(α)
-        filas = join(["<tr><th>α<sub>$o</sub></th><td>" * join(["<span class=\"mapa\">$x ↦ $y</span>" for (x, y) in enumerate(α.comp[o])], " ") * "</td></tr>"
+        filas = join(["<tr><th>α<sub>$o</sub></th><td>" * join(["<span class=\"mapa\">$(escapar_html(nombre_de(α.dom, o, x))) ↦ $(escapar_html(nombre_de(α.cod, o, y)))</span>" for (x, y) in enumerate(α.comp[o])], " ") * "</td></tr>"
                       for o in α.dom.esquema.objetos])
         "<table class=\"datos\">$filas</table>"
     end
@@ -4238,7 +4842,7 @@ begin
     "Galería de morfismos (se dibujan a lo más 12)."
     function html_galeria(lista)
         isempty(lista) && return """<div class="vacio">∅ — no hay ningún morfismo (la lista está vacía)</div>"""
-        tarjetas = [("<div class=\"galeria-morfismo\">($k)" * (es_grafica(α.dom) ? animar_morfismo(α; ancho = 460) : tabla_componentes(α)) * "</div>") for (k, α) in enumerate(first(lista, 12))]
+        tarjetas = [("<div class=\"galeria-morfismo\">($k)" * (es_grafica(α.dom) ? animar_morfismo(α; ancho = 400, alto = 230) : tabla_componentes(α)) * "</div>") for (k, α) in enumerate(first(lista, 12))]
         extra = length(lista) > 12 ? " (se muestran 12)" : ""
         """<div class="contador">$(cuantos(length(lista), "morfismo", "morfismos"))$extra</div><div class="galeria-morfismos">$(join(tarjetas))</div>"""
     end
@@ -4251,6 +4855,7 @@ begin
         gP = geo_de_flechas(P, pP)
         dirigida = !haskey(X.fun, :inv)
         en_K = Set(vcat([(1, v) for v in po.f.comp[:V]], [(2, v) for v in po.g.comp[:V]]))
+        lado_P = lado_del_nombre(P, gP)
         io = IOBuffer()
         tiempos = "0;0.22;0.5;0.8;1"
         for (lado, Z, pZ, i, desfase) in ((1, X, pX, po.iX, 0), (2, Y, pY, po.iY, 5))
@@ -4264,57 +4869,59 @@ begin
             end
             for v in 1:Z.tam[:V]
                 (x0, y0), (x1, y1) = pZ[v], pP[i.comp[:V][v]]
-                anillo = (lado, v) in en_K ? "#c9a227" : "white"
-                print(io, """<circle cx="$(f2(x0))" cy="$(f2(y0))" r="$RV" fill="$(color_de(v + desfase))" stroke="$anillo" stroke-width="3" opacity=".93">""",
-                    anim("cx", f2(x0), f2(x1); dur = dur, tiempos = tiempos), anim("cy", f2(y0), f2(y1); dur = dur, tiempos = tiempos), "</circle>")
+                print(io, nodo_svg(x0, y0; color = color_de(v + desfase), borde = (lado, v) in en_K ? "var(--oro)" : "var(--borde-nodo)", grosor = 3, extra = "opacity=\".93\"",
+                    dentro = anim("cx", f2(x0), f2(x1); dur = dur, tiempos = tiempos) * anim("cy", f2(y0), f2(y1); dur = dur, tiempos = tiempos)))
+                nombre = length(Z.nombres) >= v ? Z.nombres[v] : ""
+                dy = lado_P[i.comp[:V][v]] > 0 ? RV + 17 : -RV - 7
+                isempty(nombre) || print(io, texto_viajero(x0, y0 + dy, x1, y1 + dy, escapar_html(nombre); tam = 14, color = TINTA, estilo = "italic", dur = dur, tiempos = tiempos))
             end
         end
-        print(io, texto_svg(145, 298, "X"; estilo = "italic", color = "#7a7468"), texto_svg(415, 298, "Y"; estilo = "italic", color = "#7a7468"))
-        lienzo_svg(String(take!(io)); ancho = 560, alto = 310, anim = true)
+        for (x, s) in ((145, "X"), (415, "Y"))
+            print(io, """<text x="$x" y="302" text-anchor="middle" font-size="14" font-style="italic" fill="var(--tinta-suave)" font-family="$FUENTE_SVG">$s""", anim("opacity", 1, 0; dur = dur, tiempos = tiempos), "</text>")
+        end
+        print(io, """<text x="280" y="302" text-anchor="middle" font-size="14" font-style="italic" fill="var(--c3)" font-family="$FUENTE_SVG" opacity="0">P: ya están pegadas""", anim("opacity", 0, 1; dur = dur, tiempos = tiempos), "</text>")
+        lienzo_svg(String(take!(io)); ancho = 560, alto = 310, anim = true, quieto = 0.62dur, dice = "Animación: X e Y se pegan por su parte común. Resultado: $(en_palabras(P))")
     end
 
+    "Cómo se muestra un pushout."
     function html_pushout(po)
         P = po.objeto
         resumen = join(["$(P.tam[o]) en $o" for o in P.esquema.objetos], ", ")
+        hay_comun = po.f.dom.tam[first(P.esquema.objetos)] + sum(values(po.f.dom.tam)) > 0
         string("""<div class="instancia"><div class="instancia-titulo">Pushout de <i>X</i> ← <i>K</i> → <i>Y</i> <span class="ok">$resumen</span></div>""",
             es_grafica(P) ? animar_pushout(po) : tabla_datos(P),
-            """<div class="mini-titulo">Los vértices con anillo dorado vienen de la parte común K: por eso se funden.</div></div>""")
+            """<div class="mini-titulo">$(hay_comun ? "Los vértices con anillo dorado vienen de la parte común <i>K</i>: por eso se funden." : "La parte común <i>K</i> está vacía: no se funde nada.")</div></div>""")
     end
 
     # ═════════════ REESCRITURA ANIMADA ═════════════
     function animar_reescritura(rw; dur = 9.0)
         G, H, m = rw.m.cod, rw.H, rw.m
-        pG = encajar(posiciones_de(G), 0, 30, 560, 280)
-        crudoG, crudoH = posiciones_de(G), posiciones_de(H)
-        xs, ys = first.(crudoG), last.(crudoG)
-        bw, bh = max(maximum(xs) - minimum(xs), 1.0), max(maximum(ys) - minimum(ys), 1.0)
-        e = min((560 - 80) / bw, (280 - 80) / bh, 1.0)
-        mx, my = (maximum(xs) + minimum(xs)) / 2, (maximum(ys) + minimum(ys)) / 2
-        trans(p) = (280 + e * (p[1] - mx), 170 + e * (p[2] - my))
-        pH = [trans(p) for p in crudoH]
+        juntos = encajar(vcat(posiciones_de(G), posiciones_de(H)), 0, 30, 560, 280)      # el antes y el después, a la misma escala
+        pG, pH = juntos[1:G.tam[:V]], juntos[G.tam[:V]+1:end]
         gG, gH = geo_de_flechas(G, pG), geo_de_flechas(H, pH)
+        lado_G, lado_H = lado_del_nombre(G, gG), lado_del_nombre(H, gH)
         dirigida = !haskey(G.fun, :inv)
         borr = rw.borrados
         g_a_h(o, y) = (d = findfirst(==(y), rw.conservados[o]); d === nothing ? 0 : rw.de_D[o][d])
         nuevos_V = [h for h in 1:H.tam[:V] if !(h in rw.de_D[:V])]
-        nuevos_A = [h for h in 1:H.tam[:A] if !(h in rw.de_D[:A])]
+        nuevos_A = [h for h in aristas_visibles(H) if !(h in rw.de_D[:A])]
         io = IOBuffer()
         T = "0;0.12;0.3;0.42;0.55;0.67;0.92;1"
+        aparece(; de_inicio) = anim_valores("opacity", de_inicio ? (1, 1, 1, 0, 0, 0, 0, 1) : (0, 0, 0, 0, 0, 1, 1, 0), split(T, ";"); dur = dur)
         for (k, txt) in enumerate(["1. Encontrar la coincidencia", "2. Borrar (complemento del pushout)", "3. Pegar lo nuevo (pushout)"])
             vals = k == 1 ? "1;1;1;0;0;0;0;1" : k == 2 ? "0;0;0;1;0;0;0;0" : "0;0;0;0;1;1;1;0"
             print(io, """<text x="280" y="20" text-anchor="middle" font-size="15" font-style="italic" fill="$TINTA" font-family="$FUENTE_SVG" opacity="0">$txt<animate attributeName="opacity" values="$vals" keyTimes="$T" dur="$(dur)s" repeatCount="indefinite"/></text>""")
         end
         for v in Set(m.comp[:V])
-            x, y = pG[v]
-            print(io, """<circle cx="$(f2(x))" cy="$(f2(y))" r="22" fill="#e9c46a" opacity="0">""",
-                anim_valores("opacity", (0, 0.6, 0.6, 0, 0, 0, 0, 0), split(T, ";"); dur = dur), "</circle>")
+            print(io, nodo_svg(pG[v]...; r = 22, color = "var(--halo)", borde = "none", extra = "opacity=\"0\"",
+                dentro = anim_valores("opacity", (0, 0.6, 0.6, 0, 0, 0, 0, 0), split(T, ";"); dur = dur)))
         end
         for a in aristas_visibles(G)
             col = es_refl(G, a) ? TENUE : TINTA
             if a in borr[:A]
-                op = anim_valores("opacity", (1, 1, 1, 0, 0, 0, 0, 1), split(T, ";"); dur = dur)
-                print(io, "<path d=\"", trazo(gG[a]), "\" fill=\"none\" stroke=\"#b03a2e\" stroke-width=\"2.2\">", op, "</path>")
-                dirigida && print(io, "<path d=\"", punta(gG[a]), "\" fill=\"#b03a2e\">", op, "</path>")
+                op = aparece(de_inicio = true)
+                print(io, "<path d=\"", trazo(gG[a]), "\" fill=\"none\" stroke=\"var(--c1)\" stroke-width=\"2.2\">", op, "</path>")
+                dirigida && print(io, "<path d=\"", punta(gG[a]), "\" fill=\"var(--c1)\">", op, "</path>")
             else
                 h = g_a_h(:A, a)
                 tiempos = "0;0.42;0.55;0.92;1"
@@ -4323,43 +4930,81 @@ begin
             end
         end
         for h in nuevos_A
-            op = anim_valores("opacity", (0, 0, 0, 0, 0, 1, 1, 0), split(T, ";"); dur = dur)
-            print(io, "<path d=\"", trazo(gH[h]), "\" fill=\"none\" stroke=\"#2b6a4a\" stroke-width=\"2.3\" opacity=\"0\">", op, "</path>")
-            dirigida && print(io, "<path d=\"", punta(gH[h]), "\" fill=\"#2b6a4a\" opacity=\"0\">", op, "</path>")
+            op = aparece(de_inicio = false)
+            print(io, "<path d=\"", trazo(gH[h]), "\" fill=\"none\" stroke=\"var(--c3)\" stroke-width=\"2.3\" opacity=\"0\">", op, "</path>")
+            dirigida && print(io, "<path d=\"", punta(gH[h]), "\" fill=\"var(--c3)\" opacity=\"0\">", op, "</path>")
         end
         for v in 1:G.tam[:V]
             x, y = pG[v]
-            if v in borr[:V]
-                print(io, """<circle cx="$(f2(x))" cy="$(f2(y))" r="$RV" fill="#b03a2e" stroke="white" stroke-width="1.6">""",
-                    anim_valores("opacity", (1, 1, 1, 0, 0, 0, 0, 1), split(T, ";"); dur = dur), "</circle>")
+            if v in borr[:V]                                    # lo borrado se desvanece con todo y su rótulo
+                print(io, "<g>", aparece(de_inicio = true), nodo_svg(x, y; color = "var(--c1)"), etiqueta_vertice(G, v, x, y; lado = lado_G[v]), "</g>")
             else
-                print(io, """<circle cx="$(f2(x))" cy="$(f2(y))" r="$RV" fill="$(color_de(v))" stroke="white" stroke-width="1.6"/>""")
-                print(io, etiqueta_vertice(G, v, x, y))
+                print(io, nodo_svg(x, y; color = color_de(v)), etiqueta_vertice(G, v, x, y; lado = lado_G[v]))
             end
         end
         for h in nuevos_V
-            x, y = pH[h]
-            print(io, """<circle cx="$(f2(x))" cy="$(f2(y))" r="$RV" fill="#2b6a4a" stroke="white" stroke-width="1.6" opacity="0">""",
-                anim_valores("opacity", (0, 0, 0, 0, 0, 1, 1, 0), split(T, ";"); dur = dur), "</circle>")
+            print(io, "<g opacity=\"0\">", aparece(de_inicio = false), nodo_svg(pH[h]...; color = "var(--c3)"),
+                texto_svg(pH[h][1], pH[h][2] + 5, "+"; tam = 16, color = "var(--sobre)"), "</g>")
         end
-        lienzo_svg(String(take!(io)); ancho = 560, alto = 320, anim = true)
+        lienzo_svg(String(take!(io)); ancho = 560, alto = 320, anim = true, quieto = 0.8dur, dice = "Animación de la reescritura. Antes: $(en_palabras(G)). Después: $(en_palabras(H))")
     end
 
+    "Cómo se muestra una reescritura."
     function html_reescritura(rw)
         nb = sum(length(v) for v in values(rw.borrados))
         G, H = rw.m.cod, rw.H
+        borrado = nb == 0 ? "No se borró nada" : nb == 1 ? "Se borró 1 elemento" : "Se borraron $nb elementos"
         string("""<div class="instancia"><div class="instancia-titulo">Reescritura de doble pushout <span class="ok">✓ se cumplen las condiciones de pegado</span></div>""",
-            es_grafica(H) ? animar_reescritura(rw) : "<div class=\"lado-a-lado\"><div><div class=\"mini-titulo\">Antes (G)</div>$(tabla_datos(G))</div><div><div class=\"mini-titulo\">Después (H)</div>$(tabla_datos(H))</div></div>",
-            """<div class="mini-titulo">En rojo lo que se borra, en verde lo que se agrega. $(nb == 1 ? "Se borró 1 elemento" : "Se borraron $nb elementos"). Resultado: """ *
+            es_grafica(H) ? animar_reescritura(rw) :
+                "<details class=\"plegable\"><summary>Ver todos los datos, antes y después</summary><div class=\"lado-a-lado\"><div><div class=\"mini-titulo\">Antes (<i>G</i>)</div>$(tabla_datos(G))</div><div><div class=\"mini-titulo\">Después (<i>H</i>)</div>$(tabla_datos(H))</div></div></details>",
+            """<div class="mini-titulo">$(es_grafica(H) ? "En rojo lo que se borra, en verde lo que se agrega. " : "")$borrado. Resultado: """ *
             join(["$(H.tam[o]) en $o" for o in H.esquema.objetos], ", ") * ".</div></div>")
     end
 
+    """
+    Por qué no se puede aplicar la regla, en un dibujo: en rojo lo que se borraría, punteadas las flechas
+    que quedarían colgando y, en morado, los vértices donde la coincidencia junta de más.
+    """
+    function dibujar_falla(f)
+        L, G, m = f.m.dom, f.m.cod, f.m
+        pG = encajar(posiciones_de(G), 0, 6, 520, 190)
+        gG = geo_de_flechas(G, pG)
+        lado = lado_del_nombre(G, gG)
+        dirigida = !haskey(G.fun, :inv)
+        borrV, borrA = f.borrados[:V], f.borrados[:A]
+        se_borra(x) = !(x in f.regla.l.comp[:V])
+        choca(v) = (xs = findall(==(v), m.comp[:V]); length(xs) > 1 && any(se_borra, xs) ? xs : Int[])
+        io = IOBuffer()
+        for v in Set(m.comp[:V])
+            print(io, nodo_svg(pG[v]...; r = 22, color = "var(--halo)", borde = "none", extra = "opacity=\".55\""))
+        end
+        for a in aristas_visibles(G)
+            cuelga = !(a in borrA) && (G.fun[:src][a] in borrV || G.fun[:tgt][a] in borrV)
+            col = a in borrA || cuelga ? "var(--c1)" : TINTA
+            print(io, "<path d=\"", trazo(gG[a]), "\" fill=\"none\" stroke=\"", col, "\" stroke-width=\"2\"", cuelga ? " stroke-dasharray=\"5 4\">" * anim_valores("opacity", (1, 0.25, 1), (0, 0.5, 1); dur = 2.4) : ">", "</path>")
+            dirigida && print(io, "<path d=\"", punta(gG[a]), "\" fill=\"", col, "\"/>")
+        end
+        for v in 1:G.tam[:V]
+            x, y = pG[v]
+            borrado, juntos = v in borrV, choca(v)
+            print(io, borrado ? nodo_svg(x, y; color = "var(--main-bg-color, white)", borde = "var(--c1)", extra = "stroke-dasharray=\"3 2.5\"") : nodo_svg(x, y; color = color_de(v)))
+            nombre = length(G.nombres) >= v ? G.nombres[v] : ""
+            print(io, borrado && isempty(nombre) ? texto_svg(x, y + 4.5, v; tam = 13, color = "var(--c1)") : etiqueta_vertice(G, v, x, y; lado = lado[v]))
+            isempty(juntos) || print(io, nodo_svg(x, y; r = 26, color = "none", borde = "var(--c4)", grosor = 1.8),
+                texto_svg(x, y + (lado[v] > 0 ? 44 : -34), "aquí caen $(join(juntos, " y ")) de L"; tam = 13, estilo = "italic", color = "var(--c4)"))
+        end
+        lienzo_svg(String(take!(io)); ancho = 520, alto = 205, anim = true, dice = "La regla no se puede aplicar: $(en_palabras(G)), con las flechas colgantes punteadas")
+    end
+
+    "Cómo se muestra una regla que no se puede aplicar: el dibujo y las razones."
     function html_falla(f)
-        string("""<div class="falla"><b>La regla no se puede aplicar con esta coincidencia:</b> no existe el complemento del pushout.<ul>""",
+        string("""<div class="falla"><b>La regla no se puede aplicar con esta coincidencia:</b> no existe el complemento del pushout.""",
+            es_grafica(f.m.cod) ? dibujar_falla(f) : "", "<ul>",
             join(["<li>$(en_linea(p))</li>" for p in f.problemas]),
             "</ul><i>No es un caso especial programado a mano: por el Teorema 7.4, el complemento existe exactamente cuando se cumplen las dos condiciones de pegado.</i></div>")
     end
 
+    "Cómo se muestra una comprobación: una fila por ley, con sus casos y sus fallas."
     function html_comprobacion(c)
         filas = join(["<tr><td class=\"$(f[3] == 0 ? "ok" : "mal")\">$(f[3] == 0 ? "✓" : "✗")</td><td>$(en_linea(f[1]))</td><td class=\"num\">$(cuantos(f[2], "caso", "casos"))$(f[3] > 0 ? " · $(cuantos(f[3], "falla", "fallas"))" : "")</td></tr>" for f in c.filas])
         """<div class="comprobacion"><div class="comp-titulo">Comprobación: $(en_linea(c.titulo))</div><table>$filas</table></div>"""
@@ -4372,61 +5017,144 @@ begin
     "Anima una gráfica viva: el color de cada vértice cambia según `historia`."
     function animar_focos(G, historia, color_estado; paso = 0.9, ancho = 520, alto = 260)
         pos = encajar(posiciones_de(G), 0, 0, ancho, alto)
+        r = RV + 4
         n = length(historia)
         dur = paso * n
         tiempos = join([string(round((k - 1) / n; digits = 4)) for k in 1:n], ";")
+        lado = lado_del_nombre(G, geo_de_flechas(G, pos; r = r))
         io = IOBuffer()
-        print(io, svg_grafica(G; pos = pos, color_v = v -> "#3a3a44", color_a = a -> "#55555f"))
+        print(io, svg_grafica(G; pos = pos, r = r, color_a = a -> "var(--tinta-suave)", etiquetas = false))
         for v in 1:G.tam[:V]
             x, y = pos[v]
             colores = join([color_estado(v, h[v]) for h in historia], ";")
-            print(io, """<circle cx="$(f2(x))" cy="$(f2(y))" r="$(RV + 4)" fill="$(color_estado(v, historia[1][v]))" stroke="#1b1b1f" stroke-width="1.2"><animate attributeName="fill" values="$colores" keyTimes="$tiempos" dur="$(dur)s" calcMode="discrete" repeatCount="indefinite"/></circle>""")
-            print(io, etiqueta_vertice(G, v, x, y))
+            print(io, nodo_svg(x, y; r = r, color = color_estado(v, historia[1][v]), borde = TINTA, grosor = 1.2,
+                dentro = """<animate attributeName="fill" values="$colores" keyTimes="$tiempos" dur="$(dur)s" calcMode="discrete" repeatCount="indefinite"/>"""))
+            print(io, etiqueta_vertice(G, v, x, y; lado = lado[v], r = r))
         end
-        HTML(lienzo_svg(String(take!(io)); ancho = ancho, alto = alto, anim = true))
+        for k in 1:n                                            # el paso en que vamos
+            visible = join([j == k ? 1 : 0 for j in 1:n], ";")
+            print(io, """<text x="$(ancho - 12)" y="20" text-anchor="end" font-size="13" font-style="italic" fill="var(--tinta-suave)" font-family="$FUENTE_SVG" opacity="$(k == 1 ? 1 : 0)">paso $(k - 1)<animate attributeName="opacity" values="$visible" keyTimes="$tiempos" dur="$(dur)s" calcMode="discrete" repeatCount="indefinite"/></text>""")
+        end
+        HTML(lienzo_svg(String(take!(io)); ancho = ancho, alto = alto, anim = true, dice = "Animación de $n pasos. $(en_palabras(G))"))
     end
+
+    "Un número para un eje: sin decimales si es entero."
+    numero_eje(v) = isapprox(v, round(v); atol = 1e-9) ? string(round(Int, v)) : string(round(v; digits = 1))
 
     "Gráfica de líneas que se dibuja sola."
-    function grafica_animada(t, series, nombres, colores; dur = 7.0, ylims = nothing, titulo = "", ejey = "")
-        W, H, m = 600, 300, 46
-        lo, hi = ylims === nothing ? (minimum(minimum.(series)), maximum(maximum.(series))) : ylims
+    function grafica_animada(t, series, nombres, colores; dur = 7.0, ylims = nothing, titulo = "", ejex = "tiempo", ejey = "", ancho = 600, alto = 300)
+        W, H, m = ancho, alto, 46
+        lo, hi = ylims === nothing ? (min(0.0, minimum(minimum.(series))), maximum(maximum.(series))) : ylims
         lo, hi = Float64(lo), Float64(hi)
         hi == lo && (hi = lo + 1)
-        X(x) = m + (W - 2m) * (x - first(t)) / (last(t) - first(t))
-        Y(y) = H - m + 10 - (H - 2m) * (y - lo) / (hi - lo)
+        base = H - m + 6
+        X(x) = m + (W - 2m + 10) * (x - first(t)) / (last(t) - first(t))
+        Y(y) = base - (base - 26) * (y - lo) / (hi - lo)
         io = IOBuffer()
-        print(io, """<line x1="$m" y1="$(H - m + 10)" x2="$(W - m + 10)" y2="$(H - m + 10)" stroke="$TINTA" stroke-width=".8"/><line x1="$m" y1="22" x2="$m" y2="$(H - m + 10)" stroke="$TINTA" stroke-width=".8"/>""")
-        lo < 0 < hi && print(io, """<line x1="$m" y1="$(f2(Y(0)))" x2="$(W - m + 10)" y2="$(f2(Y(0)))" stroke="$TENUE" stroke-dasharray="3 3"/>""")
+        print(io, """<line x1="$m" y1="$base" x2="$(W - m + 14)" y2="$base" stroke="$TINTA" stroke-width=".8"/><line x1="$m" y1="20" x2="$m" y2="$base" stroke="$TINTA" stroke-width=".8"/>""")
+        lo < 0 < hi && print(io, """<line x1="$m" y1="$(f2(Y(0)))" x2="$(W - m + 14)" y2="$(f2(Y(0)))" stroke="$TENUE" stroke-dasharray="3 3"/>""")
         for v in (lo, (lo + hi) / 2, hi)
-            print(io, texto_svg(m - 6, Y(v) + 4, round(v; digits = 1); tam = 12, ancla = "end"))
+            print(io, """<line x1="$(m - 3)" y1="$(f2(Y(v)))" x2="$m" y2="$(f2(Y(v)))" stroke="$TINTA" stroke-width=".8"/>""", texto_svg(m - 7, Y(v) + 4, numero_eje(v); tam = 12, ancla = "end"))
         end
-        print(io, texto_svg(W - m + 10, H - m + 30, "tiempo"; tam = 13, ancla = "end", estilo = "italic"))
-        isempty(ejey) || print(io, texto_svg(m + 4, 16, ejey; tam = 13, ancla = "start", estilo = "italic"))
+        for x in (first(t), (first(t) + last(t)) / 2, last(t))
+            print(io, """<line x1="$(f2(X(x)))" y1="$base" x2="$(f2(X(x)))" y2="$(base + 3)" stroke="$TINTA" stroke-width=".8"/>""", texto_svg(X(x), base + 16, numero_eje(x); tam = 12))
+        end
+        print(io, texto_svg(W - m + 14, base + 30, ejex; tam = 13, ancla = "end", estilo = "italic"))
+        isempty(ejey) || print(io, texto_svg(m + 5, 16, ejey; tam = 13, ancla = "start", estilo = "italic"))
+        salto = max(1, length(t) ÷ 300)                         # 300 puntos bastan: la página pesa menos
         for (k, s) in enumerate(series)
-            d = "M " * join(["$(f2(X(t[i]))) $(f2(Y(s[i])))" for i in eachindex(s)], " L ")
-            print(io, """<path d="$d" fill="none" stroke="$(colores[k])" stroke-width="2" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.8;1" dur="$(dur)s" repeatCount="indefinite"/></path>""")
-            print(io, """<line x1="$(W - m - 112)" y1="$(10 + 17k)" x2="$(W - m - 92)" y2="$(10 + 17k)" stroke="$(colores[k])" stroke-width="2.2"/>""",
-                texto_svg(W - m - 86, 14 + 17k, escapar_html(nombres[k]); tam = 13, ancla = "start"))
+            d = "M " * join(["$(f2(X(t[i]))) $(f2(Y(s[i])))" for i in unique(vcat(1:salto:length(s), length(s)))], " L ")
+            print(io, """<path d="$d" fill="none" stroke="$(colores[k])" stroke-width="2" stroke-linejoin="round" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.8;1" dur="$(dur)s" repeatCount="indefinite"/></path>""")
+            xl = W - m - 12 - 7.2maximum(length.(nombres))
+            print(io, """<line x1="$(f2(xl - 26))" y1="$(10 + 17k)" x2="$(f2(xl - 6))" y2="$(10 + 17k)" stroke="$(colores[k])" stroke-width="2.2"/>""",
+                texto_svg(xl, 14 + 17k, escapar_html(nombres[k]); tam = 13, ancla = "start"))
         end
-        isempty(titulo) || print(io, texto_svg(W / 2, H - 2, escapar_html(titulo); tam = 13, estilo = "italic"))
-        HTML(lienzo_svg(String(take!(io)); ancho = W, alto = H, anim = true))
+        isempty(titulo) || print(io, texto_svg(W / 2 - 10, H - 4, escapar_html(titulo); tam = 13, estilo = "italic"))
+        finales = join(["$(nombres[k]) termina en $(round(s[end]; digits = 1))" for (k, s) in enumerate(series)], "; ")
+        HTML(lienzo_svg(String(take!(io)); ancho = W, alto = H, anim = true, quieto = 0.85dur, dice = "Gráfica en el tiempo. $titulo. $finales"))
     end
 
-    "Retrato de fase: la trayectoria (x(t), y(t)) se dibuja sola y un punto la recorre."
-    function retrato_fase(xs, ys; dur = 7.0, nombres = ("x", "y"), color = "#5d3a8c")
-        W, H, m = 360, 300, 40
-        x0, x1 = 0.0, maximum(xs) * 1.08
-        y0, y1 = 0.0, maximum(ys) * 1.08
-        X(x) = m + (W - 2m) * (x - x0) / (x1 - x0)
-        Y(y) = H - m - (H - 2m) * (y - y0) / (y1 - y0)
+    """
+    Retrato de fase: la trayectoria (x(t), y(t)) se dibuja sola y un punto la recorre. Con `campo` se ven
+    las flechitas del campo vectorial y con `equilibrio` el punto donde todo se detiene.
+    """
+    function retrato_fase(xs, ys; dur = 7.0, nombres = ("x", "y"), color = "var(--c4)", campo = nothing, equilibrio = nothing, limites = nothing, ancho = 380, alto = 300)
+        W, H, m = ancho, alto, 40
+        x0, y0 = 0.0, 0.0
+        x1, y1 = limites === nothing ? (maximum(xs) * 1.08, maximum(ys) * 1.08) : Float64.(limites)
+        X(x) = m + (W - m - 14) * (x - x0) / (x1 - x0)
+        Y(y) = H - m - (H - m - 14) * (y - y0) / (y1 - y0)
         id = "fase" * string(rand(UInt32); base = 16)
-        d = "M " * join(["$(f2(X(xs[i]))) $(f2(Y(ys[i])))" for i in eachindex(xs)], " L ")
-        svg = """<line x1="$m" y1="$(H - m)" x2="$(W - 14)" y2="$(H - m)" stroke="$TINTA" stroke-width=".8"/><line x1="$m" y1="14" x2="$m" y2="$(H - m)" stroke="$TINTA" stroke-width=".8"/>""" *
-            texto_svg(W - 14, H - m + 20, nombres[1]; tam = 13, ancla = "end", estilo = "italic") *
-            texto_svg(m + 6, 22, nombres[2]; tam = 13, ancla = "start", estilo = "italic") *
-            """<path id="$id" d="$d" fill="none" stroke="$color" stroke-width="1.9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="1"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.8;1" dur="$(dur)s" repeatCount="indefinite"/></path>
-            <circle r="6" fill="$color" stroke="white" stroke-width="1.6"><animateMotion dur="$(dur)s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"><mpath href="#$id"/></animateMotion></circle>"""
-        HTML(lienzo_svg(svg; ancho = W, alto = H, anim = true))
+        salto = max(1, length(xs) ÷ 400)
+        d = "M " * join(["$(f2(X(xs[i]))) $(f2(Y(ys[i])))" for i in unique(vcat(1:salto:length(xs), length(xs)))], " L ")
+        io = IOBuffer()
+        if campo !== nothing
+            for i in 1:9, j in 1:7
+                x, y = x0 + (x1 - x0) * (i - 0.5) / 9, y0 + (y1 - y0) * (j - 0.5) / 7
+                dx, dy = campo(x, y)
+                ux, uy = unitario((X(dx) - X(0.0)), (Y(dy) - Y(0.0)))
+                g = geo_flecha((X(x) - 8ux, Y(y) - 8uy), (X(x) + 8ux, Y(y) + 8uy), 0.0; r = 0.0)
+                print(io, "<path d=\"", trazo(g), "\" stroke=\"$TENUE\" stroke-width=\"1.1\" fill=\"none\"/><path d=\"", punta(g; largo = 5, ancho = 2.3), "\" fill=\"$TENUE\"/>")
+            end
+        end
+        print(io, """<line x1="$m" y1="$(H - m)" x2="$(W - 10)" y2="$(H - m)" stroke="$TINTA" stroke-width=".8"/><line x1="$m" y1="12" x2="$m" y2="$(H - m)" stroke="$TINTA" stroke-width=".8"/>""")
+        for v in (x1 / 2, x1)
+            print(io, texto_svg(X(v), H - m + 15, round(Int, v); tam = 12))
+        end
+        for v in (y1 / 2, y1)
+            print(io, texto_svg(m - 6, Y(v) + 4, round(Int, v); tam = 12, ancla = "end"))
+        end
+        print(io, texto_svg(W - 12, H - m + 31, nombres[1]; tam = 13, ancla = "end", estilo = "italic"), texto_svg(m + 6, 20, nombres[2]; tam = 13, ancla = "start", estilo = "italic"),
+            """<path id="$id" d="$d" fill="none" stroke="$color" stroke-width="1.9" pathLength="1" stroke-dasharray="1" stroke-dashoffset="0"><animate attributeName="stroke-dashoffset" values="1;0;0" keyTimes="0;0.8;1" dur="$(dur)s" repeatCount="indefinite"/></path>
+            <circle r="6" fill="$color" stroke="var(--borde-nodo)" stroke-width="1.6"><animateMotion dur="$(dur)s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.8;1" calcMode="linear"><mpath href="#$id"/></animateMotion></circle>""")
+        if equilibrio !== nothing
+            ex, ey = X(equilibrio[1]), Y(equilibrio[2])
+            print(io, nodo_svg(ex, ey; r = 4.5, color = "var(--c1)"), texto_svg(ex + 9, ey + 4, "equilibrio ($(numero_eje(equilibrio[1])), $(numero_eje(equilibrio[2])))"; tam = 12.5, ancla = "start", estilo = "italic", color = "var(--c1)"))
+        end
+        HTML(lienzo_svg(String(take!(io)); ancho = W, alto = H, anim = true, quieto = 0.6dur, dice = "Retrato de fase de $(nombres[1]) y $(nombres[2])"))
+    end
+
+    """
+        mapa_de_destinos(es_feliz, xs, ys; ejex, ejey, marca, linea, frontera)
+
+    Un cuadrito por cada pareja (x, y), pintado según cómo termina la simulación que empieza ahí.
+    `marca` rodea una pareja, `linea` señala una columna y `frontera(y)` dibuja una curva encima.
+    """
+    function mapa_de_destinos(es_feliz, xs, ys; ejex = "x", ejey = "y", rayas_x = xs[1:end÷4:end], rayas_y = ys[1:end÷4:end], marca = nothing, linea = nothing, frontera = nothing)
+        W, H, m = 560, 320, 52
+        nx, ny = length(xs), length(ys)
+        cw, ch = (W - m - 16) / nx, (H - m - 20) / ny
+        X(i) = m + cw * (i - 1)
+        Y(j) = H - m - ch * j
+        io = IOBuffer()
+        for (i, x) in enumerate(xs), (j, y) in enumerate(ys)
+            feliz = es_feliz(x, y)
+            print(io, """<rect x="$(f2(X(i)))" y="$(f2(Y(j)))" width="$(f2(cw + 0.3))" height="$(f2(ch + 0.3))" fill="$(feliz ? "var(--c5)" : "var(--c2)")" fill-opacity="$(feliz ? 0.75 : 0.6)"/>""")
+        end
+        en_x(x) = m + cw * ((x - first(xs)) / step(xs) + 0.5)
+        en_y(y) = H - m - ch * ((y - first(ys)) / step(ys) + 0.5)
+        for x in rayas_x
+            print(io, texto_svg(en_x(x), H - m + 16, numero_eje(x); tam = 12))
+        end
+        for y in rayas_y
+            print(io, texto_svg(m - 7, en_y(y) + 4, numero_eje(y); tam = 12, ancla = "end"))
+        end
+        print(io, texto_svg(W - 16, H - m + 34, ejex; tam = 13, ancla = "end", estilo = "italic"), texto_svg(m, 14, ejey; tam = 13, ancla = "start", estilo = "italic"),
+            """<rect x="$(W - 262)" y="4" width="12" height="12" fill="var(--c5)" fill-opacity=".75"/>""", texto_svg(W - 246, 14, "terminan felices"; tam = 13, ancla = "start"),
+            """<rect x="$(W - 134)" y="4" width="12" height="12" fill="var(--c2)" fill-opacity=".6"/>""", texto_svg(W - 118, 14, "de mal humor"; tam = 13, ancla = "start"))
+        if linea !== nothing
+            i = argmin(abs.(xs .- linea))
+            print(io, """<rect x="$(f2(X(i)))" y="$(f2(Y(ny)))" width="$(f2(cw))" height="$(f2(ch * ny))" fill="none" stroke="$TINTA" stroke-width="1.4" stroke-dasharray="4 3"/>""")
+        end
+        if frontera !== nothing
+            puntos = [(en_x(frontera(y)), en_y(y)) for y in range(first(ys), last(ys); length = 80) if first(xs) <= frontera(y) <= last(xs)]
+            print(io, "<path d=\"M ", join(["$(f2(x)) $(f2(y))" for (x, y) in puntos], " L "), "\" fill=\"none\" stroke=\"$TINTA\" stroke-width=\"2.2\"/>")
+        end
+        if marca !== nothing
+            i, j = argmin(abs.(xs .- marca[1])), argmin(abs.(ys .- marca[2]))
+            print(io, nodo_svg(X(i) + cw / 2, Y(j) + ch / 2; r = 6, color = "none", borde = TINTA, grosor = 2.4))
+        end
+        HTML(lienzo_svg(String(take!(io)); ancho = W, alto = H, dice = "Mapa: para cada $ejex y cada $ejey, cómo terminan"))
     end
 
     "Dibuja un diagrama de cableado no dirigido: cajas abajo, uniones arriba, cables entre ellos."
@@ -4439,34 +5167,35 @@ begin
         uy = 105.0
         io = IOBuffer()
         print(io, """<rect x="18" y="34" width="$(W - 36)" height="$(H - 52)" rx="6" fill="none" stroke="$TINTA" stroke-width="1.1" stroke-dasharray="6 4"/>""")
-        isempty(titulo) || print(io, texto_svg(30, 24, escapar_html(titulo); tam = 15, ancla = "start", estilo = "italic"))
-        bw = min(140.0, (W - 60) / nb - 14)
+        isempty(titulo) || print(io, texto_svg(22, 22, escapar_html(titulo); tam = 15, ancla = "start", estilo = "italic"))
+        bw = min(140.0, (W - 60) / nb - 10)
         for (b, cables) in enumerate(d.cajas)
             cx = 30 + (W - 60) * (b - 0.5) / nb
             bx, by = cx - bw / 2, 190.0
             for (k, u) in enumerate(cables)
                 px = bx + bw * k / (length(cables) + 1)
-                print(io, """<path d="M $(f2(px)) $(f2(by)) C $(f2(px)) $(f2(by - 45)), $(f2(ux[u])) $(f2(uy + 45)), $(f2(ux[u])) $(f2(uy))" fill="none" stroke="$(col[u])" stroke-width="1.8"/>""")
-                print(io, """<circle cx="$(f2(px))" cy="$(f2(by))" r="3.5" fill="$(col[u])"/>""")
+                print(io, """<path d="M $(f2(px)) $(f2(by)) C $(f2(px)) $(f2(by - 45)), $(f2(ux[u])) $(f2(uy + 45)), $(f2(ux[u])) $(f2(uy))" fill="none" stroke="$(col[u])" stroke-width="1.8"/>""",
+                    nodo_svg(px, by; r = 3.5, color = col[u], borde = "none"))
             end
-            print(io, """<rect x="$(f2(bx))" y="$(f2(by))" width="$(f2(bw))" height="52" rx="3" fill="#fbf8f1" stroke="$TINTA" stroke-width="1.2"/>""",
-                texto_svg(cx, by + 31, escapar_html(nombres_cajas[b]); tam = 14, estilo = "italic"))
+            print(io, """<rect x="$(f2(bx))" y="$(f2(by))" width="$(f2(bw))" height="52" rx="3" fill="var(--pieza-2)" stroke="$TINTA" stroke-width="1.2"/>""")
+            renglones = split(nombres_cajas[b], "\n")
+            for (j, s) in enumerate(renglones)
+                print(io, texto_svg(cx, by + 31 + 16 * (j - (length(renglones) + 1) / 2), escapar_html(s); tam = 14, estilo = "italic"))
+            end
         end
         for u in d.exterior
-            print(io, """<line x1="$(f2(ux[u]))" y1="$(f2(uy))" x2="$(f2(ux[u]))" y2="34" stroke="$(col[u])" stroke-width="1.8"/><circle cx="$(f2(ux[u]))" cy="34" r="4" fill="$(col[u])"/>""")
+            print(io, """<line x1="$(f2(ux[u]))" y1="$(f2(uy))" x2="$(f2(ux[u]))" y2="34" stroke="$(col[u])" stroke-width="1.8"/>""", nodo_svg(ux[u], 34; r = 4, color = col[u], borde = "none"))
         end
         for u in uniones
-            print(io, """<circle cx="$(f2(ux[u]))" cy="$uy" r="8" fill="$(col[u])" stroke="white" stroke-width="1.6"/>""",
-                texto_svg(ux[u] + 12, uy - 10, u; tam = 14, ancla = "start", estilo = "italic", color = col[u]))
+            print(io, nodo_svg(ux[u], uy; r = 8, color = col[u]), texto_svg(ux[u] + 12, uy - 10, u; tam = 14, ancla = "start", estilo = "italic", color = col[u]))
         end
-        HTML(lienzo_svg(String(take!(io)); ancho = W, alto = H))
+        HTML(lienzo_svg(String(take!(io)); ancho = W, alto = H, dice = "Diagrama de cableado: " * join(["la caja «$(replace(nombres_cajas[b], "\n" => " "))» usa $(join(cables, " y "))" for (b, cables) in enumerate(d.cajas)], "; ")))
     end
 
-    function html_sistema(s)
-        string("""<div class="instancia"><div class="instancia-titulo">Sistema abierto <span class="ok">$(cuantos(length(s.estados), "estado", "estados")) · $(cuantos(length(s.puertos), "puerto", "puertos"))</span></div><div class="tx">Estados: """,
-            join(["<i>$e</i>" for e in s.estados], ", "), ". Puertos expuestos: ",
-            join(["<i>$(s.estados[p])</i>" for p in s.puertos], ", "), ".</div></div>")
-    end
+    "Cómo se muestra un sistema abierto."
+    html_sistema(s) = string("""<div class="instancia"><div class="instancia-titulo">Sistema abierto <span class="ok">$(cuantos(length(s.estados), "estado", "estados")) · $(cuantos(length(s.puertos), "puerto", "puertos"))</span></div><div class="tx">Estados: """,
+        join(["<i>$e</i>" for e in s.estados], ", "), ". Puertos expuestos: ",
+        join(["<i>$(s.estados[p])</i>" for p in s.puertos], ", "), ".</div></div>")
 end;
 
 # ╔═╡ 31c0e510-db94-5198-89ab-2e4ec22acb50
@@ -4475,69 +5204,70 @@ begin
     function dibujar_rota(X, k)
         pos = encajar(posiciones_de(X), 0, 0, 520, 200)
         geos = geo_de_flechas(X, pos)
+        lado = lado_del_nombre(X, geos)
+        rota(a) = X.fun[:src][a] == k || X.fun[:tgt][a] == k
         io = IOBuffer()
         for a in 1:X.tam[:A]
             g = geos[a]
-            rota = X.fun[:src][a] == k || X.fun[:tgt][a] == k
-            col = rota ? "#b03a2e" : color_de(a)
-            print(io, "<path d=\"", trazo(g), "\" fill=\"none\" stroke=\"", col, "\" stroke-width=\"1.9\"", rota ? " stroke-dasharray=\"5 3\"" : "", ">")
-            rota && print(io, anim_valores("opacity", (1, 0.25, 1), (0, 0.5, 1); dur = 2.4))
+            col = rota(a) ? "var(--c1)" : color_de(a)
+            print(io, "<path d=\"", trazo(g), "\" fill=\"none\" stroke=\"", col, "\" stroke-width=\"1.9\"", rota(a) ? " stroke-dasharray=\"5 3\"" : "", ">")
+            rota(a) && print(io, anim_valores("opacity", (1, 0.25, 1), (0, 0.5, 1); dur = 2.4))
             print(io, "</path><path d=\"", punta(g), "\" fill=\"", col, "\"/>")
         end
         for v in 1:X.tam[:V]
             x, y = pos[v]
             if v == k
-                print(io, """<circle cx="$(f2(x))" cy="$(f2(y))" r="$RV" fill="none" stroke="#b03a2e" stroke-width="1.4" stroke-dasharray="3 2.5"/>""",
-                    texto_svg(x, y + 6, "?"; tam = 18, color = "#b03a2e"))
+                print(io, nodo_svg(x, y; color = "none", borde = "var(--c1)", grosor = 1.4, extra = "stroke-dasharray=\"3 2.5\""), texto_svg(x, y + 6, "?"; tam = 18, color = "var(--c1)"))
             else
-                print(io, """<circle cx="$(f2(x))" cy="$(f2(y))" r="$RV" fill="$(color_de(v))" stroke="white" stroke-width="1.6"/>""", etiqueta_vertice(X, v, x, y))
+                print(io, nodo_svg(x, y; color = color_de(v)), etiqueta_vertice(X, v, x, y; lado = lado[v]))
             end
         end
-        rotas = count(a -> X.fun[:src][a] == k || X.fun[:tgt][a] == k, 1:X.tam[:A])
-        juntar(HTML(lienzo_svg(String(take!(io)); alto = 200, anim = true)),
+        rotas = count(rota, 1:X.tam[:A])
+        juntar(HTML(lienzo_svg(String(take!(io)); alto = 200, anim = true, dice = "La gráfica sin el vértice $(X.nombres[k]): $rotas flechas quedan colgando")),
             HTML("<div class=\"mini-titulo\">Se borró <i>$(X.nombres[k])</i>: $(cuantos(rotas, "flecha quedó", "flechas quedaron")) sin origen o sin destino.</div>"))
     end
 
-    ESCALERA_HTML = HTML("""<svg class="anim" viewBox="0 0 560 230" width="560" height="230" role="img" aria-label="Escalera de la abstracción">""" * join(["""
-        <rect x="$(18 + 135(k-1))" y="$(170 - 42(k-1))" width="120" height="$(42 + 42(k-1))" fill="#f4efe4" stroke="#1b1b1f" stroke-width="1.1"/>
-        <text x="$(78 + 135(k-1))" y="$(196 - 42(k-1))" text-anchor="middle" font-size="22" font-weight="bold" fill="#1b1b1f" font-family="$FUENTE_SVG">$k</text>
-        <text x="$(78 + 135(k-1))" y="$(220 - 42(k-1))" text-anchor="middle" font-size="15" font-style="italic" fill="#1b1b1f" font-family="$FUENTE_SVG">$t</text>"""
+    ESCALERA_HTML = HTML(lienzo_svg(join(["""
+        <rect x="$(18 + 135(k-1))" y="$(168 - 42(k-1))" width="120" height="$(56 + 42(k-1))" fill="var(--pieza)" stroke="$TINTA" stroke-width="1.1"/>""" *
+        texto_svg(78 + 135(k - 1), 194 - 42(k - 1), k; tam = 22, peso = "bold") * texto_svg(78 + 135(k - 1), 214 - 42(k - 1), t; tam = 15, estilo = "italic")
         for (k, t) in enumerate(["dibujos", "datos", "planos", "universos"])]) * """
-        <circle r="8" fill="#b03a2e" stroke="white" stroke-width="1.5">
+        <circle r="8" fill="var(--c1)" stroke="var(--borde-nodo)" stroke-width="1.5">
           <animateMotion dur="8s" repeatCount="indefinite" calcMode="linear" keyTimes="0;0.2;0.25;0.45;0.5;0.7;0.75;0.95;1"
-            values="78,160; 78,160; 213,118; 213,118; 348,76; 348,76; 483,34; 483,34; 78,160"/>
-        </circle></svg>""")
+            values="78,158; 78,158; 213,116; 213,116; 348,74; 348,74; 483,32; 483,32; 78,158"/>
+        </circle>"""; ancho = 560, alto = 232, anim = true, dice = "Escalera de la abstracción: 1 dibujos, 2 datos, 3 planos, 4 universos"))
 end;
 
 # ╔═╡ ae375977-c55b-5c20-a069-2d661cd446fa
 begin
+    "La cajita que representa a una flecha: su número y una flechita de su color."
+    cajita_flecha(x, y, a) = """<rect x="$x" y="$(f2(y - 12))" width="56" height="24" rx="3" fill="var(--pieza-2)" stroke="$TINTA" stroke-width=".9"/>""" *
+        """<path d="M $(x + 26) $(f2(y + 6)) L $(x + 46) $(f2(y - 5))" stroke="$(color_de(a))" stroke-width="2"/><path d="M $(x + 50) $(f2(y - 7)) L $(x + 41) $(f2(y - 6.5)) L $(x + 45.5) $(f2(y + 0.5)) Z" fill="$(color_de(a))"/>""" *
+        texto_svg(x + 14, y + 5, a; tam = 14)
+
     "Los dos mapas de una gráfica, como en el libro: flechas a la izquierda, vértices a la derecha."
     function mapas_origen_destino(X; dur = 5.0)
         m, n = X.tam[:A], X.tam[:V]
-        alto = 40 + 34max(m, n)
+        alto = 48 + 34max(m, n)
         io = IOBuffer()
         for (k, (nombre, f)) in enumerate((("origen", :src), ("destino", :tgt)))
             x0 = 20 + 270(k - 1)
-            print(io, texto_svg(x0 + 115, 22, "mapa de $nombre"; tam = 15, estilo = "italic"))
-            ya(a) = 40 + 34(a - 1) + 17(max(m, n) - m)
-            yv(v) = 40 + 34(v - 1) + 17(max(m, n) - n)
+            print(io, texto_svg(x0 + 115, 18, "mapa de $nombre"; tam = 15, estilo = "italic"))
+            ya(a) = 48 + 34(a - 1) + 17(max(m, n) - m)
+            yv(v) = 48 + 34(v - 1) + 17(max(m, n) - n)
             for a in 1:m
                 y1, y2 = ya(a), yv(X.fun[f][a])
-                print(io, """<path d="M $(x0 + 62) $(f2(y1)) C $(x0 + 120) $(f2(y1)), $(x0 + 130) $(f2(y2)), $(x0 + 186) $(f2(y2))" fill="none" stroke="$(color_de(a))" stroke-width="1.6" stroke-dasharray="4 3" pathLength="1">""",
+                print(io, """<path d="M $(x0 + 62) $(f2(y1)) C $(x0 + 120) $(f2(y1)), $(x0 + 130) $(f2(y2)), $(x0 + 186) $(f2(y2))" fill="none" stroke="$(color_de(a))" stroke-width="1.6" stroke-dasharray="1 0" pathLength="1">""",
                     """<animate attributeName="stroke-dasharray" values="0 1;1 0;1 0" keyTimes="0;0.5;1" dur="$(dur)s" repeatCount="indefinite"/></path>""")
             end
             for a in 1:m
-                y = ya(a)
-                print(io, """<rect x="$(x0 + 6)" y="$(f2(y - 12))" width="56" height="24" rx="3" fill="#fbf8f1" stroke="#1b1b1f" stroke-width=".9"/>""",
-                    """<path d="M $(x0 + 32) $(f2(y + 6)) L $(x0 + 54) $(f2(y - 6))" stroke="$(color_de(a))" stroke-width="2"/><path d="M $(x0 + 56) $(f2(y - 7)) L $(x0 + 48) $(f2(y - 6)) L $(x0 + 53) $(f2(y))Z" fill="$(color_de(a))"/>""",
-                    texto_svg(x0 + 20, y + 5, a; tam = 14))
+                print(io, cajita_flecha(x0 + 6, ya(a), a))
             end
             for v in 1:n
-                y = yv(v)
-                print(io, """<circle cx="$(x0 + 200)" cy="$(f2(y))" r="12" fill="$(color_de(v))" stroke="white" stroke-width="1.4"/>""", texto_svg(x0 + 200, y + 4.5, v; tam = 13, color = "white"))
+                print(io, nodo_svg(x0 + 200, yv(v); r = 12, color = color_de(v), grosor = 1.4), texto_svg(x0 + 200, yv(v) + 4.5, v; tam = 13, color = "var(--sobre)"))
             end
         end
-        HTML(lienzo_svg(String(take!(io)); ancho = 560, alto = alto, anim = true))
+        HTML(lienzo_svg(String(take!(io)); ancho = 560, alto = alto, anim = true, quieto = 0.7dur,
+            dice = "Mapa de origen: " * join(["$a va a $(X.fun[:src][a])" for a in 1:m], ", ") * ". Mapa de destino: " * join(["$a va a $(X.fun[:tgt][a])" for a in 1:m], ", ")))
     end
 
     "Datos «vértices primero»: vértices a la izquierda, flechas a la derecha; en rojo las flechas con 0 o con 2+ orígenes."
@@ -4545,24 +5275,25 @@ begin
         n = length(origen_de)
         alto = 50 + 34max(n, n_flechas)
         cuenta = [count(l -> a in l, origen_de) for a in 1:n_flechas]
+        dice(c) = c == 0 ? "0 orígenes: colgante" : c == 1 ? "1 origen ✓" : "$c orígenes: ¡mutante!"
         io = IOBuffer()
-        print(io, texto_svg(150, 22, "«¿de qué flechas eres origen?»"; tam = 15, estilo = "italic"))
+        print(io, texto_svg(150, 18, "«¿de qué flechas eres origen?»"; tam = 15, estilo = "italic"))
         yv(v) = 46 + 34(v - 1) + 17(max(n, n_flechas) - n)
         ya(a) = 46 + 34(a - 1) + 17(max(n, n_flechas) - n_flechas)
         for (v, lista) in enumerate(origen_de), a in lista
             print(io, """<path d="M 92 $(f2(yv(v))) C 150 $(f2(yv(v))), 170 $(f2(ya(a))), 228 $(f2(ya(a)))" fill="none" stroke="$(color_de(v))" stroke-width="1.6" stroke-dasharray="4 3"/>""")
         end
         for v in 1:n
-            print(io, """<circle cx="80" cy="$(f2(yv(v)))" r="12" fill="$(color_de(v))" stroke="white" stroke-width="1.4"/>""", texto_svg(80, yv(v) + 4.5, v; tam = 13, color = "white"))
+            print(io, nodo_svg(80, yv(v); r = 12, color = color_de(v), grosor = 1.4), texto_svg(80, yv(v) + 4.5, v; tam = 13, color = "var(--sobre)"))
         end
         for a in 1:n_flechas
             mal = cuenta[a] != 1
-            col = mal ? "#b03a2e" : TINTA
-            print(io, """<rect x="230" y="$(f2(ya(a) - 12))" width="56" height="24" rx="3" fill="$(mal ? "#f6dedc" : "#fbf8f1")" stroke="$col" stroke-width="$(mal ? 1.6 : 0.9)"/>""",
-                texto_svg(246, ya(a) + 5, a; tam = 14, color = col),
-                texto_svg(300, ya(a) + 5, cuenta[a] == 0 ? "0 orígenes: colgante" : cuenta[a] == 1 ? "1 origen ✓" : "$(cuenta[a]) orígenes: ¡mutante!"; tam = 13, ancla = "start", estilo = "italic", color = col))
+            col = mal ? "var(--c1)" : TINTA
+            print(io, """<rect x="230" y="$(f2(ya(a) - 12))" width="56" height="24" rx="3" fill="$(mal ? "var(--rojo-claro)" : "var(--pieza-2)")" stroke="$col" stroke-width="$(mal ? 1.6 : 0.9)"/>""",
+                texto_svg(258, ya(a) + 5, a; tam = 14, color = col),
+                texto_svg(300, ya(a) + 5, dice(cuenta[a]); tam = 13, ancla = "start", estilo = "italic", color = col))
         end
-        HTML(lienzo_svg(String(take!(io)); ancho = 520, alto = alto))
+        HTML(lienzo_svg(String(take!(io)); ancho = 520, alto = alto, dice = join(["flecha $a: $(dice(cuenta[a]))" for a in 1:n_flechas], "; ")))
     end
 end;
 
@@ -4586,19 +5317,19 @@ begin
         end
         caja = anim_valores("opacity", (1, 1, 0, 0, 1), split(T, ";"); dur = dur)
         for a in 1:m
-            print(io, """<g>$caja<rect x="62" y="$(f2(yd(a) - 12))" width="48" height="24" rx="3" fill="#fbf8f1" stroke="$TINTA" stroke-width=".9"/>""", texto_svg(86, yd(a) + 5, a; tam = 14), "</g>")
+            print(io, """<g>$caja<rect x="62" y="$(f2(yd(a) - 12))" width="48" height="24" rx="3" fill="var(--pieza-2)" stroke="$TINTA" stroke-width=".9"/>""", texto_svg(86, yd(a) + 5, a; tam = 14), "</g>")
         end
         for v in 1:n
-            print(io, """<g>$caja<circle cx="422" cy="$(f2(yc(v)))" r="12" fill="$(color_de(v))" stroke="white" stroke-width="1.4"/>""", texto_svg(422, yc(v) + 4.5, v; tam = 13, color = "white"), "</g>")
+            print(io, "<g>", caja, nodo_svg(422, yc(v); r = 12, color = color_de(v), grosor = 1.4), texto_svg(422, yc(v) + 4.5, v; tam = 13, color = "var(--sobre)"), "</g>")
         end
         gorda = anim_valores("opacity", (0, 0, 1, 1, 0), split(T, ";"); dur = dur)
         print(io, """<g opacity="0">$gorda
-            <path d="M 120 $(f2(ym)) L 382 $(f2(ym))" stroke="#1d4f91" stroke-opacity=".2" stroke-width="16" stroke-linecap="round"/>
-            <path d="M 120 $(f2(ym)) L 382 $(f2(ym))" stroke="#1d4f91" stroke-width="2"/><path d="M 398 $(f2(ym)) L 380 $(f2(ym - 8)) L 385 $(f2(ym)) L 380 $(f2(ym + 8)) Z" fill="#1d4f91"/>
-            <circle cx="80" cy="$(f2(ym))" r="30" fill="#f4efe4" stroke="$TINTA" stroke-width="1.3"/>""", texto_svg(80, ym + 6, dom; tam = 18, estilo = "italic"),
-            """<circle cx="430" cy="$(f2(ym))" r="30" fill="#f4efe4" stroke="$TINTA" stroke-width="1.3"/>""", texto_svg(430, ym + 6, cod; tam = 18, estilo = "italic"),
-            texto_svg(255, ym - 16, f; tam = 17, estilo = "italic", color = "#1d4f91"), "</g>")
-        HTML(lienzo_svg(String(take!(io)); ancho = 520, alto = H, anim = true))
+            <path d="M 120 $(f2(ym)) L 382 $(f2(ym))" stroke="var(--c2)" stroke-opacity=".2" stroke-width="16" stroke-linecap="round"/>
+            <path d="M 120 $(f2(ym)) L 382 $(f2(ym))" stroke="var(--c2)" stroke-width="2"/><path d="M 398 $(f2(ym)) L 380 $(f2(ym - 8)) L 385 $(f2(ym)) L 380 $(f2(ym + 8)) Z" fill="var(--c2)"/>""",
+            nodo_svg(80, ym; r = 30, color = "var(--pieza)", borde = TINTA, grosor = 1.3), texto_svg(80, ym + 6, dom; tam = 18, estilo = "italic"),
+            nodo_svg(430, ym; r = 30, color = "var(--pieza)", borde = TINTA, grosor = 1.3), texto_svg(430, ym + 6, cod; tam = 18, estilo = "italic"),
+            texto_svg(255, ym - 16, f; tam = 17, estilo = "italic", color = "var(--c2)"), "</g>")
+        HTML(lienzo_svg(String(take!(io)); ancho = 520, alto = H, anim = true, dice = "Animación: las conexiones del mapa $f se envuelven en una sola flecha de $dom a $cod"))
     end
 
     "Tres columnas V → A → V: cada vértice sigue `refl` hasta su lazo y `src` de regreso."
@@ -4609,39 +5340,39 @@ begin
         yv(v) = 40 + 36(v - 1) + 18(max(n, m) - n)
         ya(a) = 40 + 36(a - 1) + 18(max(n, m) - m)
         io = IOBuffer()
-        print(io, texto_svg(70, 20, "V"; tam = 17, estilo = "italic"), texto_svg(260, 20, "A"; tam = 17, estilo = "italic"), texto_svg(450, 20, "V"; tam = 17, estilo = "italic"),
-                  texto_svg(165, 20, "refl"; tam = 15, estilo = "italic", color = "#5d3a8c"), texto_svg(355, 20, "src"; tam = 15, estilo = "italic", color = "#1d4f91"))
+        for (x, s, tam, col) in ((70, "V", 17, TINTA), (260, "A", 17, TINTA), (450, "V", 17, TINTA), (165, "refl", 15, "var(--c4)"), (355, "src", 15, "var(--c2)"))
+            print(io, texto_svg(x, 18, s; tam = tam, estilo = "italic", color = col))
+        end
         for v in 1:n
-            print(io, """<path d="M 82 $(yv(v)) C 150 $(yv(v)), 180 $(ya(X.fun[:refl][v])), 236 $(ya(X.fun[:refl][v]))" fill="none" stroke="#5d3a8c" stroke-width="1.3" stroke-dasharray="4 3"/>""")
+            print(io, """<path d="M 82 $(yv(v)) C 150 $(yv(v)), 180 $(ya(X.fun[:refl][v])), 236 $(ya(X.fun[:refl][v]))" fill="none" stroke="var(--c4)" stroke-width="1.3" stroke-dasharray="4 3"/>""")
         end
         for a in 1:m
-            print(io, """<path d="M 284 $(ya(a)) C 350 $(ya(a)), 380 $(yv(X.fun[:src][a])), 438 $(yv(X.fun[:src][a]))" fill="none" stroke="#1d4f91" stroke-width="1.3" stroke-dasharray="4 3"/>""")
+            print(io, """<path d="M 284 $(ya(a)) C 350 $(ya(a)), 380 $(yv(X.fun[:src][a])), 438 $(yv(X.fun[:src][a]))" fill="none" stroke="var(--c2)" stroke-width="1.3" stroke-dasharray="4 3"/>""")
         end
-        for (x, k) in ((70, 1), (450, 2)), v in 1:n
-            print(io, """<circle cx="$x" cy="$(yv(v))" r="12" fill="$(color_de(v))" stroke="white" stroke-width="1.4"/>""", texto_svg(x, yv(v) + 4.5, v; tam = 13, color = "white"))
+        for x in (70, 450), v in 1:n
+            print(io, nodo_svg(x, yv(v); r = 12, color = color_de(v), grosor = 1.4), texto_svg(x, yv(v) + 4.5, v; tam = 13, color = "var(--sobre)"))
         end
         for a in 1:m
-            lazo = a in X.fun[:refl]
-            print(io, """<rect x="236" y="$(ya(a) - 12)" width="48" height="24" rx="3" fill="$(lazo ? "#efe7f7" : "#fbf8f1")" stroke="$TINTA" stroke-width=".9"/>""", texto_svg(260, ya(a) + 5, a; tam = 14))
+            print(io, """<rect x="236" y="$(ya(a) - 12)" width="48" height="24" rx="3" fill="$(a in X.fun[:refl] ? "var(--morado-claro)" : "var(--pieza-2)")" stroke="$TINTA" stroke-width=".9"/>""", texto_svg(260, ya(a) + 5, a; tam = 14))
         end
         for v in 1:n
             a = X.fun[:refl][v]
             id = "lc$(v)_" * string(rand(UInt32); base = 16)
             ini, fin = (v - 1) / n, v / n
             print(io, """<path id="$id" d="M 82 $(yv(v)) C 150 $(yv(v)), 180 $(ya(a)), 236 $(ya(a)) L 284 $(ya(a)) C 350 $(ya(a)), 380 $(yv(X.fun[:src][a])), 438 $(yv(X.fun[:src][a]))" fill="none" stroke="none"/>""",
-                """<circle r="6.5" fill="#c9a227" stroke="white" stroke-width="1.2" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;$(k3(ini));$(k3(ini + 0.01));$(k3(fin - 0.02));$(k3(fin - 0.01));1" dur="$(dur)s" repeatCount="indefinite"/>""",
+                """<circle r="6.5" fill="var(--oro)" stroke="var(--borde-nodo)" stroke-width="1.2" opacity="0"><animate attributeName="opacity" values="0;0;1;1;0;0" keyTimes="0;$(k3(ini));$(k3(ini + 0.01));$(k3(fin - 0.02));$(k3(fin - 0.01));1" dur="$(dur)s" repeatCount="indefinite"/>""",
                 """<animateMotion dur="$(dur)s" repeatCount="indefinite" keyPoints="0;0;1;1" keyTimes="0;$(k3(ini));$(k3(fin - 0.03));1" calcMode="linear"><mpath href="#$id"/></animateMotion></circle>""")
         end
-        HTML(lienzo_svg(String(take!(io)); ancho = 520, alto = H, anim = true))
+        HTML(lienzo_svg(String(take!(io)); ancho = 520, alto = H, anim = true, dice = "Animación: desde cada vértice, refl lleva a su lazo y src regresa al mismo vértice"))
     end
 end;
 
 # ╔═╡ 978326e7-304d-5fe1-b648-d29ede2a93ab
 begin
     "Una gráfica dibujada en miniatura dentro de una «burbuja de pensamiento»."
-    function burbuja(X, cx, cy; r = 52, escala = 0.32, color = "#f4efe4")
+    function burbuja(X, cx, cy; r = 52, escala = 0.32, color = "var(--pieza)")
         pos = [(cx + escala * (x - 260), cy + escala * (y - 150)) for (x, y) in encajar(posiciones_de(X), 0, 0, 520, 300; margen = 60)]
-        geos = geometrias([(X.fun[:src][a], X.fun[:tgt][a]) for a in 1:X.tam[:A]], pos; r = 5.0, sep = 10.0)
+        geos = geometrias([(X.fun[:src][a], X.fun[:tgt][a]) for a in 1:X.tam[:A]], pos; r = 5.0, sep = 10.0, lazo = 25.0)
         io = IOBuffer()
         print(io, """<ellipse cx="$cx" cy="$cy" rx="$(r + 8)" ry="$r" fill="$color" stroke="$TINTA" stroke-width="1"/>""")
         for (a, g) in enumerate(geos)
@@ -4649,30 +5380,35 @@ begin
                 "<path d=\"", punta(g; largo = 5, ancho = 2.4), "\" fill=\"", color_de(a), "\"/>")
         end
         for (v, (x, y)) in enumerate(pos)
-            print(io, """<circle cx="$(f2(x))" cy="$(f2(y))" r="4.5" fill="$(color_de(v))"/>""")
+            print(io, nodo_svg(x, y; r = 4.5, color = color_de(v), borde = "none"))
         end
         String(take!(io))
     end
 
+    """
+    El universo de las gráficas. Las relaciones que aparecen son de verdad: antes de dibujar `i → j`
+    se comprueba que existe al menos un morfismo de la gráfica `i` a la `j`.
+    """
     function universo_animado(; dur = 12.0)
         graficas = [grafica(3, [1, 2, 2, 3], [2, 1, 3, 3]), grafica(3, [1, 2, 3], [2, 3, 1]), grafica(2, [1, 2], [2, 1]),
                     grafica(4, [1, 1, 1], [2, 3, 4]), grafica(1, [1], [1]), grafica(2, [1], [2])]
         centros = [(90, 80), (270, 60), (450, 85), (120, 215), (300, 200), (470, 220)]
-        flechas = [(3, 1), (3, 2), (6, 1), (5, 2), (6, 4), (2, 5), (4, 1), (6, 3)]
+        flechas = filter(((i, j),) -> !isempty(morfismos(graficas[i], graficas[j]; limite = 1)),
+                         [(2, 1), (3, 5), (4, 1), (6, 3), (2, 5), (5, 1), (6, 5), (4, 5), (6, 2)])
         io = IOBuffer()
         for (k, (i, j)) in enumerate(flechas)
             (x1, y1), (x2, y2) = centros[i], centros[j]
             ux, uy = unitario(x2 - x1, y2 - y1)
-            g = geo_flecha((x1 + 50ux, y1 + 40uy), (x2 - 50ux, y2 - 40uy), 18.0; r = 0.0)
+            g = geo_flecha((x1 + 62ux, y1 + 54uy), (x2 - 62ux, y2 - 54uy), 9.0; r = 0.0)
             t0 = 0.35 + 0.05k
-            print(io, """<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;$(round(t0; digits = 3));$(round(t0 + 0.06; digits = 3));0.94;1" dur="$(dur)s" repeatCount="indefinite"/>""",
-                "<path d=\"", trazo(g), "\" fill=\"none\" stroke=\"#7a7468\" stroke-width=\"1.3\" stroke-dasharray=\"5 3\"/><path d=\"", punta(g; largo = 9, ancho = 3.8), "\" fill=\"#7a7468\"/></g>")
+            print(io, """<g opacity="0"><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;$(round(t0; digits = 3));$(round(t0 + 0.05; digits = 3));0.95;1" dur="$(dur)s" repeatCount="indefinite"/>""",
+                "<path d=\"", trazo(g), "\" fill=\"none\" stroke=\"var(--tinta-suave)\" stroke-width=\"1.4\"/><path d=\"", punta(g; largo = 9, ancho = 3.8), "\" fill=\"var(--tinta-suave)\"/></g>")
         end
         for (k, (X, (cx, cy))) in enumerate(zip(graficas, centros))
-            dx, dy = 6cos(1.3k), 6sin(1.7k)
+            dx, dy = 5cos(1.3k), 5sin(1.7k)
             print(io, """<g><animateTransform attributeName="transform" type="translate" values="0 0; $(f2(dx)) $(f2(dy)); 0 0" dur="$(7 + k)s" repeatCount="indefinite"/>""", burbuja(X, cx, cy), "</g>")
         end
-        HTML(lienzo_svg(String(take!(io)); ancho = 560, alto = 285, anim = true))
+        HTML(lienzo_svg(String(take!(io)); ancho = 560, alto = 285, anim = true, quieto = 0.93dur, dice = "Seis gráficas flotando en burbujas y $(length(flechas)) morfismos entre ellas"))
     end
 
     "El cuadrado de naturalidad de `f` en el elemento `x`, con las dos rutas animadas."
@@ -4682,27 +5418,26 @@ begin
         arriba = α.comp[F.cod][X.fun[f][x]]
         abajo = Y.fun[f][α.comp[F.dom][x]]
         ok = arriba == abajo
+        rojo, azul, verde = "var(--c1)", "var(--c2)", "var(--c3)"
         io = IOBuffer()
         p = Dict(:TL => (90, 60), :TR => (380, 60), :BL => (90, 230), :BR => (380, 230))
         rot(s, q; c = TINTA, t = 16) = texto_svg(q[1], q[2] + 6, s; tam = t, estilo = "italic", color = c)
-        print(io, rot("$(F.dom)<tspan font-size=\"12\" dy=\"4\">X</tspan>", (40, 44); t = 14), rot("$(F.cod)<tspan font-size=\"12\" dy=\"4\">X</tspan>", (440, 44); t = 14),
-                  rot("$(F.dom)<tspan font-size=\"12\" dy=\"4\">Y</tspan>", (40, 214); t = 14), rot("$(F.cod)<tspan font-size=\"12\" dy=\"4\">Y</tspan>", (440, 214); t = 14))
+        sub(a, b) = "$a<tspan font-size=\"12\" dy=\"4\">$b</tspan>"
+        print(io, rot(sub(F.dom, "X"), (40, 44); t = 14), rot(sub(F.cod, "X"), (440, 44); t = 14), rot(sub(F.dom, "Y"), (40, 214); t = 14), rot(sub(F.cod, "Y"), (440, 214); t = 14))
         flecha(a, b) = (g = geo_flecha(a, b, 0.0; r = 24.0); "<path d=\"" * trazo(g) * "\" stroke=\"$TINTA\" stroke-width=\"1.2\" fill=\"none\"/><path d=\"" * punta(g; largo = 9, ancho = 3.8) * "\" fill=\"$TINTA\"/>")
         print(io, flecha(p[:TL], p[:TR]), flecha(p[:TL], p[:BL]), flecha(p[:TR], p[:BR]), flecha(p[:BL], p[:BR]))
-        print(io, rot(f, (235, 42); t = 15), rot(f, (235, 252); t = 15), rot("α<tspan font-size=\"12\" dy=\"4\">$(F.dom)</tspan>", (62, 145); t = 15), rot("α<tspan font-size=\"12\" dy=\"4\">$(F.cod)</tspan>", (410, 145); t = 15))
-        print(io, rot("$x", p[:TL]; t = 20), rot("$(X.fun[f][x])", p[:TR]; t = 20), rot("$(α.comp[F.dom][x])", p[:BL]; t = 20))
-        if ok
-            print(io, rot("$arriba", p[:BR]; t = 20, c = "#2b6a4a"))
-        else
-            print(io, rot("$arriba", (p[:BR][1] + 12, p[:BR][2] - 14); t = 18, c = "#b03a2e"), rot("$abajo", (p[:BR][1] - 14, p[:BR][2] + 14); t = 18, c = "#1d4f91"))
-        end
+        print(io, rot(f, (235, 42); t = 15), rot(f, (235, 252); t = 15), rot(sub("α", F.dom), (62, 145); t = 15), rot(sub("α", F.cod), (410, 145); t = 15))
         id1, id2 = "r1" * string(rand(UInt32); base = 16), "r2" * string(rand(UInt32); base = 16)
-        print(io, """<path id="$id1" d="M 110 60 L 380 60 L 380 $(ok ? 212 : 200)" fill="none"/><path id="$id2" d="M 90 80 L 90 230 L $(ok ? 362 : 352) 230" fill="none"/>""")
-        for (id, c) in ((id1, "#b03a2e"), (id2, "#1d4f91"))
+        print(io, """<path id="$id1" d="M 110 60 L 380 60 L 380 $(ok ? 208 : 196)" fill="none"/><path id="$id2" d="M 90 80 L 90 230 L $(ok ? 358 : 346) 230" fill="none"/>""")
+        for (id, c) in ((id1, rojo), (id2, azul))
             print(io, """<circle r="6" fill="$c"><animateMotion dur="$(dur)s" repeatCount="indefinite" keyPoints="0;1;1" keyTimes="0;0.7;1" calcMode="linear"><mpath href="#$id"/></animateMotion></circle>""")
         end
-        print(io, texto_svg(235, 300, ok ? "las dos rutas llegan a $arriba: el cuadrado conmuta" : "ruta de arriba → $arriba, ruta de abajo → $abajo: ¡se despegó!"; tam = 15, estilo = "italic", color = ok ? "#2b6a4a" : "#b03a2e"))
-        HTML(lienzo_svg(String(take!(io)); ancho = 480, alto = 312, anim = true))
+        # los elementos van al final para que los puntos que viajan pasen por debajo
+        print(io, rot("$x", p[:TL]; t = 20), rot("$(X.fun[f][x])", p[:TR]; t = 20), rot("$(α.comp[F.dom][x])", p[:BL]; t = 20))
+        print(io, ok ? rot("$arriba", p[:BR]; t = 20, c = verde) : rot("$arriba", (p[:BR][1] + 12, p[:BR][2] - 14); t = 18, c = rojo) * rot("$abajo", (p[:BR][1] - 14, p[:BR][2] + 14); t = 18, c = azul))
+        mensaje = ok ? "las dos rutas llegan a $arriba: el cuadrado conmuta" : "ruta de arriba → $arriba, ruta de abajo → $abajo: ¡se despegó!"
+        print(io, texto_svg(235, 300, mensaje; tam = 15, estilo = "italic", color = ok ? verde : rojo))
+        HTML(lienzo_svg(String(take!(io)); ancho = 480, alto = 312, anim = true, quieto = 0.45dur, dice = "Cuadrado de $f en el elemento $x: $mensaje"))
     end
 
     "Dos gráficas en burbujas y `k` flechas (morfismos) entre ellas."
@@ -4710,12 +5445,13 @@ begin
         io = IOBuffer()
         print(io, burbuja(X, 110, 130; r = 70, escala = 0.42), burbuja(Y, 430, 130; r = 70, escala = 0.42))
         for j in 1:k
-            g = geo_flecha((185, 130), (355, 130), (j - (k + 1) / 2) * 42.0; r = 0.0)
-            print(io, "<path d=\"", trazo(g), "\" fill=\"none\" stroke=\"$(color_de(j))\" stroke-width=\"1.8\"/><path d=\"", punta(g), "\" fill=\"$(color_de(j))\"/>")
-            mx = 0.125g[1] + 0.375g[3] + 0.375g[5] + 0.125g[7]; my = 0.125g[2] + 0.375g[4] + 0.375g[6] + 0.125g[8]
-            print(io, texto_svg(mx, my - 6, "α<tspan font-size=\"11\" dy=\"4\">$j</tspan>"; tam = 15, estilo = "italic", color = color_de(j)))
+            y = 130 + 34 * (j - (k + 1) / 2)
+            g = geo_flecha((192, y), (348, y), (j - (k + 1) / 2) * 26.0; r = 0.0)
+            x, yr = lugar_rotulo(g; d = 11.0)
+            print(io, "<path d=\"", trazo(g), "\" fill=\"none\" stroke=\"$(color_de(j))\" stroke-width=\"1.8\"/><path d=\"", punta(g), "\" fill=\"$(color_de(j))\"/>",
+                texto_svg(x, yr, "α<tspan font-size=\"11\" dy=\"4\">$j</tspan>"; tam = 15, estilo = "italic", color = color_de(j)))
         end
-        HTML(lienzo_svg(String(take!(io)); ancho = 540, alto = 260))
+        HTML(lienzo_svg(String(take!(io)); ancho = 540, alto = 260, dice = "Dos gráficas y $k morfismos entre ellas"))
     end
 end;
 
@@ -4724,25 +5460,14 @@ end;
     visor_pegado(f, g, paso)
 
 Muestra el estado de la unión-búsqueda de `pegar(f, g)` después de `paso` identificaciones
-(primero las de vértices, luego las de flechas).
+(primero las de vértices, luego las de flechas). Los vértices de una misma clase se pintan igual.
 """
 function visor_pegado(f, g, paso)
     K, X, Y = f.dom, f.cod, g.cod
-    S = X.esquema
     eventos = [(c, k) for c in (:V, :A) for k in 1:K.tam[c]]
     hechos = first(eventos, clamp(paso, 0, length(eventos)))
-    pX, pY = encajar(posiciones_de(X), 10, 20, 250, 230), encajar(posiciones_de(Y), 290, 20, 250, 230)
-    io = IOBuffer()
-    print(io, svg_grafica(X; pos = pX), svg_grafica(Y; pos = pY),
-        texto_svg(135, 270, "X"; estilo = "italic"), texto_svg(415, 270, "Y"; estilo = "italic"))
-    for (c, k) in hechos
-        if c == :V
-            (x1, y1), (x2, y2) = pX[f.comp[:V][k]], pY[g.comp[:V][k]]
-            print(io, """<path d="M $(f2(x1)) $(f2(y1)) Q $(f2((x1 + x2) / 2)) $(f2(min(y1, y2) - 60)) $(f2(x2)) $(f2(y2))" fill="none" stroke="#c9a227" stroke-width="2.2" stroke-dasharray="6 4"/>""")
-        end
-    end
-    clases = Dict{Symbol,String}()
-    for c in S.objetos
+    raices, clases = Dict{Symbol,Vector{Int}}(), Dict{Symbol,String}()
+    for c in (:V, :A)
         nx = X.tam[c]
         padre = collect(1:nx + Y.tam[c])
         raiz(a) = (while padre[a] != a; a = padre[a]; end; a)
@@ -4751,18 +5476,34 @@ function visor_pegado(f, g, paso)
             a, b = raiz(f.comp[c][k]), raiz(nx + g.comp[c][k])
             a != b && (padre[max(a, b)] = min(a, b))
         end
-        grupos = Dict{Int,Vector{Int}}()
-        for e in 1:length(padre)
-            push!(get!(grupos, raiz(e), Int[]), e)
-        end
+        raices[c] = raiz.(1:length(padre))
         nombre(e) = e <= nx ? "<i>x</i><sub>$e</sub>" : "<i>y</i><sub>$(e - nx)</sub>"
-        clases[c] = join(["{" * join(nombre.(grupos[r]), ", ") * "}" for r in sort(collect(keys(grupos)))], " ")
+        juntos(r) = findall(==(r), raices[c])
+        clases[c] = join([(length(juntos(r)) > 1 ? "<b class=\"fundidos\">{" : "{") * join(nombre.(juntos(r)), ", ") * (length(juntos(r)) > 1 ? "}</b>" : "}") for r in sort(unique(raices[c]))], " ")
     end
-    siguiente = paso < length(eventos) ? (c = eventos[paso + 1][1]; k = eventos[paso + 1][2];
-        "Siguiente: identificar <i>f</i>($(k)) = <i>x</i><sub>$(f.comp[c][k])</sub> con <i>g</i>($(k)) = <i>y</i><sub>$(g.comp[c][k])</sub> en <i>$c</i>.") :
+    nx = X.tam[:V]
+    pX, pY = encajar(posiciones_de(X), 10, 20, 250, 230), encajar(posiciones_de(Y), 290, 20, 250, 230)
+    io = IOBuffer()
+    print(io, svg_grafica(X; pos = pX, etiquetas = false, color_v = v -> color_de(raices[:V][v]), color_a = a -> "var(--tinta-suave)"),
+        svg_grafica(Y; pos = pY, etiquetas = false, color_v = v -> color_de(raices[:V][nx + v]), color_a = a -> "var(--tinta-suave)"),
+        texto_svg(135, 270, "X"; estilo = "italic"), texto_svg(415, 270, "Y"; estilo = "italic"))
+    for (pos, letra) in ((pX, "x"), (pY, "y")), (v, (x, y)) in enumerate(pos)
+        print(io, texto_svg(x, y + 4, "$letra<tspan font-size=\"10\" dy=\"3\">$v</tspan>"; tam = 14, estilo = "italic", color = "var(--sobre)"))
+    end
+    for (c, k) in hechos
+        if c == :V
+            (x1, y1), (x2, y2) = pX[f.comp[:V][k]], pY[g.comp[:V][k]]
+            print(io, """<path d="M $(f2(x1)) $(f2(y1 - 15)) Q $(f2((x1 + x2) / 2)) $(f2(min(y1, y2) - 62)) $(f2(x2)) $(f2(y2 - 15))" fill="none" stroke="var(--oro)" stroke-width="2.2" stroke-dasharray="6 4"/>""")
+        end
+    end
+    siguiente = if paso < length(eventos)
+        c, k = eventos[paso + 1]
+        "Siguiente: identificar <i>f</i>($k) = <i>x</i><sub>$(f.comp[c][k])</sub> con <i>g</i>($k) = <i>y</i><sub>$(g.comp[c][k])</sub> en <i>$c</i>."
+    else
         "Listo: estas clases son los elementos del pushout."
-    HTML(lienzo_svg(String(take!(io)); ancho = 550, alto = 280) *
-        """<div class="tx" style="font-size:1rem; text-align:center">Vértices: $(clases[:V])<br>Flechas: $(clases[:A])<br><i>$siguiente</i></div>""")
+    end
+    HTML(lienzo_svg(String(take!(io)); ancho = 550, alto = 280, dice = "Unión-búsqueda después de $paso identificaciones") *
+        """<div class="tx clases">Vértices: $(clases[:V])<br>Flechas: $(clases[:A])<br><i>$siguiente</i></div>""")
 end;
 
 # ╔═╡ b389432c-ec70-57c8-aca1-c5dbfe02130b
@@ -4775,60 +5516,92 @@ function diagrama_dpo(rw)
     regla = rw.regla
     L, K, R = regla.l.cod, regla.l.dom, regla.r.cod
     G, D, H = rw.m.cod, rw.D, rw.H
-    W, h, sep = 180, 150, 30
+    W, h, sep = 190, 150, 34
     celdas = [(L, "L", 1, 1), (K, "K", 2, 1), (R, "R", 3, 1), (G, "G", 1, 2), (D, "D", 2, 2), (H, "H", 3, 2)]
+    fondo = Dict("D" => "var(--rojo-claro)", "H" => "var(--verde-claro)")
     io = IOBuffer()
-    origen(c, f) = (20 + (W + sep) * (c - 1), 20 + (h + 50) * (f - 1))
     for (X, nombre, c, f) in celdas
-        x0, y0 = origen(c, f)
-        print(io, """<rect x="$x0" y="$y0" width="$W" height="$h" rx="4" fill="$(f == 2 && c == 2 ? "#f6dedc" : f == 2 && c == 3 ? "#e3f1e8" : "#fbf8f1")" stroke="$TINTA" stroke-width=".9"/>""",
-            texto_svg(x0 + 14, y0 + 20, nombre; tam = 17, estilo = "italic"))
-        if es_grafica(X) && X.tam[:V] > 0
-            print(io, """<g transform="translate($x0, $y0) scale(0.34)">""", svg_grafica(X; pos = encajar(posiciones_de(X), 20, 40, 500, 380; margen = 50)), "</g>")
-        elseif X.tam[:V] == 0
-            print(io, texto_svg(x0 + W / 2, y0 + h / 2 + 5, "∅"; tam = 20, color = "#7a7468"))
+        x0, y0 = 14 + (W + sep) * (c - 1), 16 + (h + 50) * (f - 1)
+        print(io, """<rect x="$x0" y="$y0" width="$W" height="$h" rx="4" fill="$(get(fondo, nombre, "var(--pieza-2)"))" stroke="$TINTA" stroke-width=".9"/>""",
+            texto_svg(x0 + 15, y0 + 21, nombre; tam = 17, estilo = "italic"))
+        if X.tam[:V] == 0
+            print(io, texto_svg(x0 + W / 2, y0 + h / 2 + 5, "∅"; tam = 20, color = "var(--tinta-suave)"))
+        elseif es_grafica(X)
+            print(io, svg_grafica(X; pos = encajar(posiciones_de(X), x0 + 14, y0 + 4, W - 20, h - 8; margen = 24), r = 9.0, lazo = 36.0, sep = 22.0, grosor = 1.6))
         end
     end
-    flecha(p, q, rot) = (g = geo_flecha(p, q, 0.0; r = 0.0);
+    flecha(p, q, rotulo) = (g = geo_flecha(p, q, 0.0; r = 0.0);
         "<path d=\"" * trazo(g) * "\" stroke=\"$TINTA\" stroke-width=\"1.2\" fill=\"none\"/><path d=\"" * punta(g; largo = 9, ancho = 3.8) * "\" fill=\"$TINTA\"/>" *
-        texto_svg((p[1] + q[1]) / 2 + (p[2] == q[2] ? 0 : 12), (p[2] + q[2]) / 2 + (p[2] == q[2] ? -7 : 4), rot; tam = 14, estilo = "italic"))
-    yA, yB = 20 + h / 2, 70 + h + h / 2
-    print(io, flecha((20 + W + sep - 4, yA), (20 + W + 4, yA), "l"), flecha((20 + 2W + sep + 4, yA), (20 + 2W + 2sep - 4, yA), "r"),
-              flecha((20 + W + sep - 4, yB), (20 + W + 4, yB), ""), flecha((20 + 2W + sep + 4, yB), (20 + 2W + 2sep - 4, yB), ""))
-    for c in 1:3
-        x = 20 + (W + sep) * (c - 1) + W / 2
-        print(io, flecha((x, 20 + h + 3), (x, 70 + h - 3), c == 1 ? "m" : ""))
+        texto_svg((p[1] + q[1]) / 2 + (p[2] == q[2] ? 0 : 12), (p[2] + q[2]) / 2 + (p[2] == q[2] ? -7 : 4), rotulo; tam = 14, estilo = "italic"))
+    izq(c) = 14 + (W + sep) * (c - 1)
+    for (y, a, b) in ((16 + h / 2, "l", "r"), (66 + h + h / 2, "", ""))
+        print(io, flecha((izq(2) - 4, y), (izq(1) + W + 4, y), a), flecha((izq(2) + W + 4, y), (izq(3) - 4, y), b))
     end
-    HTML(lienzo_svg(String(take!(io)); ancho = 3W + 2sep + 40, alto = 2h + 90))
+    for c in 1:3
+        print(io, flecha((izq(c) + W / 2, 16 + h + 4), (izq(c) + W / 2, 66 + h - 4), c == 1 ? "m" : ""))
+    end
+    HTML(lienzo_svg(String(take!(io)); ancho = 3W + 2sep + 28, alto = 2h + 82, dice = "Doble pushout: arriba la regla L, K, R; abajo la anfitriona G, el complemento D y el resultado H"))
 end;
 
 # ╔═╡ 257b7596-ef42-5363-a0f4-eb95e996488e
 begin
     "Una caja en perspectiva isométrica cuya tapa se abre y se cierra."
     function caja_animada(; dur = 8.0)
-        s, cx, cy = 92.0, 270.0, 150.0
+        s, cx, cy = 92.0, 270.0, 206.0
         P(x, y, z) = (cx + (x - y) * s * cos(π / 6), cy + (x + y) * s * sin(π / 6) - z * s)
         pts(vs) = join(["$(f2(P(v...)[1])),$(f2(P(v...)[2]))" for v in vs], " ")
         tapa(θ) = [(x, y * cos(θ), 1 + y * sin(θ)) for (x, y) in ((0, 0), (1, 0), (1, 1), (0, 1))]
         angulos = vcat(zeros(3), range(0, 1.92; length = 10), fill(1.92, 4), range(1.92, 0; length = 10), zeros(2))
         tiempos = join([string(round(k / (length(angulos) - 1); digits = 3)) for k in 0:length(angulos)-1], ";")
         valores = join([pts(tapa(θ)) for θ in angulos], ";")
+        carton = "#4a3b22"                                       # el borde del cartón: igual de día y de noche
+        cara(vs, color; ancho = 1.0, dentro = "") = """<polygon points="$(pts(vs))" fill="$color" stroke="$carton" stroke-width="$ancho" stroke-linejoin="round">$dentro</polygon>"""
         io = IOBuffer()
         # interior (se ve cuando la tapa está abierta)
-        print(io, """<polygon points="$(pts([(0,0,0),(1,0,0),(1,1,0),(0,1,0)]))" fill="#cdbf9f" stroke="$TINTA" stroke-width="1"/>""",
-                  """<polygon points="$(pts([(0,0,0),(1,0,0),(1,0,1),(0,0,1)]))" fill="#d9cbaa" stroke="$TINTA" stroke-width="1"/>""",
-                  """<polygon points="$(pts([(0,0,0),(0,1,0),(0,1,1),(0,0,1)]))" fill="#e3d6b8" stroke="$TINTA" stroke-width="1"/>""")
-        print(io, """<polygon points="$(pts(tapa(0.0)))" fill="#efe3c4" stroke="$TINTA" stroke-width="1.2"><animate attributeName="points" values="$valores" keyTimes="$tiempos" dur="$(dur)s" repeatCount="indefinite"/></polygon>""")
+        print(io, cara([(0, 0, 0), (1, 0, 0), (1, 1, 0), (0, 1, 0)], "#cdbf9f"), cara([(0, 0, 0), (1, 0, 0), (1, 0, 1), (0, 0, 1)], "#d9cbaa"), cara([(0, 0, 0), (0, 1, 0), (0, 1, 1), (0, 0, 1)], "#e3d6b8"))
+        print(io, cara(tapa(0.0), "#efe3c4"; ancho = 1.2, dentro = """<animate attributeName="points" values="$valores" keyTimes="$tiempos" dur="$(dur)s" repeatCount="indefinite"/>"""))
         # paredes del frente
-        print(io, """<polygon points="$(pts([(1,0,0),(1,1,0),(1,1,1),(1,0,1)]))" fill="#e6d3a8" stroke="$TINTA" stroke-width="1.2"/>""",
-                  """<polygon points="$(pts([(0,1,0),(1,1,0),(1,1,1),(0,1,1)]))" fill="#d8c08c" stroke="$TINTA" stroke-width="1.2"/>""")
+        print(io, cara([(1, 0, 0), (1, 1, 0), (1, 1, 1), (1, 0, 1)], "#e6d3a8"; ancho = 1.2), cara([(0, 1, 0), (1, 1, 0), (1, 1, 1), (0, 1, 1)], "#d8c08c"; ancho = 1.2))
         (x1, y1), (x2, y2) = P(0, 0, 1), P(1, 0, 1)
-        print(io, """<line x1="$(f2(x1))" y1="$(f2(y1))" x2="$(f2(x2))" y2="$(f2(y2))" stroke="#b03a2e" stroke-width="3.2"/>""",
-                  texto_svg((x1 + x2) / 2 + 30, (y1 + y2) / 2 - 8, "bisagra"; tam = 14, estilo = "italic", color = "#b03a2e"))
-        HTML(lienzo_svg(String(take!(io)); ancho = 540, alto = 320, anim = true))
+        print(io, """<line x1="$(f2(x1))" y1="$(f2(y1))" x2="$(f2(x2))" y2="$(f2(y2))" stroke="var(--c1)" stroke-width="3.2"/>""",
+                  texto_svg((x1 + x2) / 2 + 30, (y1 + y2) / 2 - 8, "bisagra"; tam = 14, estilo = "italic", color = "var(--c1)"))
+        HTML(lienzo_svg(String(take!(io)); ancho = 540, alto = 310, anim = true, quieto = 0.42dur, dice = "Una caja de cartón cuya tapa se abre girando sobre la bisagra"))
     end
 
-    "Describe con palabras qué hay en una cocina y sobre qué está cada cosa."
+    "Dibuja la cocina: cada comida encima de la entidad que le toca."
+    function dibujar_cocina(X)
+        F = X.fun
+        mostrador = isempty(F[:mostrador_es]) ? 0 : F[:mostrador_es][1]
+        plato = isempty(F[:plato_es]) ? 0 : F[:utensilio_es][F[:plato_es][1]]
+        fundidos = mostrador != 0 && mostrador == plato
+        borde = "#4a3b22"
+        io = IOBuffer()
+        if fundidos                                             # ¡una sola cosa! ni mostrador ni plato
+            print(io, """<rect x="24" y="112" width="472" height="20" rx="10" fill="#dfe6ee" stroke="var(--c1)" stroke-width="2.4" stroke-dasharray="7 4"/>""",
+                texto_svg(260, 156, "mostrador = plato: ¡una sola entidad!"; tam = 15, estilo = "italic", color = "var(--c1)"))
+        else
+            print(io, """<rect x="24" y="118" width="472" height="16" rx="2" fill="#c49a63" stroke="$borde" stroke-width="1.2"/>""", texto_svg(60, 155, "mostrador"; tam = 14, estilo = "italic"),
+                """<path d="M 352 107 Q 412 124 472 107 L 456 118 L 368 118 Z" fill="#eef2f6" stroke="$borde" stroke-width="1.2"/>""", texto_svg(412, 155, "plato"; tam = 14, estilo = "italic"))
+        end
+        pan(x, y) = """<path d="M $(x - 27) $y L $(x - 27) $(y - 24) Q $(x - 34) $(y - 42) $(x - 14) $(y - 42) L $(x + 14) $(y - 42) Q $(x + 34) $(y - 42) $(x + 27) $(y - 24) L $(x + 27) $y Z" fill="#edc98a" stroke="#8a5a24" stroke-width="2.6" stroke-linejoin="round"/>"""
+        queso(x, y) = """<path d="M $(x - 25) $y L $(x + 25) $y L $(x + 25) $(y - 13) L $(x - 25) $(y - 5) Z" fill="#f6c945" stroke="#a67c12" stroke-width="1.6" stroke-linejoin="round"/><circle cx="$(x + 12)" cy="$(y - 5)" r="2.4" fill="#d9a520"/><circle cx="$(x)" cy="$(y - 4)" r="1.7" fill="#d9a520"/>"""
+        libre = 78
+        for c in 1:X.tam[:Comida]
+            panes, quesos = findall(==(c), F[:rebanada_es]), findall(==(c), F[:queso_es])
+            en_plato = !fundidos && F[:comida_sobre][c] == plato
+            x, y = en_plato ? (412, 113) : (libre, fundidos ? 111 : 117)
+            en_plato || (libre += 96)
+            alto = 0
+            for r in panes
+                print(io, pan(x, y), texto_svg(x, y - 15, r; tam = 14, color = "#5c3a10"))
+                alto = 43
+            end
+            isempty(quesos) || print(io, queso(x, y - alto))
+        end
+        lienzo_svg(String(take!(io)); ancho = 520, alto = 166, dice = "Dibujo de la cocina")
+    end
+
+    "Dice y dibuja qué hay en una cocina y sobre qué está cada cosa."
     function describir_cocina(X)
         function nombre(e)
             partes = String[]
@@ -4841,14 +5614,12 @@ begin
             end
             isempty(partes) ? "la entidad $e" : join(partes, " = ")
         end
-        function nombre_comida(c)
-            cosas = vcat(["la rebanada $r" for r in 1:X.tam[:Rebanada] if X.fun[:rebanada_es][r] == c],
-                         ["el queso" for q in 1:X.tam[:Queso] if X.fun[:queso_es][q] == c])
-            isempty(cosas) ? "la comida $c" : join(cosas, " y ")
-        end
-        lineas = vcat(["<li>$(nombre_comida(c)) está sobre <b>$(nombre(X.fun[:comida_sobre][c]))</b>$(count(==(c), vcat(X.fun[:rebanada_es], X.fun[:queso_es])) > 1 ? " (¡son una sola comida!)" : "")</li>" for c in 1:X.tam[:Comida]],
+        cosas_de(c) = vcat(["la rebanada $r" for r in 1:X.tam[:Rebanada] if X.fun[:rebanada_es][r] == c],
+                           ["el queso" for q in 1:X.tam[:Queso] if X.fun[:queso_es][q] == c])
+        nombre_comida(c) = isempty(cosas_de(c)) ? "la comida $c" : join(cosas_de(c), " y ")
+        lineas = vcat(["<li>$(nombre_comida(c)) $(length(cosas_de(c)) > 1 ? "están" : "está") sobre <b>$(nombre(X.fun[:comida_sobre][c]))</b>$(length(cosas_de(c)) > 1 ? " (¡son una sola comida!)" : "")</li>" for c in 1:X.tam[:Comida]],
                       ["<li>el plato está sobre <b>$(nombre(X.fun[:utensilio_sobre][u]))</b></li>" for u in 1:X.tam[:Utensilio]])
-        HTML("""<div class="instancia"><div class="instancia-titulo">La cocina (<i>$(join(["$o: $(X.tam[o])" for o in X.esquema.objetos], ", "))</i>)</div><ul class="tx">$(join(lineas))</ul></div>""")
+        HTML("""<div class="instancia"><div class="instancia-titulo">La cocina <span class="tenue">(<i>$(join(["$o: $(X.tam[o])" for o in X.esquema.objetos], ", "))</i>)</span></div>$(dibujar_cocina(X))<ul class="tx cosas">$(join(lineas))</ul></div>""")
     end
 end;
 
@@ -4883,8 +5654,8 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╠═bf791513-e005-59ca-bce7-002176af2d9e
 # ╟─0df0c559-c66a-5e59-b814-bcc230e1c1cd
 # ╠═a9fe1ee1-c721-5b99-8a36-3ee3509a4f97
+# ╟─8bbafa21-be8a-5043-a703-e68a480d55c2
 # ╠═2a0e3159-f4e6-5a4e-b065-64664f907eac
-# ╟─ad7d9d41-cdb1-52d6-99d6-12024a258be9
 # ╟─4d37a97a-cb3e-5441-804e-08d2a67f9f15
 # ╟─e656c50c-0568-5cd5-9d63-d0cee2b24047
 # ╟─3117de57-c042-59ef-8b1f-a2ad147cfa70
@@ -4892,7 +5663,7 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╟─9b1fae95-4977-5fbc-957b-449e99d207f7
 # ╟─9fe0d494-697e-5c76-afe0-d9d09c4444da
 # ╟─e1c09f89-8011-543c-a0f8-161ef8457fc1
-# ╠═9c92e501-b269-55af-84bb-1ac4057113ce
+# ╟─9c92e501-b269-55af-84bb-1ac4057113ce
 # ╟─ee6057ec-f3ad-5a56-bee1-41c5e568b752
 # ╟─e55d7307-7fa2-5215-a98a-98b3c54d2913
 # ╟─451f3eab-7dca-5d46-b14b-4ca13e70128e
@@ -4913,6 +5684,9 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╠═285abcd7-a273-5ca8-8892-4d1c554e4b5e
 # ╟─1d382c2e-1dd5-5d0b-870d-80a36ac700a0
 # ╠═7ae4fcf3-f18f-5b46-a859-5c6fdfa473c8
+# ╟─c900bd4f-d2c8-57e1-af59-d640817f7727
+# ╟─b0ae4dd8-4998-5d4d-9790-764656a8080c
+# ╟─ed00967c-0cab-56e8-9171-b782d54d2350
 # ╟─3fae6361-a8a3-565e-bd3c-d5777f8f8989
 # ╠═5c632507-59c0-55b3-a38e-bc0674b46355
 # ╟─5536c4eb-973b-5c7a-936d-8e24aea2d9c0
@@ -4924,7 +5698,11 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╠═1bde0fc1-1451-51b5-9713-92c95c25e26b
 # ╟─39a777b6-f913-538d-9ecf-75b4c70fafc4
 # ╟─36633a37-7852-53ab-b6d3-37c4798f40ea
+# ╟─863ee743-c923-5f8a-a50b-82db7a83b39e
 # ╟─cc875300-7243-5822-8e50-bdcf019322a9
+# ╟─f10cd6d7-07bf-52fc-807b-4c9fb335c648
+# ╟─12524514-9d27-51dc-a4e3-a04827a12220
+# ╟─3e1441b3-3437-5043-85b8-92de17311cb9
 # ╠═a273256e-27fa-5283-96bc-bf7d5da43daf
 # ╟─ccbe80fc-aa76-58a2-a952-c8551fa1551b
 # ╟─c3a29bb2-1f2e-5c77-88f7-0b87df52356d
@@ -4942,6 +5720,10 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╠═1ff5c942-f94a-5bb3-b43a-680be3e72c58
 # ╠═cbfa349d-31e8-5d6a-8fa6-ea4469f0750d
 # ╟─339e6c59-7db1-52cf-8736-4484d74e7256
+# ╟─25cc4e4c-4094-5929-b638-10e1dd26415c
+# ╟─4ac29d91-34d9-5289-9e2b-2efc25b0cb33
+# ╟─6bb15eea-d9e6-51f9-863a-a18a83466904
+# ╠═5f4f9ee3-23c9-5577-b413-24c5e37f574b
 # ╟─945abfb2-776d-5b21-85b1-77b794b3fa51
 # ╟─bcb5858a-cd31-5607-9b54-0a0ac7884b75
 # ╟─96193dd8-a6cd-5500-93f3-7ef94e4718af
@@ -4955,12 +5737,13 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╠═78c0814f-9a25-5a91-9a4b-feab632795ea
 # ╠═9e580ac2-fc9d-554a-b288-7527de526ad0
 # ╟─2b69126b-57e5-50cd-b0e5-f982e285bdda
-# ╠═7680cd5f-b9b4-55f2-8d78-9e539841c742
-# ╟─ecd1ad03-d252-5b50-aed2-e67d1054dfff
+# ╟─7680cd5f-b9b4-55f2-8d78-9e539841c742
 # ╟─32ab4ce0-ccce-5ed3-b886-f3fb3c67ed0f
 # ╟─67b930ef-355c-5a30-bde8-6dff41bbc305
 # ╟─1d905863-84a1-58eb-bf94-36e698e1fc48
 # ╠═c8a8f115-c283-5b78-ab7a-31c7fffd7261
+# ╟─590139e5-7531-59e7-9a6d-dff2c4c887ba
+# ╟─19084c06-ede8-5d62-a651-b1ad1fcb7011
 # ╠═f4fb16d3-8cfe-56b6-988e-64ff8326743d
 # ╟─db86057a-70fb-5e4a-ab53-781d9384953e
 # ╠═2d210bda-1d29-5bd3-998f-6c2c5e0a9dab
@@ -4978,6 +5761,7 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╠═6c03fbe5-eed5-57f8-9a70-b626f271a25f
 # ╟─aabea449-3d88-58f2-90a7-833b2eea998a
 # ╟─f768aa01-416d-5255-9a5e-9d9da2b24b15
+# ╟─e08c6eee-614d-5c7f-9677-794437e9cbb7
 # ╠═5f618c41-3c1a-5814-b6b5-8d0a12c29e60
 # ╟─c941cc0c-2605-51cc-8d7b-73f5606a74a2
 # ╟─58f3efe4-5e31-5b74-ac65-b8f240ce2c77
@@ -4993,14 +5777,24 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╟─1ab79d37-0853-5f7d-9f4b-b8a58a8d0228
 # ╠═4a00b2f6-0c26-5857-8fc0-5a6d05de827c
 # ╟─586f206e-2748-5563-acbb-872e7065f967
+# ╟─c2dd8b23-0a9e-52a9-8689-cb6163bf4eb5
+# ╟─02abc644-f9b8-5054-889b-69557182778b
 # ╠═8fd7aa01-c158-5ff4-abd2-33daca6f2299
 # ╟─3b32ae86-bedc-5502-bed4-8e0101d8953f
 # ╟─e2578f3c-2f15-529b-a811-ee719670dab8
 # ╠═382bcb15-1017-57e0-8d0c-099038bcc102
 # ╠═1af6347a-6e94-5de6-821d-3614fa068f3d
+# ╟─68db52cd-56bd-546c-b31f-40036f496190
+# ╠═8e5bed49-91e1-59e2-a368-75d4fec2d20d
+# ╟─6c8e9c42-1679-5b66-b723-8affbd2614ca
+# ╟─7eee9602-4f4d-592b-9fe5-f8cc65171684
 # ╟─c426b067-4c1f-584b-aff3-879b42a311bc
+# ╟─bec8d48b-8ac2-5f06-9853-eebf71a92f34
+# ╟─ee20f562-661d-522a-8cb1-b72122fdb98a
 # ╠═59fe5b37-3342-58d8-8f49-414f4780c30c
 # ╟─6aa9a8b0-bb39-5c1b-8690-887ce6ef395a
+# ╟─2f97998b-c0d7-5dd7-ba87-13124442c534
+# ╟─375b1f32-faa1-5557-8d18-a14e86d86963
 # ╠═d7199139-a604-5bdb-a9c6-7b16cade4745
 # ╟─59d9b97e-c838-591b-b579-cd7ef59e98da
 # ╟─9131bf1c-300c-5649-a0b3-ab1582b0d492
@@ -5022,6 +5816,9 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╟─892f98af-7e65-5ee4-b0e6-801afac9ef8a
 # ╟─a2b148d4-1e2e-5a78-9371-c3e023a25f54
 # ╟─d3608e32-7107-570a-9829-1a802803f6e9
+# ╟─79612b3d-2b76-5d80-95de-ecf0f8d3eedd
+# ╠═af7c2c41-396d-5539-85e9-e8e2432f9404
+# ╟─d3f61a65-9317-585e-9c81-ee8617a31a1d
 # ╟─3286dadb-1d56-52f4-9e4a-f7ccdd2a0b39
 # ╟─092fe119-095c-58d9-a9d8-27e722110e4b
 # ╟─41701be6-a662-5692-acdc-3338e7142fa9
@@ -5060,6 +5857,7 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╟─b69978e4-808b-599e-bab0-1c68a3928afd
 # ╠═7a54c56a-3565-5904-a830-910d8e606f3e
 # ╟─7e168e42-073d-57c4-be37-ceef85c967bd
+# ╟─59569bcf-c486-5eee-ada1-9188add44ea2
 # ╠═680789e9-59c8-5a3a-b25a-caffb117aed4
 # ╟─34397ce1-c3b9-5927-9ccd-2ba918e2c2f2
 # ╠═a3ef55ad-d9ac-5640-9248-0569b2a7394a
@@ -5108,6 +5906,10 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╟─e3e45db4-9e65-564b-9ca4-327626d6f0a4
 # ╠═82f57dab-1bcd-5a5b-a141-cce3f229293b
 # ╟─f89b585d-b51d-519b-b759-9f4c72325d1c
+# ╟─1c9318f7-640b-5fb4-83f5-7fab27dae033
+# ╟─436e7dd0-2c61-58e6-8c6c-6d0d559115da
+# ╠═3777ceec-c5e7-59d7-96cd-8dd2afeb581a
+# ╟─a7b10c23-82b7-5a16-bd79-22017dcfca97
 # ╠═51994fb1-81f5-58b8-9c4b-7600a30eb466
 # ╟─759dd431-70fd-54fb-82f1-1210bd1c56cd
 # ╠═9afab407-d72e-5d36-b451-db85341a2390
@@ -5126,6 +5928,8 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╟─513f3289-7739-55ff-b1c6-7b8689283662
 # ╠═f91e3feb-a4d8-5b34-802b-01bd72e8136f
 # ╟─a219e98a-2b57-5ebc-835d-af252ba0b70b
+# ╠═3fe0f221-e05a-57c9-85b9-ed512ba965d5
+# ╟─a7d8fbb1-13c0-517e-96d3-ba7bb7bac92f
 # ╠═df4bdd27-92a4-579f-8024-acf14b2e7f2b
 # ╠═1d126724-7b96-5597-a9ae-5600d210f724
 # ╠═6a0032dc-57cd-53f6-a823-20df1aba0d31
@@ -5143,6 +5947,7 @@ html"""<div class="pie"><i>Pensar en relaciones</i> · NeoCats, 2026<br>Basado e
 # ╟─4b2509aa-e159-54b3-bcc0-34224193d9e2
 # ╟─38f5fc7f-721c-50e1-a6da-3c48359ec943
 # ╟─2d7df016-758f-5577-8ba1-25c0df486596
+# ╟─a08c4636-849b-579d-99b0-30165e4c0c5c
 # ╟─1da9c72a-a651-5bf7-9073-c48ad956c59d
 # ╟─0541ab2b-82fd-5ded-9c54-94bf4ead7414
 # ╟─0f002c83-8edc-5d43-a14e-ae75a6764114
