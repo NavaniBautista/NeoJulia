@@ -7,6 +7,7 @@
 #> description = "De las gráficas a las categorías, con Julia: una lectura comentada e interactiva de «Relational Thinking»."
 #> date = "2026-12-22"
 #> language = "es"
+#> image = "https://raw.githubusercontent.com/NavaniBautista/NeoJulia/main/img/pensar-en-relaciones.png"
 #> 
 #>     [[frontmatter.author]]
 #>     name = "NeoCats"
@@ -2218,7 +2219,7 @@ md"""
 
 # ╔═╡ 4b2509aa-e159-54b3-bcc0-34224193d9e2
 md"""
-Aquí abajo está el resto de la maquinaria: los controles interactivos (incluido el editor de gráficas), la búsqueda de morfismos con retroceso, las categorías finitas, la colocación de dibujos y todas las figuras y animaciones (SVG con animaciones SMIL, sin JavaScript salvo en los controles). En Pluto, pulsa el ojo de cada celda para ver su código; en la versión en línea, usa el botón *View code* de arriba a la derecha. Es un buen proyecto de lectura para cuando termines el recorrido.
+Aquí abajo está el resto de la maquinaria: los controles interactivos (incluido el editor de gráficas), la búsqueda de morfismos con retroceso, las categorías finitas, la colocación de dibujos y todas las figuras y animaciones (SVG con animaciones SMIL, sin JavaScript salvo en los controles). En Pluto, pulsa el ojo de cada celda para ver su código; en la versión en línea, usa el botón *Ver código* (*View code*) de arriba a la derecha. Es un buen proyecto de lectura para cuando termines el recorrido.
 
 El cuaderno también se revisa solo. Si cambias una celda y un número del texto deja de ser cierto, esta tabla te avisa:
 """
