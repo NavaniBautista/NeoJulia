@@ -1,6 +1,17 @@
 ### A Pluto.jl notebook ###
 # v1.0.4
 
+#> [frontmatter]
+#> tags = ["programación", "Julia", "arte generativo", "fractales", "principiantes"]
+#> title = "Juliantla: aprende a programar dibujando"
+#> description = "Tu primer curso de programación con Julia: círculos, un semáforo que piensa, un girasol hecho de matemáticas y fractales. No necesitas saber nada antes."
+#> date = "2026-12-26"
+#> language = "es"
+#> image = "https://raw.githubusercontent.com/NavaniBautista/NeoJulia/main/img/juliantla.png"
+#> 
+#>     [[frontmatter.author]]
+#>     name = "NeoCats"
+
 using Markdown
 using InteractiveUtils
 
@@ -80,7 +91,7 @@ pluto-output .admonition.danger .admonition-title { color: var(--julia-red) !imp
 .hero {
     background: linear-gradient(135deg, #171725, #302342 65%, #49305D);
     color: white; padding: 3.2rem 2.6rem; border-radius: 24px;
-    margin: 1rem 0 1.5rem; box-shadow: 0 14px 40px #30234244;
+    margin: 1rem 0 1.5rem;
 }
 .hero .eyebrow { color: #D9C3EA; text-transform: uppercase; letter-spacing: .18em; font-size: .76rem; font-weight: 700; font-family: var(--font-body); }
 .hero h1 { color: white !important; border: none !important; font-family: var(--font-display);
@@ -232,10 +243,10 @@ pluto-output .admonition.resumen li { margin: .15rem 0; }
 .hero-arte svg { width: 100%; height: auto; display: block; animation: girar 160s linear infinite; }
 @keyframes girar { to { transform: rotate(360deg); } }
 @media (prefers-reduced-motion: reduce) { .hero-arte svg { animation: none; } }
-.hero-datos { display: flex; gap: 1.4rem; margin-top: 1.4rem; flex-wrap: wrap; font-family: var(--font-body); }
+.hero-datos { display: grid; grid-template-columns: repeat(4, auto); justify-content: start; gap: 1rem 1.6rem; margin-top: 1.4rem; font-family: var(--font-body); }
 .hero-datos div { color: #E8E2EF; font-size: .82rem; line-height: 1.3; }
 .hero-datos b { display: block; font-family: var(--font-display); font-size: 1.6rem; color: white; }
-@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero-arte { max-width: 200px; margin: 0 auto; } }
+@media (max-width: 760px) { .hero { grid-template-columns: 1fr; } .hero-arte { max-width: 200px; margin: 0 auto; } .hero-datos { grid-template-columns: repeat(2, auto); } }
 
 /* ── Galería y ruta clicables ── */
 .galeria-titulo { font-family: var(--font-body); font-weight: 700; font-size: .78rem !important; letter-spacing: .12em;
@@ -289,7 +300,7 @@ pluto-output .seccion-metas li { font-size: .88rem !important; line-height: 1.4 
     background: radial-gradient(circle at 35% 30%, color-mix(in srgb, var(--c) 55%, white), var(--c));
     box-shadow: 0 0 0 5px color-mix(in srgb, var(--c) 25%, transparent), 0 10px 24px -8px var(--c); }
 .insignia small { display: block; font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--c); }
-.insignia b { display: block; font-family: var(--font-display); font-size: 1.35rem; margin: .1rem 0; }
+.insignia small + b { display: block; font-family: var(--font-display); font-size: 1.35rem; margin: .1rem 0; }
 pluto-output .insignia p { margin: 0 !important; font-size: .95rem !important; line-height: 1.5 !important; opacity: .85; }
 
 /* ── Tarjetas de error y de métodos ── */
@@ -804,10 +815,10 @@ let
       <div>
         <div class="eyebrow">NeoCats · Cuaderno interactivo</div>
         <div class="julia-dots"><span></span><span></span><span></span><span></span></div>
-        <h1>Julia desde cero</h1>
-        <p>Aprende a programar <b>dibujando</b>: círculos, un semáforo que cambia solo, un girasol hecho de matemáticas y fractales infinitos. Cada idea nueva se convierte en algo que puedes ver y modificar.</p>
+        <h1>Juliantla</h1>
+        <p>Aprende a programar con Julia <b>dibujando</b>, sin saber nada antes: círculos, un semáforo que cambia solo, un girasol hecho de matemáticas y fractales infinitos. Cada idea nueva se convierte en algo que puedes ver y modificar.</p>
         <div class="hero-datos">
-          <div><b>11</b>secciones</div><div><b>≈ 2 h</b>en 4 bloques</div><div><b>3</b>ejercicios autocorregidos</div><div><b>0</b>paquetes que instalar</div>
+          <div><b>11</b>secciones</div><div><b>≈ 2 h</b>en 4 bloques</div><div><b>3</b>ejercicios que<br>se corrigen solos</div><div><b>0</b>paquetes<br>que instalar</div>
         </div>
       </div>
       <div class="hero-arte"><svg viewBox="0 0 300 300" role="img" aria-label="Girasol de puntos con los colores de Julia">$semillas</svg></div>
@@ -1440,7 +1451,7 @@ $(paso(:investiga)) Esta función dibuja una carita. Tiene tres parámetros: `x`
 function carita(x, y, color)
     [circulo(x, y, 55, color),                    # la cara
      circulo(x, y + 14, 20, "#222222"),           # boca: un círculo negro...
-     rectangulo(x - 22, y - 6, 44, 20, color),    # ...tapado arriba con el color de la cara = ¡sonrisa!
+     rectangulo(x - 22, y - 8, 44, 22, color),    # ...tapado arriba con el color de la cara = ¡sonrisa!
      circulo(x - 20, y - 16, 7, "#222222"),       # ojo izquierdo
      circulo(x + 20, y - 16, 7, "#222222")]       # ojo derecho
 end
@@ -2069,7 +2080,7 @@ function mandelbrot(c, max_pasos)
 end
 
 # ╔═╡ 5e27f633-9a42-5121-b104-c3a0d1c915a5
-"Convierte la cantidad de pasos en un color (negro si el punto nunca escapó)."
+# Convierte la cantidad de pasos en un color (negro si el punto nunca escapó)
 function paleta(pasos, max_pasos)
     if pasos >= max_pasos
         return RGB(0.04, 0.03, 0.08)
@@ -2079,7 +2090,7 @@ function paleta(pasos, max_pasos)
     t = sqrt(pasos / max_pasos) * (length(paradas) - 1)
     i = min(floor(Int, t), length(paradas) - 2)
     mezclar(paradas[i + 1], paradas[i + 2], t - i)
-end
+end;
 
 # ╔═╡ 4bc0d677-c556-5e4c-a388-6bcd34b7c94e
 vistas_mandel = [                      # agrega tus propios lugares favoritos
@@ -2352,7 +2363,7 @@ Este cuaderno **no instala ningún paquete**. Los deslizadores, el reloj, los co
 # ╔═╡ d4bd09e1-219d-5910-baa1-76a984570bd0
 html"""
 <div class="footer">
-  <strong>NeoCats</strong> · Julia desde cero: dibuja, decide, repite y sorpréndete
+  <strong>NeoCats</strong> · Juliantla: dibuja, decide, repite y sorpréndete
   <br><span style="font-size:.85rem">Aprender programación, una celda a la vez · Hecho con Pluto.jl, sin paquetes externos</span>
 </div>
 """

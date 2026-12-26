@@ -47,7 +47,7 @@
 |:--|:--|
 | 🧩 **Lenguaje** | [Julia](https://julialang.org) |
 | 🪐 **Entorno** | [Pluto.jl](https://github.com/fonsp/Pluto.jl) (libretas reactivas) |
-| 📓 **Libretas** | *Pensar en relaciones* y *Julia desde cero* (en dos ediciones) |
+| 📓 **Libretas** | *Pensar en relaciones* y *Juliantla* |
 | 🌎 **Idioma** | Español, con la terminología de los cursos de matemáticas en México (*gráfica*, *vértice*, *flecha*, *lazo*, *funtor*) |
 | 📦 **Paquetes extra** | Ninguno: todo está escrito en Julia puro |
 | 🌐 **Lectura en línea** | [GitHub Pages](https://navanibautista.github.io/NeoJulia/) |
@@ -70,24 +70,13 @@ Un recorrido interactivo, en español, por el **pensamiento relacional**: empiez
 </td>
 </tr>
 <tr>
-<td width="72" align="center"><h1>🐣</h1></td>
+<td width="72" align="center"><h1>🌻</h1></td>
 <td>
 
-### [Julia desde cero](https://navanibautista.github.io/NeoJulia/Julia-desde-cero.html)
-`Julia-desde-cero.jl` · 11 lecciones en 4 bloques de unos 30 minutos · 172 celdas
+### [Juliantla](https://navanibautista.github.io/NeoJulia/juliantla.html)
+`juliantla.jl` · 11 lecciones en 4 bloques de unos 30 minutos
 
 Aprende a programar dibujando, sin saber nada antes: del primer círculo a los fractales y a tu propio póster generativo. Cada lección sigue el método **PRIMM**: predice, ejecuta, investiga, modifica y crea.
-
-</td>
-</tr>
-<tr>
-<td width="72" align="center"><h1>🎨</h1></td>
-<td>
-
-### [Julia desde cero, edición ilustrada](https://navanibautista.github.io/NeoJulia/juliantla.html)
-`juliantla.jl` · el mismo curso · 196 celdas
-
-La versión con más dibujos: una galería de lo que vas a construir y una ruta en la que se hace clic para avanzar.
 
 </td>
 </tr>
@@ -157,7 +146,7 @@ flowchart LR
 > Índice de todas las libretas: <https://navanibautista.github.io/NeoJulia/>
 
 > [!NOTE]
-> En *Pensar en relaciones* casi todo responde en línea: las preguntas, los visores, las animaciones y el editor de gráficas. Solo necesitan Pluto los seis deslizadores que le piden a Julia calcular de nuevo (dos en el capítulo 2 y cuatro en el 9) y, claro, cambiar el código. En las dos ediciones de *Julia desde cero* los controles y los ejercicios sí necesitan Pluto: en línea sirven para leer.
+> En *Pensar en relaciones* casi todo responde en línea: las preguntas, los visores, las animaciones y el editor de gráficas. Solo necesitan Pluto los seis deslizadores que le piden a Julia calcular de nuevo (dos en el capítulo 2 y cuatro en el 9) y, claro, cambiar el código. En *Juliantla* los controles y los ejercicios sí necesitan Pluto: en línea sirve para leer.
 
 ### 💻 Opción 2 · En tu computadora
 *Totalmente interactiva: cambia el código y todo se recalcula.*
@@ -207,8 +196,7 @@ Se abrirá en tu navegador. *Pensar en relaciones* tarda cerca de un minuto en c
 | Archivo | Descripción |
 |:--|:--|
 | 🕸️ `pensar_en_relaciones.jl` | Libreta sobre gráficas, categorías, pushouts y sistemas dinámicos |
-| 🐣 `Julia-desde-cero.jl` | Curso para aprender a programar dibujando |
-| 🎨 `juliantla.jl` | El mismo curso, en edición ilustrada |
+| 🌻 `juliantla.jl` | Curso para aprender a programar dibujando |
 | 🖼️ `img/` | Imágenes de esta página |
 | ⚙️ `.github/workflows/ExportPluto.yaml` | Convierte las libretas a HTML y las publica |
 | 📄 `README.md` | Este archivo |
